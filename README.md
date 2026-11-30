@@ -1,34 +1,33 @@
 # Omni Home Service
 
-Premium, responsive static website for Omni Home Service, Hyderabad.
+Static, responsive cleaning-services website for Omni Home Service, Hyderabad. The client-selected reference is https://urbanprodeepcleaning.com/; use it for broad service-site direction only, with original Omni branding and implementation.
 
-## Project status
-First homepage concept built and organized into components, sections and data files. Brand identity, the service catalogue and production content are pending client approval.
+## Current direction
+- Cleaning-services-focused website (not general home maintenance).
+- Original client Omni logo and logo-derived red / charcoal / white palette.
+- Four service categories shown in client screenshots: Sofa & Upholstery, Kitchen, Bathroom and Window Cleaning.
+- Google rating displayed manually as 5.0 / 27 reviews from the supplied 30 Nov 2026 screenshot; linked to the Google Business Profile. Not live.
+- No paid APIs, backend, database, Worker or billing for v1.
+- GitHub Pages hosting; custom domain pending.
 
-## Confirmed business details
-- **Business:** Omni Home Service
-- **Email:** omnihomeservice1@gmail.com
-- **Phone:** 07842306364 (also on WhatsApp)
-- **Location:** Hyderabad, Telangana, India
-- **Repository:** Public
-- **Hosting target:** GitHub Pages
-- **Domain:** To be purchased; final domain not yet selected
+## Confirmed contact details
+- Business: Omni Home Service
+- Email: omnihomeservice1@gmail.com
+- Phone: 07842306364
+- WhatsApp: same number, confirmed
+- Location context: Hyderabad, Telangana, India
+- Google profile: https://maps.app.goo.gl/5rsidWr5NEthbYHBA
 
 ## Stack
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Motion for React
-- Lucide React
-- GitHub Actions + GitHub Pages
+React + TypeScript + Vite + Tailwind CSS v4 + Lucide React. GitHub Actions deploys static `dist/` to GitHub Pages. Build-time prerender and SEO generation are retained.
 
 ## Local development
-Requires Node.js 22 or newer (CI builds with Node 22).
+Requires Node.js 22 or newer.
 ```bash
+git pull origin main
 npm ci
 npm run dev
 ```
-`npm ci` installs the exact versions pinned in `package-lock.json`. Use `npm install <package>` only when adding or upgrading a dependency, and commit the updated lockfile.
 
 ## Production checks
 ```bash
@@ -36,78 +35,25 @@ npm run typecheck
 npm run build
 npm run preview
 ```
-`npm run build` also pre-renders the page to static HTML and generates the SEO tags, structured data, `sitemap.xml` and `robots.txt` from `src/config/site.ts` and `src/config/business.ts` (details in `docs/engineering/ARCHITECTURE.md`).
 
 ## GitHub Pages
-**Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** (enabled 30 Nov 2026). Do not add the suggested "Jekyll" or "Static HTML" workflows; the project's own workflow already builds the site.
+Repository: https://github.com/Dream-Debugger-Dev/omni-home-service  
+Current preview: https://dream-debugger-dev.github.io/omni-home-service/  
+Workflow: `.github/workflows/deploy.yml`  
+Vite base path must remain relative: `./`.
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which installs with `npm ci`, builds and deploys `dist/` to https://dream-debugger-dev.github.io/omni-home-service/. It can also be started by hand from the **Actions** tab (**Run workflow**).
+## Brand asset
+The original Omni logo was supplied in the conversation but has not yet been committed to `public/assets/branding/`. Add the original PNG there before claiming logo integration. Do not recreate it or replace it with an AI-generated mark.
 
-The Vite base path is relative (`./`) to support both the repository Pages URL and the final custom domain.
+## Core documents
+- `AGENTS.md`: coding-agent rules and client direction
+- `docs/product/PRD.md`: goals, scope and acceptance criteria
+- `docs/design/DESIGN_BRIEF.md`: red identity, responsive and visual direction
+- `docs/engineering/SITE_NAVIGATION_FLOW.md`: sitemap, user journeys and static architecture
+- `docs/delivery/IMPLEMENTATION_PLAN.md`: redesign, QA and launch checklist
+- `docs/delivery/KIRO_HANDOFF.md`: exact instructions for the next Kiro session
 
-## Custom domain
-The domain has not been purchased. Once confirmed:
-1. Add it under **Settings → Pages → Custom domain**.
-2. Configure the DNS records provided by GitHub for the selected domain.
-3. Wait for DNS verification and enable **Enforce HTTPS**.
-4. Set `website` in `src/config/business.ts` and push; canonical URL, sitemap, robots.txt and structured data update automatically (see `docs/engineering/DOMAIN_SETUP.md`).
-
-Do not add a placeholder CNAME or invent DNS records.
+See `docs/README.md` for the full document index.
 
 ## Content integrity
-Do not publish invented prices, years of experience, ratings, testimonials, guarantees, certifications, service areas or opening hours. Confirm all business claims and use approved client assets before launch.
-
-## Repository structure
-
-```text
-omni-home-service/
-├── .github/workflows/deploy.yml   # Build and deploy to GitHub Pages
-├── public/                        # Copied to dist/ as-is
-│   ├── assets/branding/           # Approved logo files (pending)
-│   ├── assets/images/             # Approved, optimized photos (pending)
-│   ├── favicon.svg, icon-*.png    # Temporary icons from the placeholder wordmark
-│   ├── site.webmanifest
-│   └── social-preview.png         # 1200×630 link-preview image
-├── scripts/prerender.mjs          # Build step: static HTML, SEO tags, sitemap, robots.txt
-├── src/
-│   ├── main.tsx                   # Browser entry: hydrates the pre-rendered HTML
-│   ├── entry-server.tsx           # Build-time render entry
-│   ├── App.tsx                    # Shell: top bar, header, page, footer
-│   ├── config/business.ts         # Confirmed business facts (single source)
-│   ├── config/site.ts             # Search settings: URL, title, description, social image
-│   ├── data/                      # Page content: navigation, services, FAQs, steps
-│   ├── lib/                       # Helpers: contact links, SEO tags, class names
-│   ├── hooks/                     # Reusable React hooks
-│   ├── components/
-│   │   ├── layout/                # TopBar, SiteHeader, SiteFooter
-│   │   └── ui/                    # Wordmark, Eyebrow, EnquiryLink
-│   ├── sections/                  # Homepage sections (Hero, Services, FAQ, …)
-│   ├── pages/HomePage.tsx         # Composes the sections
-│   └── styles/
-│       ├── index.css              # Imports the partials in cascade order
-│       ├── tokens.css, base.css, motion.css
-│       ├── components/            # Shared typography, buttons, links, wordmark
-│       ├── layout/                # Shell, top bar, header, footer
-│       └── sections/              # One file per homepage section
-├── docs/                          # All project documents (index: docs/README.md)
-│   ├── product/                   # Brief, PRD, content strategy, journeys, client checklist
-│   ├── design/                    # Design brief, design system, wireframe, responsive rules
-│   ├── engineering/               # Architecture, components, navigation flow, domain setup
-│   ├── seo/                       # SEO strategy
-│   └── delivery/                  # Implementation plan, Kiro handoff
-├── AGENTS.md                      # Instructions for coding agents
-├── index.html
-├── package.json / package-lock.json
-├── vite.config.ts
-└── tsconfig*.json
-```
-
-## Project documents
-
-`docs/README.md` lists every document and what it is for. Before major implementation changes, review:
-- `docs/product/PRD.md`: product goals, scope, requirements and acceptance criteria
-- `docs/design/DESIGN_BRIEF.md`: visual identity proposal, typography, responsive behaviour and accessibility
-- `docs/engineering/SITE_NAVIGATION_FLOW.md`: sitemap, user journeys, navigation destinations, stack and hosting
-- `docs/delivery/IMPLEMENTATION_PLAN.md`: phased delivery, QA and launch checklist
-
-These documents distinguish confirmed client facts from proposals and pending client approvals. `AGENTS.md` holds the coding-agent instructions and `docs/delivery/KIRO_HANDOFF.md` the next Kiro steps.
+Do not invent prices, testimonials, review quotes, experience years, guarantees, certifications, service areas, inclusions or business hours. The 5.0 / 27 Google rating is a manually maintained screenshot snapshot, not a live feed. Use approved/licensed cleaning imagery; do not imply stock images show Omni's actual staff or completed jobs.
