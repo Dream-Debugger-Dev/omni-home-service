@@ -1,0 +1,23 @@
+.approach { display:grid; grid-template-columns:1fr 1fr; background:var(--forest); color:var(--ivory); }
+/* Illustrative placeholder image, not Omni customer work. */
+.approach-image { min-height:650px; background:linear-gradient(0deg,rgba(12,30,23,.12),rgba(12,30,23,.02)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85') center/cover; }
+.approach-copy { max-width:620px; padding:90px clamp(45px,7vw,110px); }
+.approach h2 { margin-bottom:24px; }
+.approach h2 em { color:var(--lime); }
+.approach-text { max-width:410px; color:#c0c9bf; font-size:13px; line-height:1.9; }
+.approach-points { display:grid; gap:20px; margin:36px 0 38px; }
+.approach-points > div { display:flex; align-items:flex-start; gap:14px; }
+.approach-points > div > span { width:25px; height:25px; display:grid; place-items:center; flex:none; border:1px solid #71836f; border-radius:50%; color:var(--lime); }
+.approach-points p { margin:0; }
+.approach-points strong { display:block; font-size:11px; font-weight:600; }
+.approach-points small { display:block; margin-top:5px; color:#aeb9ad; font-size:10px; }
+
+@media (max-width: 900px) {
+  .approach-copy { padding:75px 45px; }
+}
+@media (max-width: 680px) {
+  .approach { grid-template-columns:1fr; }
+  .approach h2 { font-size:54px; margin-top:20px; }
+  .approach-image { min-height:360px; }
+  .approach-copy { padding:65px 25px 72px; }
+}

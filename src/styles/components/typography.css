@@ -1,0 +1,10 @@
+/* Eyebrow labels */
+.eyebrow { display:flex; align-items:center; gap:11px; color:#6b786d; font-size:9px; font-weight:700; letter-spacing:.19em; line-height:1.5; }
+.eyebrow-line { display:inline-block; width:27px; height:1px; background:#9aa78e; }
+.eyebrow-light { color:#c1cbbd; }
+.eyebrow-light .eyebrow-line { background:var(--lime); }
+
+/* Display headings */
+.hero h1, .section-heading h2, .approach h2, .about h2, .faq-heading h2, .contact-cta h2 { font-family:'Manrope',sans-serif; font-weight:500; letter-spacing:-.075em; line-height:.99; }
+h1 em, h2 em { font-family:'Playfair Display',serif; font-weight:500; color:#81965d; letter-spacing:-.065em; }
+.section-heading h2, .approach h2, .about h2, .faq-heading h2 { font-size:clamp(48px,6vw,72px); margin:23px 0 0; }

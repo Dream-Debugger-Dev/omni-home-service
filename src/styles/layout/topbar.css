@@ -1,0 +1,13 @@
+.topline { min-height: 38px; padding: 0 48px; background: var(--forest); color: #e8eadf; display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.topline span, .topline a { display:flex; align-items:center; gap:9px; }
+.topline a { color:var(--lime); }
+.topline-dot { width:6px; height:6px; border-radius:50%; background:var(--lime); display:inline-block; }
+
+@media (max-width: 900px) {
+  .topline { padding:0 28px; }
+}
+@media (max-width: 680px) {
+  .topline { padding:0 20px; min-height:34px; font-size:8px; }
+  .topline > span { max-width:68%; }
+  .topline a { font-size:8px; }
+}

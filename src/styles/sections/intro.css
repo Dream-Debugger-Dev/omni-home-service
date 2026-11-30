@@ -1,0 +1,11 @@
+.intro-band { background:var(--forest); color:var(--ivory); }
+.intro-inner { position:relative; min-height:300px; padding-top:66px; padding-bottom:67px; }
+.intro-statement { max-width:850px; margin:27px 0 0; font-family:'Manrope',sans-serif; font-size:clamp(26px,3.5vw,43px); line-height:1.32; font-weight:400; letter-spacing:-.05em; }
+.intro-statement em { color:var(--lime); font-family:'Playfair Display',serif; }
+.intro-mark { position:absolute; right:4px; bottom:37px; font-family:'Manrope',sans-serif; font-size:78px; color:rgba(245,242,233,.10); font-weight:800; letter-spacing:-.1em; }
+
+@media (max-width: 680px) {
+  .intro-inner { min-height:265px; padding-top:51px; padding-bottom:55px; }
+  .intro-statement { font-size:28px; }
+  .intro-mark { font-size:56px; bottom:15px; }
+}

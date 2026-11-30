@@ -1,0 +1,36 @@
+.hero { position:relative; min-height:650px; display:grid; grid-template-columns:.93fr 1.07fr; align-items:center; padding-top:62px; padding-bottom:90px; }
+.hero-copy { position:relative; z-index:2; padding:0 0 28px 4.5%; }
+.hero h1 { margin:33px 0 22px; font-size:clamp(68px, 8.2vw, 112px); }
+.hero-description { max-width:390px; color:#657168; font-size:15px; line-height:1.85; }
+.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:25px; margin-top:34px; }
+.hero-footnote { display:flex; align-items:center; gap:10px; margin-top:60px; color:#7a847a; font-size:10px; letter-spacing:.04em; }
+.tiny-spark { color:#93a94e; }
+.hero-visual { position:relative; min-height:500px; margin-left:12px; }
+/* Illustrative placeholder image, not Omni customer work. */
+.hero-image { position:absolute; inset:0 26px 28px 0; background:linear-gradient(180deg,rgba(16,35,28,.02),rgba(16,35,28,.10)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center/cover; }
+.image-stamp { position:absolute; top:28px; right:0; width:105px; height:105px; background:var(--lime); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--forest); font-size:8px; font-weight:700; line-height:1.5; letter-spacing:.12em; text-align:center; transform:rotate(9deg); }
+.stamp-star { font-size:25px; margin-top:4px; line-height:1; }
+.hero-caption { position:absolute; bottom:0; left:0; right:26px; display:flex; justify-content:space-between; padding:12px 0 0; color:#7b867d; font-size:8px; letter-spacing:.15em; }
+.hero-side-note { position:absolute; right:-22px; top:48%; writing-mode:vertical-rl; transform:rotate(180deg); color:#8b9589; font-size:8px; letter-spacing:.22em; }
+.scroll-cue { position:absolute; bottom:27px; left:4.5%; display:flex; align-items:center; gap:13px; color:#7a857a; font-size:8px; font-weight:700; letter-spacing:.16em; }
+
+@media (max-width: 900px) {
+  .hero { min-height:590px; grid-template-columns:.95fr 1.05fr; }
+  .hero-copy { padding-left:0; }
+  .hero-visual { min-height:430px; }
+  .hero h1 { font-size:clamp(65px,9vw,90px); }
+}
+@media (max-width: 680px) {
+  .hero { display:flex; flex-direction:column; align-items:stretch; padding-top:54px; padding-bottom:82px; }
+  .hero-copy { padding:0; }
+  .hero h1 { margin-top:25px; font-size:clamp(67px,18vw,92px); }
+  .hero-description { max-width:340px; font-size:14px; }
+  .hero-actions { gap:18px; margin-top:27px; }
+  .hero-footnote { margin-top:31px; }
+  .hero-visual { min-height:390px; margin:43px 7px 0 0; }
+  .hero-image { inset:0 18px 25px 0; }
+  .image-stamp { width:84px; height:84px; font-size:7px; }
+  .hero-caption { right:18px; font-size:7px; }
+  .hero-side-note { right:-14px; }
+  .scroll-cue { bottom:25px; left:0; }
+}

@@ -1,0 +1,9 @@
+.site-shell { overflow: hidden; background: var(--ivory); }
+.section-wrap { width: min(1240px, calc(100% - 96px)); margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .section-wrap { width:calc(100% - 56px); }
+}
+@media (max-width: 680px) {
+  .section-wrap { width:calc(100% - 40px); }
+}

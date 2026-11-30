@@ -1,0 +1,13 @@
+.about { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; padding-top:125px; padding-bottom:125px; }
+.about-label { display:flex; flex-direction:column; justify-content:space-between; }
+.about-decoration { color:#a2b66a; font-size:65px; }
+.about-content h2 { margin-top:0; }
+.about-content > p { max-width:550px; color:#6d786e; font-size:13px; line-height:1.95; }
+.about-content > p:first-of-type { margin-top:29px; }
+
+@media (max-width: 680px) {
+  .about h2 { font-size:54px; }
+  .about { grid-template-columns:1fr; gap:28px; padding-top:80px; padding-bottom:82px; }
+  .about-decoration { display:none; }
+  .about-content h2 { font-size:54px; }
+}

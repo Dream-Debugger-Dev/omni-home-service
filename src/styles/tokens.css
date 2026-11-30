@@ -1,0 +1,11 @@
+/* Proposed palette, pending client approval (docs/design/DESIGN_SYSTEM.md). */
+:root {
+  --forest: #172b25;
+  --forest-2: #203b31;
+  --ivory: #f5f2e9;
+  --paper: #fbfaf6;
+  --lime: #c7e66b;
+  --sage: #b9c4ba;
+  --muted: #6d776f;
+  --line: rgba(23,43,37,.16);
+}
