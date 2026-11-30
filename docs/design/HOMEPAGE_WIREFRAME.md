@@ -1,52 +1,45 @@
 # Homepage Wireframe — Omni Home Service
 
-## 01. Utility strip
-Small brand statement and direct call action.
+Single-page, cleaning-services-focused website inspired by the client's reference at https://urbanprodeepcleaning.com/ while retaining original Omni branding and copy.
 
-## 02. Header
-Temporary typographic wordmark, Services / Our approach / About / FAQs anchors, email enquiry CTA. Mobile navigation collapses into an accessible menu.
+## 01. Header
+Original Omni logo, navigation anchors, Call and WhatsApp actions. Mobile menu must be accessible.
 
-## 03. Hero
-- Eyebrow: Home, work & everything in between
-- Headline: Come home to care.
-- Supporting copy explaining home cleaning and maintenance at a high level
-- Primary email enquiry CTA and secondary Services anchor
-- Editorial interior photograph, small graphic stamp and image caption
+## 02. Hero
+Home deep cleaning in Hyderabad, concise supporting copy, strong Call / WhatsApp enquiry CTA and representative cleaning image.
 
-## 04. Brand statement
-Dark forest-green section with a concise point of view about care and everyday spaces.
+## 03. Trust strip
+Client-supplied statements:
+- Skilled & Experienced Cleaning Experts
+- Exceptional Quality & Precision
+- Customer-Focused Service
 
-## 05. Services overview
-Three broad enquiry pathways:
-- Home cleaning
-- Workplace cleaning
-- Home maintenance
+## 04. Google rating
+Manual snapshot: 5.0 / 27 Google reviews. Link to https://maps.app.goo.gl/5rsidWr5NEthbYHBA. Do not label live or automatically updated.
 
-Each card includes a short description and email enquiry link. Confirm exact services and inclusions with the client.
+## 05. Cleaning services
+Four photo-led cards:
+- Sofa & Upholstery Cleaning
+- Kitchen Cleaning
+- Bathroom Cleaning
+- Window Cleaning
 
-## 06. Approach
-Split image and text section explaining the enquiry journey:
-1. Start with a conversation
-2. Understand what matters
-3. Plan the next step
+Use the supplied screenshots as the source for draft service descriptions. Confirm exact inclusions with the client.
 
-These are communication steps, not claims about operational guarantees.
+## 06. Why choose Omni / process
+Explain the enquiry and service process without inventing guarantees, response times or operational claims.
 
 ## 07. About
-Short introduction to Omni Home Service and Hyderabad location.
+Short business introduction using verified facts only.
 
-## 08. FAQs
-Accessible accordion covering enquiry, service-area confirmation and quote requests.
+## 08. Gallery / reviews (conditional)
+Include only real client-provided photographs and genuine customer reviews with permission. Otherwise omit or keep out of v1.
 
-## 09. Contact CTA
-High-contrast final invitation to email the business.
+## 09. FAQs
+Cleaning-specific questions; avoid unsupported promises.
 
-## 10. Footer
-Text wordmark, section navigation, confirmed email, phone and city.
+## 10. Contact CTA and footer
+Call, WhatsApp, email, Google profile link and Hyderabad location context.
 
-## Deliberately excluded
-- Unverified customer testimonials or review scores
-- Invented statistics, awards, certifications or years in business
-- Unconfirmed pricing
-- Fake before/after project gallery
-- Unconfirmed operating hours or exact service-area claims
+## Global elements
+Floating WhatsApp action; mobile call/contact affordance. Avoid covering page content or safe areas.
