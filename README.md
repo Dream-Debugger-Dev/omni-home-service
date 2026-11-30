@@ -94,3 +94,13 @@ omni-home-service/
 ```
 
 See `docs/ARCHITECTURE.md` for layer responsibilities, `docs/HOMEPAGE_WIREFRAME.md` for the page blueprint, `docs/KIRO_HANDOFF.md` for the next Kiro steps and `AGENTS.md` for coding-agent instructions.
+
+## Core project documents
+
+Before major implementation changes, review these four planning documents:
+- `PRD.md` — product goals, scope, requirements and acceptance criteria
+- `DESIGN_BRIEF.md` — visual identity proposal, typography, responsive behaviour and accessibility
+- `SITE_NAVIGATION_FLOW.md` — sitemap, user journeys, navigation destinations, stack and hosting
+- `IMPLEMENTATION_PLAN.md` — phased delivery, QA and launch checklist
+
+These documents distinguish confirmed client facts from proposals and pending client approvals.
