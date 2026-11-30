@@ -1,33 +1,23 @@
-# Client Content Checklist
+# Client Content Checklist — Omni Home Service
 
-## Identity
-- [ ] Confirm legal / public-facing business name
-- [ ] Logo and brand preferences
-- [ ] Brand colors and typography preferences
-
-## Services
-- [ ] Exact service list. Discussion starter only, not a claim: the reference site (yoururbancleaning.com) lists carpet, kitchen, window, bathroom, floor, and sofa & upholstery cleaning. Ask which of these Omni offers, and what else.
-- [ ] Service descriptions and inclusions
-- [ ] Exclusions or limitations
-- [ ] Pricing or quote policy
-
-## Operations
-- [ ] Full business address (if intended for publication)
-- [ ] Serviceable areas
-- [ ] Operating hours
-- [ ] Booking / enquiry process
-
-## Trust assets
-- [ ] Approved team photographs
-- [ ] Approved before/after photographs
-- [ ] Customer testimonials and permission
-- [ ] Verified ratings / review source
-- [ ] Certifications or insurance claims, if applicable
-
-## Contact and digital presence
+## Supplied / confirmed
+- [x] Business name: Omni Home Service
+- [x] Original Omni logo PNG supplied in conversation (repository copy still pending)
+- [x] Website reference: https://urbanprodeepcleaning.com/
+- [x] Four service categories shown: Sofa & Upholstery, Kitchen, Bathroom, Window Cleaning
 - [x] Email: omnihomeservice1@gmail.com
 - [x] Phone: 07842306364
-- [x] The number supports WhatsApp (confirmed 30 Nov 2026)
-- [ ] Social media URLs
-- [ ] Google Business Profile: does one exist, and who manages it?
-- [ ] Domain name purchased and confirmed
+- [x] WhatsApp enabled on the same number
+- [x] Google Business Profile link: https://maps.app.goo.gl/5rsidWr5NEthbYHBA
+- [x] Google result screenshot: 5.0 rating / 27 reviews (30 Nov 2026 snapshot)
+
+## Still needed
+- [ ] Add original logo PNG to `public/assets/branding/`
+- [ ] Confirm exact services, inclusions and exclusions
+- [ ] Approved cleaning/team photographs and usage permission
+- [ ] Genuine testimonials and publication permission
+- [ ] Confirm service areas
+- [ ] Confirm operating hours
+- [ ] Confirm pricing / quote policy
+- [ ] Social media links
+- [ ] Confirm final custom domain after purchase
