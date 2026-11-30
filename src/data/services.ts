@@ -1,9 +1,9 @@
 import type { LucideIcon } from 'lucide-react'
-import { Building2, Home, Wrench } from 'lucide-react'
+import { Bath, CookingPot, PanelsTopLeft, Sofa } from 'lucide-react'
 
 /**
- * Broad enquiry pathways, not a confirmed service catalogue.
- * Confirm exact services and inclusions with the client before launch.
+ * Service categories transcribed from the client's supplied website-reference
+ * screenshots. Confirm exact inclusions and availability before launch.
  */
 export type Service = {
   number: string
@@ -14,7 +14,32 @@ export type Service = {
 }
 
 export const services: Service[] = [
-  { number: '01', icon: Home, title: 'Home cleaning', description: 'A considered clean for the spaces you live in, unwind in and make your own.', note: 'For everyday living' },
-  { number: '02', icon: Building2, title: 'Workplace cleaning', description: 'Thoughtful care for workspaces where people meet, focus and get things done.', note: 'For work and business' },
-  { number: '03', icon: Wrench, title: 'Home maintenance', description: 'Practical help in keeping your space feeling cared for and ready for what’s next.', note: 'For the details that matter' },
+  {
+    number: '01',
+    icon: Sofa,
+    title: 'Sofa & Upholstery Cleaning',
+    description: 'Deep cleaning for sofas and upholstery, with attention to dirt, stains and odours.',
+    note: 'Soft furnishings',
+  },
+  {
+    number: '02',
+    icon: CookingPot,
+    title: 'Kitchen Cleaning',
+    description: 'Kitchen deep cleaning for areas such as chimneys, sinks, cabinets and countertops.',
+    note: 'Kitchen spaces',
+  },
+  {
+    number: '03',
+    icon: Bath,
+    title: 'Bathroom Cleaning',
+    description: 'Bathroom cleaning focused on dirt, grime, mould and hard-water stains.',
+    note: 'Bathroom spaces',
+  },
+  {
+    number: '04',
+    icon: PanelsTopLeft,
+    title: 'Window Cleaning',
+    description: 'Cleaning for windows and glass, with a focus on a clear, streak-free finish.',
+    note: 'Windows & glass',
+  },
 ]
