@@ -6,8 +6,10 @@ export const business = {
   name: 'Omni Home Service',
   email: 'omnihomeservice1@gmail.com',
   phone: '07842306364',
+  whatsapp: true, // The phone number is on WhatsApp (confirmed 30 Nov 2026).
   location: 'Hyderabad, Telangana, India',
   city: 'Hyderabad',
   region: 'Telangana',
-  website: '', // Add after the custom domain is purchased and connected.
+  countryCode: 'IN',
+  website: '', // Custom domain with a trailing slash, e.g. 'https://example.com/', once purchased and connected.
 } as const

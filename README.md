@@ -36,6 +36,7 @@ npm run typecheck
 npm run build
 npm run preview
 ```
+`npm run build` also pre-renders the page to static HTML and generates the SEO tags, structured data, `sitemap.xml` and `robots.txt` from `src/config/site.ts` and `src/config/business.ts` (details in `docs/engineering/ARCHITECTURE.md`).
 
 ## GitHub Pages
 **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** (enabled 30 Nov 2026). Do not add the suggested "Jekyll" or "Static HTML" workflows; the project's own workflow already builds the site.
@@ -49,7 +50,7 @@ The domain has not been purchased. Once confirmed:
 1. Add it under **Settings → Pages → Custom domain**.
 2. Configure the DNS records provided by GitHub for the selected domain.
 3. Wait for DNS verification and enable **Enforce HTTPS**.
-4. Update canonical metadata, sitemap and robots.txt to the confirmed domain.
+4. Set `website` in `src/config/business.ts` and push; canonical URL, sitemap, robots.txt and structured data update automatically (see `docs/engineering/DOMAIN_SETUP.md`).
 
 Do not add a placeholder CNAME or invent DNS records.
 
@@ -64,13 +65,18 @@ omni-home-service/
 ├── public/                        # Copied to dist/ as-is
 │   ├── assets/branding/           # Approved logo files (pending)
 │   ├── assets/images/             # Approved, optimized photos (pending)
-│   └── robots.txt
+│   ├── favicon.svg, icon-*.png    # Temporary icons from the placeholder wordmark
+│   ├── site.webmanifest
+│   └── social-preview.png         # 1200×630 link-preview image
+├── scripts/prerender.mjs          # Build step: static HTML, SEO tags, sitemap, robots.txt
 ├── src/
-│   ├── main.tsx                   # Entry point
+│   ├── main.tsx                   # Browser entry: hydrates the pre-rendered HTML
+│   ├── entry-server.tsx           # Build-time render entry
 │   ├── App.tsx                    # Shell: top bar, header, page, footer
 │   ├── config/business.ts         # Confirmed business facts (single source)
+│   ├── config/site.ts             # Search settings: URL, title, description, social image
 │   ├── data/                      # Page content: navigation, services, FAQs, steps
-│   ├── lib/                       # Helpers: contact links, class names
+│   ├── lib/                       # Helpers: contact links, SEO tags, class names
 │   ├── hooks/                     # Reusable React hooks
 │   ├── components/
 │   │   ├── layout/                # TopBar, SiteHeader, SiteFooter

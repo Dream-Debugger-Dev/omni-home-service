@@ -14,7 +14,7 @@ This is the single delivery checklist for the project (it replaces the former `D
 - [x] Organize documentation into `docs/` topic folders and split the homepage into components, sections and data files
 - [x] Commit `package-lock.json` and install with `npm ci` in CI for reproducible builds
 - [x] Enable GitHub Pages with **GitHub Actions** as the source (repository Settings → Pages)
-- [ ] Verify the first successful deployment
+- [x] Verify the first successful deployment (run #29, 30 Nov 2026: https://dream-debugger-dev.github.io/omni-home-service/)
 
 **Exit criteria:** Repository structure and static build pipeline are ready for local verification.
 
@@ -59,6 +59,19 @@ This is the single delivery checklist for the project (it replaces the former `D
 - [ ] Run accessibility and responsive QA
 
 **Exit criteria:** All agreed v1 requirements are implemented and tested.
+
+## Phase 3b — Search visibility and leads (see `docs/seo/SEO_STRATEGY.md`)
+- [x] Pre-render the page to static HTML at build time
+- [x] Generate title, description, canonical, social tags and preview image
+- [x] Generate LocalBusiness, WebSite and FAQPage structured data from confirmed facts
+- [x] Generate sitemap.xml and robots.txt
+- [x] Add favicon, app icons and web manifest (temporary mark)
+- [ ] Make Call and WhatsApp the primary actions, with a fixed action bar on phones
+- [ ] Fix readability and accessibility findings (text size, contrast, focus ring, tap targets, menu Escape key, FAQ headings, skip link)
+- [ ] Self-host fonts and replace hot-linked photos with optimized local images
+- [ ] One page per confirmed service; locality pages for confirmed areas only
+- [ ] Client sets up and verifies Google Business Profile
+- [ ] Verify Google Search Console and Bing Webmaster Tools; submit the sitemap
 
 ## Phase 4 — Quality assurance
 - [ ] Run npm run typecheck

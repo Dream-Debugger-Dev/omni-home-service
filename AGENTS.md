@@ -9,7 +9,7 @@ Build an original, premium, responsive static marketing website for Omni Home Se
 - Lucide React for icons.
 - Motion for React only where animation adds value.
 - Deploy static output from `dist/` to GitHub Pages using the existing GitHub Actions workflow.
-- Do not introduce SSR, API routes, databases or backend dependencies for the initial scope.
+- Do not introduce runtime SSR, API routes, databases or backend dependencies for the initial scope. Build-time pre-rendering (`scripts/prerender.mjs`) is part of the static build: it writes plain HTML for search engines and needs no server.
 - Preserve Vite's `base: './'` unless deployment strategy is explicitly revisited.
 
 ## Confirmed business configuration
@@ -38,7 +38,8 @@ Never fabricate prices, ratings, testimonials, customer counts, experience years
 - Optimize images and avoid layout shifts.
 - Ensure all navigation and contact links work.
 - Run `npm run typecheck` and `npm run build` before declaring work complete.
-- Keep metadata, sitemap, robots.txt and canonical domain consistent after the domain is confirmed.
+- Title, description, canonical URL, social tags, structured data, sitemap.xml and robots.txt are generated at build time from `src/config/site.ts` and `src/config/business.ts` by `src/lib/seo.ts`. Change them there, never by hand in `index.html` or `public/`. Structured data may contain confirmed facts only.
+- Rendered output must be the same at build time and in the browser (no random values, dates or `window` reads during render), or hydration fails.
 
 ## Workflow
 Before implementing a major section, consult `docs/product/PROJECT_BRIEF.md`, `docs/delivery/IMPLEMENTATION_PLAN.md` and `docs/design/DESIGN_SYSTEM.md`. `docs/README.md` indexes every project document. Update documentation when decisions change. Do not silently change the approved stack or deployment model.

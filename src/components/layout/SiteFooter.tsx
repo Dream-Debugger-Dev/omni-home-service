@@ -27,7 +27,8 @@ export function SiteFooter() {
         <div className="footer-note"><Leaf size={21} /><p>A little more care<br />goes a long way.</p></div>
       </div>
       <div className="section-wrap footer-bottom">
-        <span>© {new Date().getFullYear()} {business.name}</span>
+        {/* The year is rendered at build time; a visitor's clock may differ, so don't flag the mismatch. */}
+        <span suppressHydrationWarning>© {new Date().getFullYear()} {business.name}</span>
         <span>Made with care, for everyday spaces.</span>
         <a href="#top">BACK TO TOP ↑</a>
       </div>

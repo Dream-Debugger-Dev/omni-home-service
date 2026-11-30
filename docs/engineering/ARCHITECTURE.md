@@ -1,12 +1,21 @@
 # Architecture
 
 ## Runtime flow
-Browser → Vite-built static assets → React application.
+Browser → pre-rendered static HTML (`dist/index.html`) and Vite-built assets → React hydrates the HTML and takes over interaction.
+
+## Build pipeline (`npm run build`)
+1. `tsc -b`: type check.
+2. `vite build`: client bundle in `dist/`, from `index.html` and `src/main.tsx`.
+3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr`: a Node build of the same React tree.
+4. `node scripts/prerender.mjs`: renders the page to HTML, replaces the `<!--head:start-->…<!--head:end-->` block in `dist/index.html` with the tags from `src/lib/seo.ts`, writes `dist/sitemap.xml` and `dist/robots.txt`, and deletes `dist-ssr/`.
+
+This is build-time rendering only: the output is still static files on GitHub Pages, with no server at runtime. `src/main.tsx` hydrates the pre-rendered HTML and falls back to a normal render on the dev server, where the root is empty. Anything rendered must give the same result at build time and in the browser; where it can't (the footer year), mark the element `suppressHydrationWarning`.
 
 ## Layers
-- `src/config`: confirmed business settings (`business.ts` is the single source of contact details)
+- `src/config`: confirmed business settings (`business.ts` is the single source of contact details) and search settings (`site.ts`: URL, title, description, social image)
+- `src/entry-server.tsx` and `scripts/prerender.mjs`: build-time rendering (see above)
 - `src/data`: structured content kept separate from presentation (navigation, services, FAQs, approach steps)
-- `src/lib`: small shared utilities (`contact.ts` builds every contact link; `classNames.ts` joins class names)
+- `src/lib`: small shared utilities (`contact.ts` builds every contact link; `seo.ts` builds head tags, structured data, sitemap and robots.txt; `classNames.ts` joins class names)
 - `src/hooks`: reusable React hooks
 - `src/components/ui`: small reusable pieces (wordmark, eyebrow label, enquiry link)
 - `src/components/layout`: page chrome shared by every page (top bar, header, footer)

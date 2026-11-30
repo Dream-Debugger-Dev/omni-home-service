@@ -17,8 +17,9 @@ The repository already contains the first coded homepage concept. Do not recreat
 - `src/data/`: navigation, service cards, FAQs and approach steps.
 - `src/lib/contact.ts`: builds every `tel:` and `mailto:` link from `src/config/business.ts`.
 - `src/styles/`: `index.css` imports the token, base, component, layout and section partials in cascade order.
-- `src/config/business.ts`: single source for confirmed business details.
-- `index.html`: title, description and social metadata.
+- `src/config/business.ts`: single source for confirmed business details; `src/config/site.ts`: search settings.
+- `npm run build` pre-renders the page (`src/entry-server.tsx`, `scripts/prerender.mjs`) and generates the head tags, structured data, sitemap.xml and robots.txt from `src/lib/seo.ts`. `index.html` only holds the placeholder block they replace.
+- `public/`: temporary favicon, app icons, web manifest and social preview image.
 - The 30 Nov 2026 reorganization moved code without changing the page: full-page renders at 320, 375, 768, 1024 and 1440 px matched the earlier build pixel for pixel.
 
 ## Important constraints
