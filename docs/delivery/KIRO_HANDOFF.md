@@ -8,7 +8,7 @@ Redesign the existing website to match the client's chosen cleaning-services ref
 2. Read `AGENTS.md`, `docs/product/PRD.md`, `docs/design/DESIGN_BRIEF.md`, `docs/engineering/SITE_NAVIGATION_FLOW.md` and `docs/delivery/IMPLEMENTATION_PLAN.md`.
 3. Inspect the existing code and preserve working architecture, SEO prerender, contact helpers and GitHub Pages workflow.
 4. Run `npm ci`, `npm run typecheck` and `npm run build` to establish baseline.
-5. Check whether the original logo exists under `public/assets/branding/`. If it does not, do not invent or recreate it; leave a clearly documented asset slot and request the PNG.
+5. The brand kit is committed under `public/assets/branding/` and integrated (see `docs/ASSET-MANIFEST.md`). Do not recreate the logo; regenerate web copies with `scripts/optimize-brand-assets.py` if an original changes.
 
 ## Current state
 The current homepage is an earlier forest-green editorial home-services concept. It is not the approved direction and needs a substantial visual/content redesign. Reuse the React/Vite static architecture, SEO pipeline, contact helpers and deployment workflow. Do not just change colors while retaining unrelated content.
@@ -51,7 +51,7 @@ Use approved client photographs where available. If unavailable for preview, use
 - Preserve GitHub Pages `dist/` deployment, relative base `./`, existing prerender and SEO pipeline.
 - Build with `npm run typecheck` and `npm run build`.
 - No custom domain until the client purchases/confirms it.
-- Do not claim the original logo is integrated until the PNG exists in the repo.
+- Logo integration is done and verified (30 Nov 2026). Keep image URLs document-relative through `assetUrl()`.
 
 ## Delivery
 Implement the redesign, test at mobile/tablet/desktop widths, summarize changed files, list any missing client assets, and do not claim deployment success until the GitHub Actions run is verified.

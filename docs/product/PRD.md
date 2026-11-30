@@ -74,7 +74,7 @@ These are the four categories visible in the supplied material. Confirm exact se
 - GitHub Pages deployment is verified after the redesign.
 
 ## 8. Pending client inputs
-- Original logo PNG must be committed to `public/assets/branding/`.
+- Original logo PNGs are committed to `public/assets/branding/` and integrated (30 Nov 2026).
 - Approved cleaning photos / team photos and image usage permission.
 - Exact service list, inclusions and exclusions.
 - Confirmed service areas and business hours.

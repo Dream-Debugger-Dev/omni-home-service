@@ -16,7 +16,7 @@
 - [x] Google listing URL recorded
 - [x] Google screenshot snapshot recorded: 5.0 / 27 reviews
 - [x] Phone, email and WhatsApp destination recorded
-- [ ] Commit original logo PNG to public/assets/branding/
+- [x] Commit original logo PNG and brand kit to public/assets/branding/ (30 Nov 2026)
 - [ ] Confirm full service catalogue and inclusions
 - [ ] Confirm operating hours and service areas
 - [ ] Collect approved cleaning/team photos
@@ -27,7 +27,9 @@
 - [x] Replace previous green/lime direction in project brief
 - [x] Define logo-derived red / charcoal / white palette
 - [x] Define cleaning-focused sitemap and user journeys
-- [ ] Integrate original Omni logo asset
+- [x] Integrate original Omni logo asset: header, footer, About, favicons, link preview, structured data (30 Nov 2026)
+- [x] Move the four service illustrations to public/assets/services/ and show them on the service cards
+- [x] Replace the green/lime styles with the red / charcoal / white palette site-wide
 - [ ] Rebuild header and hero for cleaning services
 - [ ] Add trust/value proposition and manual Google rating
 - [ ] Build four photo-led service cards

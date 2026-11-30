@@ -11,6 +11,7 @@
 ## Product
 | File | Purpose |
 |---|---|
+| `ASSET-MANIFEST.md` | Every brand asset: original, web copy, where it is used, how to regenerate |
 | `product/PROJECT_BRIEF.md` | Project objective and known facts |
 | `product/PRD.md` | Product requirements and acceptance criteria |
 | `product/CONTENT_STRATEGY.md` | Audience and content rules |

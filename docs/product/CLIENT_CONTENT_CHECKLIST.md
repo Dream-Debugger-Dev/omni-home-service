@@ -2,7 +2,7 @@
 
 ## Supplied / confirmed
 - [x] Business name: Omni Home Service
-- [x] Original Omni logo PNG supplied in conversation (repository copy still pending)
+- [x] Original Omni logo and brand kit supplied and committed
 - [x] Website reference: https://urbanprodeepcleaning.com/
 - [x] Four service categories shown: Sofa & Upholstery, Kitchen, Bathroom, Window Cleaning
 - [x] Email: omnihomeservice1@gmail.com
@@ -12,7 +12,7 @@
 - [x] Google result screenshot: 5.0 rating / 27 reviews (30 Nov 2026 snapshot)
 
 ## Still needed
-- [ ] Add original logo PNG to `public/assets/branding/`
+- [x] Original logo PNGs added to `public/assets/branding/`
 - [ ] Confirm exact services, inclusions and exclusions
 - [ ] Approved cleaning/team photographs and usage permission
 - [ ] Genuine testimonials and publication permission

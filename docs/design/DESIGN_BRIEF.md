@@ -5,7 +5,7 @@
 Build a confident, clean, conversion-focused home-cleaning website. Follow the broad information architecture and service-card style the client liked in https://urbanprodeepcleaning.com/, while making an original Omni-branded experience.
 
 ## 2. Brand source
-The client's supplied original Omni logo is the primary identity reference. Preserve its house / broom / sparkle motif and original artwork. Do not redraw, distort, recolor or replace the logo without approval. The original PNG must be placed in `public/assets/branding/` before final logo integration.
+The client's supplied original Omni logo is the primary identity reference. Preserve its house / broom / sparkle motif and original artwork. Do not redraw, distort, recolor or replace the logo without approval. The original PNGs are committed in `public/assets/branding/`; see `docs/ASSET-MANIFEST.md`.
 
 ## 3. Proposed logo-derived palette
 | Token | Hex | Use |

@@ -18,7 +18,7 @@ Preserve the client's original red Omni logo and use it as the source for websit
 Values are sampled / proposed from the supplied raster logo and may be fine-tuned against the original PNG. WhatsApp green is reserved for the WhatsApp control only.
 
 ## Typography
-Use a clear, modern sans-serif system with strong headings and highly readable body copy. Existing project fonts may be reused if they suit the client reference direction.
+Manrope (800, tight tracking) for headings and DM Sans for body text, both loaded from Google Fonts. The earlier serif accent (Playfair Display) is removed. Headings carry one red accent word; the hero adds a hand-drawn sweep underneath it. Body text is 15 to 19 px and nothing on the page is under 12 px.
 
 ## Components
 Header with logo, hero, trust points, manual Google rating badge, photo-led service cards, why choose us, about, optional genuine gallery/reviews, FAQ, contact CTA and footer.
@@ -27,7 +27,7 @@ Header with logo, hero, trust points, manual Google rating badge, photo-led serv
 Prefer approved client-owned images. Use properly licensed representative stock images only as temporary placeholders, never as claims of Omni's team or jobs. Do not copy photos from the reference website.
 
 ## Logo
-The original logo asset is not yet committed to the repository. Keep the logo asset slot under `public/assets/branding/`; do not create a replacement wordmark as if it were the approved logo.
+The original logo files are committed under `public/assets/branding/` (brand kit) and the site uses their web-sized copies from `public/assets/branding/web/`: the horizontal logo on white in the header, the white logo on charcoal in the footer, the primary logo on blush in About, and the red mark and a 10% watermark as restrained decoration. Never replace the logo with a text wordmark. Sizes are by height only, so the artwork keeps its ratio. See `docs/ASSET-MANIFEST.md`.
 
 ## Responsive and accessibility
 Mobile-first, no horizontal overflow, accessible menu and FAQ, visible focus, good contrast, descriptive alt text, reduced-motion support and touch-friendly targets.

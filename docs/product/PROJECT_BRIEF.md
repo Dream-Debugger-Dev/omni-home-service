@@ -22,7 +22,7 @@ Create an original, responsive cleaning-services website for Omni Home Service, 
 - Primary contact actions: Call, WhatsApp and email.
 
 ## Pending
-- Original logo PNG still needs to be committed to `public/assets/branding/`.
+- Original logo PNGs are committed to `public/assets/branding/` and integrated (30 Nov 2026).
 - Exact services, inclusions and exclusions
 - Approved photos and usage permission
 - Service area and operating hours

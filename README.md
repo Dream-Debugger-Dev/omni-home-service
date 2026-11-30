@@ -4,7 +4,7 @@ Static, responsive cleaning-services website for Omni Home Service, Hyderabad. T
 
 ## Current direction
 - Cleaning-services-focused website (not general home maintenance).
-- Original client Omni logo and logo-derived red / charcoal / white palette.
+- Original client Omni logo, integrated site-wide, with a logo-derived red / charcoal / white palette.
 - Four service categories shown in client screenshots: Sofa & Upholstery, Kitchen, Bathroom and Window Cleaning.
 - Google rating displayed manually as 5.0 / 27 reviews from the supplied 30 Nov 2026 screenshot; linked to the Google Business Profile. Not live.
 - No paid APIs, backend, database, Worker or billing for v1.
@@ -13,7 +13,7 @@ Static, responsive cleaning-services website for Omni Home Service, Hyderabad. T
 ## Confirmed contact details
 - Business: Omni Home Service
 - Email: omnihomeservice1@gmail.com
-- Phone: 07842306364
+- Phone: 07842306364 (+91 78423 06364)
 - WhatsApp: same number, confirmed
 - Location context: Hyderabad, Telangana, India
 - Google profile: https://maps.app.goo.gl/5rsidWr5NEthbYHBA
@@ -42,11 +42,30 @@ Current preview: https://dream-debugger-dev.github.io/omni-home-service/
 Workflow: `.github/workflows/deploy.yml`  
 Vite base path must remain relative: `./`.
 
-## Brand asset
-The original Omni logo was supplied in the conversation but has not yet been committed to `public/assets/branding/`. Add the original PNG there before claiming logo integration. Do not recreate it or replace it with an AI-generated mark.
+## Brand assets
+The client-supplied Omni artwork is committed and integrated. Never recreate the logo with text or CSS, or replace it with a generated mark. `docs/ASSET-MANIFEST.md` lists every file and where it is used.
+
+| Location | Contents |
+|---|---|
+| `public/assets/branding/` | Original logos, marks, social and print artwork, and the favicon ZIP (the brand kit; the site does not load these large files) |
+| `public/assets/branding/web/` | Web-sized WebP/PNG copies the pages load. Generated, do not edit |
+| `public/assets/services/` | The four service catalogue illustrations |
+| `public/` | Favicons, Apple touch icon, `favicon.ico`, web manifest |
+
+Where they appear: horizontal logo in the header, white logo in the footer, primary logo in About, red mark in the hero, a low-opacity watermark as decoration, the business card in the approach section, the WhatsApp profile picture on the contact card, and the social cover as the link preview image.
+
+The service images are designed illustrations, not photos of completed work, and the page says so.
+
+If an original file changes, regenerate the web copies and favicons (needs Python 3 and Pillow), then rebuild:
+```bash
+python scripts/optimize-brand-assets.py
+npm run build
+```
+Image URLs are document-relative (`./assets/...`), built with `assetUrl()` in `src/lib/assets.ts`, so they work on the GitHub Pages project path and on a custom domain.
 
 ## Core documents
 - `AGENTS.md`: coding-agent rules and client direction
+- `docs/ASSET-MANIFEST.md`: every brand asset, its web copy and where it is used
 - `docs/product/PRD.md`: goals, scope and acceptance criteria
 - `docs/design/DESIGN_BRIEF.md`: red identity, responsive and visual direction
 - `docs/engineering/SITE_NAVIGATION_FLOW.md`: sitemap, user journeys and static architecture
