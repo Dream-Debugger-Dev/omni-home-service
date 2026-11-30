@@ -1,27 +1,33 @@
-# Content Strategy
+# Content Strategy — Omni Home Service
 
-## Primary audience
-People and organizations in Hyderabad who are evaluating home cleaning or related services. Confirm exact target segments with the client.
+## Audience
+People in Hyderabad looking for home deep cleaning and related cleaning services.
 
-## Communication goals
-1. Explain what Omni Home Service actually offers.
-2. Make service details easy to scan.
-3. Establish trust using verifiable information and approved imagery.
-4. Make it easy to call or email the business.
+## Main conversion goal
+Make visitors contact Omni by phone or WhatsApp; email is a secondary enquiry route.
 
-## Proposed content sections
-- Homepage hero and primary contact CTA
-- Services overview
-- About the business
-- How the service process works
-- Approved project gallery
-- Verified customer reviews
-- Frequently asked questions
-- Contact details and footer
+## Content order
+1. Home deep-cleaning hero
+2. Trust points supplied by the client
+3. Google rating snapshot (5.0 / 27, manual, linked to Google)
+4. Four cleaning service cards
+5. Why choose Omni / enquiry process
+6. About
+7. Genuine gallery and testimonials only if supplied
+8. Cleaning FAQs
+9. Contact and footer
 
-## Content rules
-- Use plain, specific language.
-- Do not invent testimonials, review counts, prices, guarantees, years of experience, certifications or operating hours.
-- Do not claim service availability in a neighbourhood until confirmed.
-- Clearly distinguish stock photography from actual client work.
-- Client must approve final copy before launch.
+## Client-supplied service card themes
+- Sofa & Upholstery Cleaning
+- Kitchen Cleaning
+- Bathroom Cleaning
+- Window Cleaning
+
+Descriptions in the screenshots are draft source copy; confirm exact inclusions and claims with the client.
+
+## Writing rules
+- Keep copy specific, concise and easy to scan.
+- Never invent review quotes, prices, guarantees, years of experience, certifications, hours, service areas or service inclusions.
+- Never describe the manual Google rating as live.
+- Stock images must not be presented as Omni's own work or team.
+- Do not add unrelated maintenance, pest control or workplace services without client approval.
