@@ -11,34 +11,36 @@
 - [ ] Verify first deployment
 
 ## Phase 1 — Client discovery
-- [ ] Confirm exact service catalogue
+- [ ] Confirm exact service catalogue and inclusions
 - [ ] Confirm service areas and operating hours
 - [ ] Collect approved photos and testimonials
 - [ ] Confirm and purchase domain
-- [ ] Agree brand direction and logo brief
+- [ ] Approve proposed brand direction and logo brief
 
 ## Phase 2 — Design
-- [ ] Sitemap and user journeys
-- [ ] Wireframes
-- [ ] Design tokens and typography
-- [ ] Homepage visual direction
-- [ ] Responsive component specifications
+- [x] Establish proposed visual direction and palette
+- [x] Create homepage wireframe
+- [x] Define typography and responsive principles
+- [x] Implement first responsive homepage concept
+- [ ] Obtain client approval for visual direction
+- [ ] Replace illustrative imagery with approved client assets
 
 ## Phase 3 — Implementation
-- [ ] Header and navigation
-- [ ] Hero and primary CTA
-- [ ] Services overview
-- [ ] About and trust sections
-- [ ] Gallery and reviews (approved content only)
-- [ ] FAQs
-- [ ] Contact section and footer
-- [ ] Motion and interaction polish
+- [x] Header and responsive navigation
+- [x] Hero and primary contact CTA
+- [x] Services overview (broad enquiry categories; confirm exact scope)
+- [x] Approach / enquiry process section
+- [x] About section
+- [x] FAQ accordion
+- [x] Contact CTA and footer
+- [ ] Add verified testimonials / gallery only if supplied and approved
+- [ ] Accessibility and interaction QA
+- [ ] Mobile and desktop visual QA
 
 ## Phase 4 — Quality and launch
-- [ ] Accessibility review
-- [ ] Mobile and desktop QA
-- [ ] SEO metadata and structured data
-- [ ] Image optimization
-- [ ] Production build and deployment check
+- [ ] Verify GitHub Actions build and deployment
+- [ ] Confirm all service and contact copy with client
+- [ ] SEO metadata, canonical URL and structured data
+- [ ] Replace remote placeholder imagery with approved optimized assets
 - [ ] Connect custom domain and enforce HTTPS
-- [ ] Client approval
+- [ ] Client approval and launch
