@@ -1,6 +1,8 @@
 # Implementation Plan
 ## Omni Home Service — Delivery Roadmap
 
+This is the single delivery checklist for the project (it replaces the former `DEVELOPMENT_PLAN.md`).
+
 ## Phase 0 — Project foundation
 - [x] Create public GitHub repository
 - [x] Select GitHub Pages-compatible stack
@@ -9,12 +11,18 @@
 - [x] Add GitHub Actions workflow
 - [x] Add business contact configuration
 - [x] Add AI coding instructions and initial project documentation
+- [x] Organize documentation into `docs/` topic folders and split the homepage into components, sections and data files
+- [x] Commit `package-lock.json` and install with `npm ci` in CI for reproducible builds
+- [x] Enable GitHub Pages with **GitHub Actions** as the source (repository Settings → Pages)
+- [ ] Verify the first successful deployment
 
 **Exit criteria:** Repository structure and static build pipeline are ready for local verification.
 
 ## Phase 1 — Requirements and client discovery
 - [x] Draft PRD
 - [x] Record known business contact details
+- [x] Confirm the business number supports WhatsApp
+- [x] Record the reference website (inspiration only): yoururbancleaning.com
 - [ ] Confirm exact services and inclusions
 - [ ] Confirm service coverage and operating hours
 - [ ] Confirm pricing / quote process

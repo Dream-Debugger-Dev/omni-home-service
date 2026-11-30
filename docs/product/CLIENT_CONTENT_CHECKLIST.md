@@ -6,7 +6,7 @@
 - [ ] Brand colors and typography preferences
 
 ## Services
-- [ ] Exact service list
+- [ ] Exact service list. Discussion starter only, not a claim: the reference site (yoururbancleaning.com) lists carpet, kitchen, window, bathroom, floor, and sofa & upholstery cleaning. Ask which of these Omni offers, and what else.
 - [ ] Service descriptions and inclusions
 - [ ] Exclusions or limitations
 - [ ] Pricing or quote policy
@@ -27,6 +27,7 @@
 ## Contact and digital presence
 - [x] Email: omnihomeservice1@gmail.com
 - [x] Phone: 07842306364
-- [ ] Confirm whether this number supports WhatsApp
+- [x] The number supports WhatsApp (confirmed 30 Nov 2026)
 - [ ] Social media URLs
+- [ ] Google Business Profile: does one exist, and who manages it?
 - [ ] Domain name purchased and confirmed

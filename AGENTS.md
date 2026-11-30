@@ -41,4 +41,10 @@ Never fabricate prices, ratings, testimonials, customer counts, experience years
 - Keep metadata, sitemap, robots.txt and canonical domain consistent after the domain is confirmed.
 
 ## Workflow
-Before implementing a major section, consult `PROJECT_BRIEF.md`, `DEVELOPMENT_PLAN.md` and `DESIGN_SYSTEM.md`. Update documentation when decisions change. Do not silently change the approved stack or deployment model.
+Before implementing a major section, consult `docs/product/PROJECT_BRIEF.md`, `docs/delivery/IMPLEMENTATION_PLAN.md` and `docs/design/DESIGN_SYSTEM.md`. `docs/README.md` indexes every project document. Update documentation when decisions change. Do not silently change the approved stack or deployment model.
+
+## Repository layout
+- Root holds only `README.md`, `AGENTS.md`, build configuration and the `src/`, `public/`, `docs/` and `.github/` folders. New documents go into the matching `docs/` topic folder.
+- `src/config` holds confirmed business facts, `src/data` holds page content, `src/lib` holds helpers, `src/components` holds reusable UI and layout, `src/sections` holds page sections and `src/pages` composes pages.
+- Styles live in `src/styles`: `index.css` imports the partials in cascade order (tokens, base, shared components, layout, sections, motion). Each partial keeps its own responsive overrides at its end.
+- Build contact links (`tel:`, `mailto:`, WhatsApp) through `src/lib/contact.ts`, never by hand.

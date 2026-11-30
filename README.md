@@ -3,12 +3,12 @@
 Premium, responsive static website for Omni Home Service, Hyderabad.
 
 ## Project status
-Foundation initialized. Full brand identity and production website content are pending client approval.
+First homepage concept built and organized into components, sections and data files. Brand identity, the service catalogue and production content are pending client approval.
 
 ## Confirmed business details
 - **Business:** Omni Home Service
 - **Email:** omnihomeservice1@gmail.com
-- **Phone:** 07842306364
+- **Phone:** 07842306364 (also on WhatsApp)
 - **Location:** Hyderabad, Telangana, India
 - **Repository:** Public
 - **Hosting target:** GitHub Pages
@@ -23,10 +23,12 @@ Foundation initialized. Full brand identity and production website content are p
 - GitHub Actions + GitHub Pages
 
 ## Local development
+Requires Node.js 22 or newer (CI builds with Node 22).
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+`npm ci` installs the exact versions pinned in `package-lock.json`. Use `npm install <package>` only when adding or upgrading a dependency, and commit the updated lockfile.
 
 ## Production checks
 ```bash
@@ -36,9 +38,9 @@ npm run preview
 ```
 
 ## GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Select **GitHub Actions** as the build and deployment source.
-3. Push to `main`; the workflow at `.github/workflows/deploy.yml` builds and deploys `dist/`.
+**Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** (enabled 30 Nov 2026). Do not add the suggested "Jekyll" or "Static HTML" workflows; the project's own workflow already builds the site.
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which installs with `npm ci`, builds and deploys `dist/` to https://dream-debugger-dev.github.io/omni-home-service/. It can also be started by hand from the **Actions** tab (**Run workflow**).
 
 The Vite base path is relative (`./`) to support both the repository Pages URL and the final custom domain.
 
@@ -58,49 +60,48 @@ Do not publish invented prices, years of experience, ratings, testimonials, guar
 
 ```text
 omni-home-service/
-├── .github/workflows/deploy.yml
-├── public/
-│   ├── assets/
-│   │   ├── branding/
-│   │   └── images/
+├── .github/workflows/deploy.yml   # Build and deploy to GitHub Pages
+├── public/                        # Copied to dist/ as-is
+│   ├── assets/branding/           # Approved logo files (pending)
+│   ├── assets/images/             # Approved, optimized photos (pending)
 │   └── robots.txt
 ├── src/
+│   ├── main.tsx                   # Entry point
+│   ├── App.tsx                    # Shell: top bar, header, page, footer
+│   ├── config/business.ts         # Confirmed business facts (single source)
+│   ├── data/                      # Page content: navigation, services, FAQs, steps
+│   ├── lib/                       # Helpers: contact links, class names
+│   ├── hooks/                     # Reusable React hooks
 │   ├── components/
-│   ├── config/business.ts
-│   ├── data/
-│   ├── hooks/
-│   ├── lib/
-│   ├── pages/
-│   ├── sections/
-│   ├── styles/index.css
-│   ├── App.tsx
-│   └── main.tsx
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── CLIENT_CONTENT_CHECKLIST.md
-│   ├── COMPONENT_ARCHITECTURE.md
-│   ├── DOMAIN_SETUP.md
-│   ├── RESPONSIVE_GUIDELINES.md
-│   └── USER_JOURNEYS.md
-├── AGENTS.md
-├── CONTENT_STRATEGY.md
-├── DESIGN_SYSTEM.md
-├── DEVELOPMENT_PLAN.md
-├── PROJECT_BRIEF.md
-├── SEO_STRATEGY.md
-├── package.json
+│   │   ├── layout/                # TopBar, SiteHeader, SiteFooter
+│   │   └── ui/                    # Wordmark, Eyebrow, EnquiryLink
+│   ├── sections/                  # Homepage sections (Hero, Services, FAQ, …)
+│   ├── pages/HomePage.tsx         # Composes the sections
+│   └── styles/
+│       ├── index.css              # Imports the partials in cascade order
+│       ├── tokens.css, base.css, motion.css
+│       ├── components/            # Shared typography, buttons, links, wordmark
+│       ├── layout/                # Shell, top bar, header, footer
+│       └── sections/              # One file per homepage section
+├── docs/                          # All project documents (index: docs/README.md)
+│   ├── product/                   # Brief, PRD, content strategy, journeys, client checklist
+│   ├── design/                    # Design brief, design system, wireframe, responsive rules
+│   ├── engineering/               # Architecture, components, navigation flow, domain setup
+│   ├── seo/                       # SEO strategy
+│   └── delivery/                  # Implementation plan, Kiro handoff
+├── AGENTS.md                      # Instructions for coding agents
+├── index.html
+├── package.json / package-lock.json
 ├── vite.config.ts
 └── tsconfig*.json
 ```
 
-See `docs/ARCHITECTURE.md` for layer responsibilities, `docs/HOMEPAGE_WIREFRAME.md` for the page blueprint, `docs/KIRO_HANDOFF.md` for the next Kiro steps and `AGENTS.md` for coding-agent instructions.
+## Project documents
 
-## Core project documents
+`docs/README.md` lists every document and what it is for. Before major implementation changes, review:
+- `docs/product/PRD.md`: product goals, scope, requirements and acceptance criteria
+- `docs/design/DESIGN_BRIEF.md`: visual identity proposal, typography, responsive behaviour and accessibility
+- `docs/engineering/SITE_NAVIGATION_FLOW.md`: sitemap, user journeys, navigation destinations, stack and hosting
+- `docs/delivery/IMPLEMENTATION_PLAN.md`: phased delivery, QA and launch checklist
 
-Before major implementation changes, review these four planning documents:
-- `PRD.md` — product goals, scope, requirements and acceptance criteria
-- `DESIGN_BRIEF.md` — visual identity proposal, typography, responsive behaviour and accessibility
-- `SITE_NAVIGATION_FLOW.md` — sitemap, user journeys, navigation destinations, stack and hosting
-- `IMPLEMENTATION_PLAN.md` — phased delivery, QA and launch checklist
-
-These documents distinguish confirmed client facts from proposals and pending client approvals.
+These documents distinguish confirmed client facts from proposals and pending client approvals. `AGENTS.md` holds the coding-agent instructions and `docs/delivery/KIRO_HANDOFF.md` the next Kiro steps.

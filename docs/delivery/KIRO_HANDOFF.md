@@ -4,17 +4,22 @@ The repository already contains the first coded homepage concept. Do not recreat
 
 ## First actions
 1. Run `git pull origin main` to fetch the latest remote commits.
-2. Read `AGENTS.md`, `PROJECT_BRIEF.md`, `DESIGN_SYSTEM.md`, `DEVELOPMENT_PLAN.md` and `docs/HOMEPAGE_WIREFRAME.md`.
-3. Run `npm install`.
+2. Read `AGENTS.md`, `docs/product/PROJECT_BRIEF.md`, `docs/design/DESIGN_SYSTEM.md`, `docs/delivery/IMPLEMENTATION_PLAN.md` and `docs/design/HOMEPAGE_WIREFRAME.md`.
+3. Run `npm ci` (installs the versions pinned in `package-lock.json`).
 4. Run `npm run typecheck` and `npm run build`.
 5. Fix any genuine compile or accessibility issues before adding new visual features.
 6. Run `npm run dev` and review the page at mobile, tablet and desktop widths.
 
 ## Current implementation
-- `src/App.tsx`: complete first homepage concept with header, hero, service enquiry cards, approach, about, FAQ accordion, contact CTA and footer.
-- `src/styles/index.css`: responsive visual system and page styling.
+- `src/App.tsx`: page shell (top bar, header, homepage, footer).
+- `src/pages/HomePage.tsx`: composes the homepage sections in `src/sections/` (hero, intro statement, services, approach, about, FAQ accordion, contact CTA).
+- `src/components/layout/` and `src/components/ui/`: top bar, header with mobile menu, footer, wordmark, eyebrow label and email enquiry link.
+- `src/data/`: navigation, service cards, FAQs and approach steps.
+- `src/lib/contact.ts`: builds every `tel:` and `mailto:` link from `src/config/business.ts`.
+- `src/styles/`: `index.css` imports the token, base, component, layout and section partials in cascade order.
 - `src/config/business.ts`: single source for confirmed business details.
 - `index.html`: title, description and social metadata.
+- The 30 Nov 2026 reorganization moved code without changing the page: full-page renders at 320, 375, 768, 1024 and 1440 px matched the earlier build pixel for pixel.
 
 ## Important constraints
 - The proposed palette is Forest / Warm Ivory / Citrus / Sage. It is not yet client-approved.

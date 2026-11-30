@@ -1,12 +1,14 @@
 # Project Brief — Omni Home Service
 
 ## Objective
-Create an original, premium, mobile-first static website for Omni Home Service. The supplied reference website is inspiration only; do not copy its branding, layouts, copy or assets.
+Create an original, premium, mobile-first static website for Omni Home Service. The supplied reference website (yoururbancleaning.com) is inspiration only; do not copy its branding, layouts, copy or assets.
+
+The client's goal is leads: the site should rank when people in Hyderabad search for cleaning services, and turn those visits into calls and WhatsApp messages.
 
 ## Confirmed facts
 - Business name: Omni Home Service
 - Email: omnihomeservice1@gmail.com
-- Phone: 07842306364
+- Phone: 07842306364 (also on WhatsApp, confirmed 30 Nov 2026)
 - Location: Hyderabad, Telangana, India
 - Hosting: GitHub Pages
 - Repository visibility: Public

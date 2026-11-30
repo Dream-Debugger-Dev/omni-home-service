@@ -55,13 +55,16 @@ Visitor browser → GitHub Pages static files → React application.
 
 ### Source organisation
 - src/config — confirmed business configuration
-- src/components — reusable UI and layout components
-- src/sections — homepage sections
-- src/pages — page composition if additional pages are approved
+- src/components/layout — top bar, header, footer
+- src/components/ui — wordmark, eyebrow label, enquiry link
+- src/sections — homepage sections, one component each
+- src/pages — page composition (HomePage); new pages go here if approved
 - src/data — structured website content
 - src/hooks — reusable React hooks
-- src/lib — shared utilities
-- src/styles — global styles and design tokens
+- src/lib — shared utilities, including contact-link builders
+- src/styles — global styles, design tokens and per-section partials
+
+See `ARCHITECTURE.md` for the full layer and style rules.
 - public/assets — images, branding and static assets
 - docs — project and implementation documentation
 
@@ -89,7 +92,7 @@ Do not commit a placeholder CNAME or invent DNS records.
 - Email: mailto:omnihomeservice1@gmail.com
 - Phone: tel:07842306364
 
-No WhatsApp destination is assumed; confirm whether the number supports WhatsApp before adding a WhatsApp CTA.
+- WhatsApp: the same number supports WhatsApp (confirmed 30 Nov 2026), so a WhatsApp CTA may link to `https://wa.me/917842306364`. Build it in `src/lib/contact.ts`, like the other links.
 
 ## 8. Technical constraints
 - Static-only for v1; no API or secret keys.
