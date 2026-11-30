@@ -1,0 +1,55 @@
+# Omni Home Service
+
+Premium, responsive static website for Omni Home Service, Hyderabad.
+
+## Project status
+Foundation initialized. Full brand identity and production website content are pending client approval.
+
+## Confirmed business details
+- **Business:** Omni Home Service
+- **Email:** omnihomeservice1@gmail.com
+- **Phone:** 07842306364
+- **Location:** Hyderabad, Telangana, India
+- **Repository:** Public
+- **Hosting target:** GitHub Pages
+- **Domain:** To be purchased; final domain not yet selected
+
+## Stack
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Motion for React
+- Lucide React
+- GitHub Actions + GitHub Pages
+
+## Local development
+```bash
+npm install
+npm run dev
+```
+
+## Production checks
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+## GitHub Pages
+1. Open repository **Settings → Pages**.
+2. Select **GitHub Actions** as the build and deployment source.
+3. Push to `main`; the workflow at `.github/workflows/deploy.yml` builds and deploys `dist/`.
+
+The Vite base path is relative (`./`) to support both the repository Pages URL and the final custom domain.
+
+## Custom domain
+The domain has not been purchased. Once confirmed:
+1. Add it under **Settings → Pages → Custom domain**.
+2. Configure the DNS records provided by GitHub for the selected domain.
+3. Wait for DNS verification and enable **Enforce HTTPS**.
+4. Update canonical metadata, sitemap and robots.txt to the confirmed domain.
+
+Do not add a placeholder CNAME or invent DNS records.
+
+## Content integrity
+Do not publish invented prices, years of experience, ratings, testimonials, guarantees, certifications, service areas or opening hours. Confirm all business claims and use approved client assets before launch.
