@@ -1,44 +1,33 @@
 # Design System — Omni Home Service
 
-## Direction: Quiet confidence / considered home care
+**Status:** Client-reference aligned proposal, based on supplied Omni logo (30 Nov 2026).
 
-The proposed digital direction is an editorial, premium home-care identity: warm, tactile, spacious and contemporary. It should feel closer to a considered interiors publication than a generic cleaning-company template.
+## Brand principle
+Preserve the client's original red Omni logo and use it as the source for website colors. Do not apply the previous forest-green / lime concept. Do not redraw or recolor the logo.
 
-**Status:** This direction is implemented in the first homepage concept. Palette and visual identity remain proposed until client approval. The text-based wordmark is a temporary treatment, not a final logo.
-
-## Proposed palette
+## Working palette
 | Token | Hex | Role |
 |---|---|---|
-| Forest | #172B25 | Primary brand / dark surfaces |
-| Forest deep | #203B31 | Secondary dark surfaces |
-| Warm ivory | #F5F2E9 | Main canvas |
-| Paper | #FBFAF6 | Light cards / breathing space |
-| Citrus | #C7E66B | Small high-contrast accent |
-| Sage | #B9C4BA | Muted supporting tone |
+| Omni Red | #EC080A | Primary actions, highlights, key icons |
+| Deep Red | #97090C | Hover states and deeper red accents |
+| Charcoal | #171717 | Main text and dark sections |
+| White | #FFFFFF | Main background and cards |
+| Soft Blush | #FFF1F1 | Soft accent surfaces |
+| Slate Grey | #6B7280 | Secondary text and borders |
+
+Values are sampled / proposed from the supplied raster logo and may be fine-tuned against the original PNG. WhatsApp green is reserved for the WhatsApp control only.
 
 ## Typography
-- Display: Manrope — confident, contemporary headlines.
-- Editorial accent: Playfair Display italic — warmth and contrast.
-- Body / UI: DM Sans — clear, compact interface text.
+Use a clear, modern sans-serif system with strong headings and highly readable body copy. Existing project fonts may be reused if they suit the client reference direction.
 
-## Visual language
-- Large editorial headlines with selective serif italics.
-- Wide architectural / interior imagery with generous cropping.
-- Thin rules, restrained iconography and simple geometry.
-- Rectangular CTAs, small uppercase eyebrow labels and ample whitespace.
-- Avoid excessive gradients, glassmorphism, generic blue tech styling and stock cleaning clichés.
+## Components
+Header with logo, hero, trust points, manual Google rating badge, photo-led service cards, why choose us, about, optional genuine gallery/reviews, FAQ, contact CTA and footer.
 
 ## Imagery
-Current remote Unsplash images are illustrative editorial placeholders, not photographs of Omni projects or staff. Replace them with client-approved images before presenting the site as a portfolio of actual work. Confirm usage rights and keep alt text descriptive.
+Prefer approved client-owned images. Use properly licensed representative stock images only as temporary placeholders, never as claims of Omni's team or jobs. Do not copy photos from the reference website.
 
 ## Logo
-No final logo is designed or approved. The small geometric text mark in the current concept is a temporary typographic placeholder and must be replaced after client discussion.
+The original logo asset is not yet committed to the repository. Keep the logo asset slot under `public/assets/branding/`; do not create a replacement wordmark as if it were the approved logo.
 
-## Responsive behaviour
-- Desktop: two-column editorial hero and split feature section.
-- Tablet: compact spacing and fluid typography.
-- Mobile: stacked hero, full-width imagery, collapsible navigation and single-column service cards.
-- Respect reduced-motion preferences and visible keyboard focus.
-
-## Content integrity
-Service categories are broad enquiry pathways based on the business being described as a cleaning and home-maintenance provider. Confirm exact service names, inclusions, availability and service areas with the client before launch. Do not invent prices, guarantees, testimonials, ratings or operating hours.
+## Responsive and accessibility
+Mobile-first, no horizontal overflow, accessible menu and FAQ, visible focus, good contrast, descriptive alt text, reduced-motion support and touch-friendly targets.
