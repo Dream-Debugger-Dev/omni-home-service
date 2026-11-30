@@ -1,10 +1,10 @@
 /* Eyebrow labels */
-.eyebrow { display:flex; align-items:center; gap:11px; color:#6b786d; font-size:9px; font-weight:700; letter-spacing:.19em; line-height:1.5; }
-.eyebrow-line { display:inline-block; width:27px; height:1px; background:#9aa78e; }
-.eyebrow-light { color:#c1cbbd; }
-.eyebrow-light .eyebrow-line { background:var(--lime); }
+.eyebrow { display:flex; align-items:center; gap:12px; margin:0; color:var(--slate); font-size:12px; font-weight:700; letter-spacing:.16em; line-height:1.5; text-transform:uppercase; }
+.eyebrow-line { flex:none; width:28px; height:2px; border-radius:2px; background:var(--red); }
+.eyebrow-light { color:var(--on-dark-muted); }
 
-/* Display headings */
-.hero h1, .section-heading h2, .approach h2, .about h2, .faq-heading h2, .contact-cta h2 { font-family:'Manrope',sans-serif; font-weight:500; letter-spacing:-.075em; line-height:.99; }
-h1 em, h2 em { font-family:'Playfair Display',serif; font-weight:500; color:#81965d; letter-spacing:-.065em; }
-.section-heading h2, .approach h2, .about h2, .faq-heading h2 { font-size:clamp(48px,6vw,72px); margin:23px 0 0; }
+/* Display headings: Manrope, heavy and tight, with one red accent word. */
+h1, h2, h3 { font-family:'Manrope',sans-serif; color:var(--charcoal); }
+.hero h1, .section-heading h2, .approach h2, .about h2, .faq-heading h2, .contact-cta h2 { margin:0; font-weight:800; line-height:1.04; letter-spacing:-.045em; }
+h1 em, h2 em { font-style:normal; color:var(--red); }
+.section-heading h2, .approach h2, .about h2, .faq-heading h2 { margin-top:20px; font-size:clamp(34px,4.4vw,58px); }

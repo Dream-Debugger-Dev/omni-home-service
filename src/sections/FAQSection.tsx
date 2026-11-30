@@ -22,10 +22,22 @@ export function FAQSection() {
             const isOpen = openFaq === index
             return (
               <article className={cx('faq-item', isOpen && 'faq-open')} key={faq.question}>
-                <button type="button" className="faq-question" aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? null : index)}>
-                  <span><small>0{index + 1}</small>{faq.question}</span><ChevronDown size={19} />
-                </button>
-                {isOpen && <p className="faq-answer">{faq.answer}</p>}
+                <h3>
+                  <button
+                    type="button"
+                    className="faq-question"
+                    id={`faq-question-${index}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                  >
+                    <span><small>0{index + 1}</small>{faq.question}</span><ChevronDown size={20} aria-hidden="true" />
+                  </button>
+                </h3>
+                {/* Closed answers stay in the HTML (hidden) so search engines can read them. */}
+                <div className="faq-answer-wrap" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} hidden={!isOpen}>
+                  <p className="faq-answer">{faq.answer}</p>
+                </div>
               </article>
             )
           })}

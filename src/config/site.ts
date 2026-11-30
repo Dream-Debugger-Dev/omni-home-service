@@ -1,3 +1,5 @@
+import { phoneDisplay } from '../lib/contact'
+import { socialPreview } from './brand'
 import { business } from './business'
 
 /** GitHub Pages address, used until the custom domain is connected. */
@@ -13,9 +15,12 @@ export const site = {
   url: withTrailingSlash(business.website || pagesUrl),
   language: 'en-IN',
   locale: 'en_IN',
-  title: `Home Cleaning Services in Hyderabad | ${business.name}`,
-  description: `Home cleaning and maintenance in ${business.city}. Call or WhatsApp ${business.name} on ${business.phone}, or email us, to talk through what your space needs.`,
-  socialDescription: `Home cleaning and maintenance in ${business.city}. Call or WhatsApp ${business.phone}.`,
-  socialImage: 'social-preview.png',
-  socialImageAlt: `${business.name}: home cleaning in ${business.city}. Call or WhatsApp ${business.phone}.`,
+  title: `Home Deep Cleaning Services in ${business.city} | ${business.name}`,
+  description: `Professional home deep cleaning in ${business.city}: sofa, kitchen, bathroom and window cleaning. Call or WhatsApp ${business.name} on ${phoneDisplay}.`,
+  socialDescription: `Professional home deep cleaning in ${business.city}. Call or WhatsApp ${phoneDisplay}.`,
+  /** Link preview image, relative to the site URL (see src/config/brand.ts). */
+  socialImage: socialPreview.src,
+  socialImageWidth: socialPreview.width,
+  socialImageHeight: socialPreview.height,
+  socialImageAlt: socialPreview.alt,
 } as const

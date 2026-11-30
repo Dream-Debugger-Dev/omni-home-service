@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap');
 @import "tailwindcss";
 
 /*
   Cascade order matters. Shared rules load before the layout and section
   files that refine them; each file keeps its own responsive overrides.
-  The reduced-motion rule loads last so it wins.
+  motion.css loads last so its reduced-motion rule wins.
 */
 @import "./tokens.css";
 @import "./base.css";
@@ -12,7 +12,7 @@
 @import "./components/typography.css";
 @import "./components/buttons.css";
 @import "./components/links.css";
-@import "./components/wordmark.css";
+@import "./components/logo.css";
 
 @import "./layout/shell.css";
 @import "./layout/topbar.css";

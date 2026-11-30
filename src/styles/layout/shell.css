@@ -1,4 +1,6 @@
-.site-shell { overflow: hidden; background: var(--ivory); }
+/* Clip decorative overhang sideways. `clip` (unlike `hidden`) does not make the shell a scroll
+   container, which would stop scroll-driven animations from following the page scroll. */
+.site-shell { overflow-x: hidden; overflow-x: clip; background: var(--white); }
 .section-wrap { width: min(1240px, calc(100% - 96px)); margin: 0 auto; }
 
 @media (max-width: 900px) {

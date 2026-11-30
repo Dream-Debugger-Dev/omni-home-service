@@ -1,6 +1,11 @@
-.button { display:inline-flex; justify-content:center; align-items:center; gap:26px; min-height:53px; padding:0 22px; font-size:11px; font-weight:700; transition:transform .2s ease, background .2s ease; }
-.button:hover { transform:translateY(-3px); }
-.button-dark { background:var(--forest); color:var(--ivory); }
-.button-dark:hover { background:#2d493b; }
-.button-lime { background:var(--lime); color:var(--forest); }
-.button-lime:hover { background:#d5f18b; }
+/* Pill buttons. Every button is at least 52px tall for touch. */
+.button { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:52px; padding:0 26px; border:2px solid transparent; border-radius:999px; font-size:15px; font-weight:700; line-height:1; transition:transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.button svg { flex:none; }
+.button:hover { transform:translateY(-2px); }
+.button-red { background:var(--red); color:var(--white); box-shadow:0 10px 24px rgba(236,8,10,.28); }
+.button-red:hover { background:var(--red-deep); }
+/* WhatsApp green is reserved for WhatsApp controls. Charcoal text keeps it readable (9.5:1). */
+.button-whatsapp { background:var(--whatsapp); color:var(--charcoal); }
+.button-whatsapp:hover { background:var(--whatsapp-deep); }
+.button-outline-light { border-color:rgba(255,255,255,.5); color:var(--white); }
+.button-outline-light:hover { border-color:var(--white); background:var(--white); color:var(--charcoal); }

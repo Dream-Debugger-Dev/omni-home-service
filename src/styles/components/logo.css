@@ -1,0 +1,3 @@
+/* Supplied Omni logo files. Size by height only so the artwork keeps its intrinsic ratio. */
+.site-logo { display:inline-flex; align-items:center; flex:none; line-height:0; }
+.site-logo img { display:block; width:auto; max-width:100%; object-fit:contain; }

@@ -1,27 +1,47 @@
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react'
-import { EnquiryLink } from '../components/ui/EnquiryLink'
+import { ArrowDown, MessageCircle, Phone } from 'lucide-react'
+import { BrandImage } from '../components/ui/BrandImage'
 import { Eyebrow } from '../components/ui/Eyebrow'
+import { Sparkle } from '../components/ui/Sparkle'
+import { brand } from '../config/brand'
+import { business } from '../config/business'
+import { services } from '../data/services'
+import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../lib/contact'
 
 export function HeroSection() {
   return (
     <section className="hero section-wrap">
       <div className="hero-copy">
-        <Eyebrow as="div">HOME, WORK & EVERYTHING IN BETWEEN</Eyebrow>
-        <h1>Come home<br />to <em>care.</em></h1>
-        <p className="hero-description">A little more thought. A little more attention. Home cleaning and maintenance that puts your space first.</p>
+        <Eyebrow as="div">PROFESSIONAL HOME DEEP CLEANING</Eyebrow>
+        <h1>A clean home,<br />a <em>healthy</em> home.</h1>
+        <p className="hero-description">
+          {business.name} cleans sofas and upholstery, kitchens, bathrooms and windows in {business.city}.
+          Call or WhatsApp us to talk through what your home needs.
+        </p>
         <div className="hero-actions">
-          <EnquiryLink className="button button-dark">Tell us what you need <ArrowUpRight size={17} /></EnquiryLink>
-          <a className="text-link" href="#services">Explore services <ArrowDown size={15} /></a>
+          <a className="button button-red" href={phoneHref}><Phone size={18} /> Call {phoneDisplay}</a>
+          <a className="button button-whatsapp" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} /> WhatsApp us
+          </a>
         </div>
-        <div className="hero-footnote"><span className="tiny-spark"><Sparkles size={15} /></span> Thoughtful home care in Hyderabad</div>
+        <a className="text-link hero-more" href="#services">Explore our services <ArrowDown size={15} /></a>
       </div>
-      <div className="hero-visual">
-        <div className="hero-image" role="img" aria-label="Sunlit, thoughtfully styled modern living room" />
-        <div className="image-stamp"><span>THE OMNI<br />FEELING</span><span className="stamp-star">✳</span></div>
-        <div className="hero-caption"><span>01 / A FRESH PERSPECTIVE</span><span>SPACE TO BREATHE.</span></div>
-        <div className="hero-side-note">A BETTER KIND OF HOME CARE</div>
+
+      {/* Decorative: the supplied red brand mark with the four service categories around it. */}
+      <div className="hero-visual" aria-hidden="true">
+        <span className="hero-ring" />
+        <span className="hero-disc" />
+        <BrandImage asset={brand.brandMarkRed} className="hero-mark" decorative loading="eager" />
+        <Sparkle className="spark spark-a" />
+        <Sparkle className="spark spark-b" />
+        <Sparkle className="spark spark-c" />
+        <Sparkle className="spark spark-d" />
+        {services.map(({ number, icon: Icon, short }) => (
+          <span className={`orbit-chip orbit-${number}`} key={number}>
+            <span className="chip-icon"><Icon size={16} strokeWidth={2} /></span>
+            {short}
+          </span>
+        ))}
       </div>
-      <a className="scroll-cue" href="#services"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
     </section>
   )
 }

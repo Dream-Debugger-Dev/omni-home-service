@@ -1,19 +1,24 @@
 import { ArrowUpRight } from 'lucide-react'
+import { BrandImage } from '../components/ui/BrandImage'
+import { EnquiryLink } from '../components/ui/EnquiryLink'
 import { Eyebrow } from '../components/ui/Eyebrow'
-import { emailHref } from '../lib/contact'
+import { brand } from '../config/brand'
+import { business } from '../config/business'
 
 export function AboutSection() {
   return (
     <section className="about section-wrap" id="about">
       <div className="about-label">
-        <Eyebrow>A NOTE ABOUT OMNI</Eyebrow>
-        <span className="about-decoration">✳</span>
+        <Eyebrow>ABOUT OMNI</Eyebrow>
+        <div className="about-logo-card">
+          <BrandImage asset={brand.primaryLogo} className="about-logo" />
+        </div>
       </div>
       <div className="about-content">
-        <h2>More than a task.<br /><em>A feeling.</em></h2>
-        <p>Omni Home Service is here to help you care for the spaces that make up your everyday. Based in Hyderabad, we bring home cleaning and maintenance into one simple conversation.</p>
-        <p>Have a question or a specific requirement? We’d love to hear what you have in mind.</p>
-        <a className="underlined-link" href={emailHref}>Get to know us <ArrowUpRight size={16} /></a>
+        <h2>Home deep cleaning<br />in <em>{business.city}.</em></h2>
+        <p>{business.name} is a home deep cleaning service based in {business.city}. We clean sofas and upholstery, kitchens, bathrooms and windows.</p>
+        <p>Tell us what your home needs by call, WhatsApp or email, and we’ll help you with the next step.</p>
+        <EnquiryLink className="underlined-link">Ask us a question <ArrowUpRight size={16} /></EnquiryLink>
       </div>
     </section>
   )

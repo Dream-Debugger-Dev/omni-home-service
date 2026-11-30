@@ -1,3 +1,4 @@
+import { schemaLogo } from '../config/brand'
 import { business } from '../config/business'
 import { site } from '../config/site'
 import { faqs } from '../data/faqs'
@@ -32,7 +33,8 @@ export function structuredData() {
         name: business.name,
         description: site.description,
         url: site.url,
-        image: absoluteUrl(site.socialImage),
+        logo: { '@type': 'ImageObject', url: absoluteUrl(schemaLogo), width: 512, height: 512 },
+        image: [absoluteUrl(site.socialImage), absoluteUrl(schemaLogo)],
         telephone: phoneE164,
         email: business.email,
         address: {
@@ -81,10 +83,15 @@ export function headTags(): string {
     `<meta property="og:title" content="${escapeHtml(site.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(site.socialDescription)}" />`,
     `<meta property="og:image" content="${escapeHtml(image)}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:type" content="image/png" />`,
+    `<meta property="og:image:width" content="${site.socialImageWidth}" />`,
+    `<meta property="og:image:height" content="${site.socialImageHeight}" />`,
     `<meta property="og:image:alt" content="${escapeHtml(site.socialImageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtml(site.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(site.socialDescription)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(site.socialImageAlt)}" />`,
     `<script type="application/ld+json">${jsonForScript(structuredData())}</script>`,
   ].join('\n    ')
 }

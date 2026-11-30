@@ -1,13 +1,16 @@
-.topline { min-height: 38px; padding: 0 48px; background: var(--forest); color: #e8eadf; display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.topline { min-height:44px; padding:0 48px; display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--charcoal); color:var(--on-dark); font-size:13px; font-weight:500; letter-spacing:.03em; }
 .topline span, .topline a { display:flex; align-items:center; gap:9px; }
-.topline a { color:var(--lime); }
-.topline-dot { width:6px; height:6px; border-radius:50%; background:var(--lime); display:inline-block; }
+.topline a { min-height:44px; color:var(--white); font-weight:700; }
+.topline a:hover { color:var(--red-on-dark); }
+.topline-dot { flex:none; width:7px; height:7px; border-radius:50%; background:var(--red); }
 
 @media (max-width: 900px) {
-  .topline { padding:0 28px; }
+  .topline { min-height:44px; padding:0 28px; }
+  .topline a { min-height:44px; }
 }
+/* On phones the strip is just a tap-to-call line. */
 @media (max-width: 680px) {
-  .topline { padding:0 20px; min-height:34px; font-size:8px; }
-  .topline > span { max-width:68%; }
-  .topline a { font-size:8px; }
+  .topline { padding:0 20px; min-height:44px; justify-content:center; }
+  .topline > span { display:none; }
+  .topline a { min-height:44px; }
 }

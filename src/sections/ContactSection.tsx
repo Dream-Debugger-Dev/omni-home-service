@@ -1,17 +1,35 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Mail, MessageCircle, Phone } from 'lucide-react'
+import { BrandImage } from '../components/ui/BrandImage'
 import { EnquiryLink } from '../components/ui/EnquiryLink'
 import { Eyebrow } from '../components/ui/Eyebrow'
+import { brand } from '../config/brand'
+import { business } from '../config/business'
+import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../lib/contact'
 
 export function ContactSection() {
   return (
     <section className="contact-cta section-wrap" id="contact">
-      <div className="contact-orbit orbit-one" />
-      <div className="contact-orbit orbit-two" />
-      <Eyebrow light>YOUR SPACE, YOUR CALL</Eyebrow>
-      <h2>Shall we make<br />room for <em>better?</em></h2>
-      <p className="contact-description">Tell us what you’re looking for. We’ll take it from there, one conversation at a time.</p>
-      <EnquiryLink className="button button-lime">Get in touch <ArrowUpRight size={17} /></EnquiryLink>
-      <span className="cta-flower">✳</span>
+      <span className="contact-ring ring-one" aria-hidden="true" />
+      <span className="contact-ring ring-two" aria-hidden="true" />
+      <BrandImage asset={brand.watermark} className="contact-watermark" decorative />
+      <div className="contact-copy">
+        <Eyebrow light>BOOK YOUR CLEANING TODAY</Eyebrow>
+        <h2>Ready for a<br /><em>cleaner</em> home?</h2>
+        <p className="contact-description">Call us, message us on WhatsApp or send an email. Tell us what your home needs: sofa, kitchen, bathroom or windows.</p>
+        <div className="contact-actions">
+          <a className="button button-red" href={phoneHref}><Phone size={18} /> Call {phoneDisplay}</a>
+          <EnquiryLink className="button button-outline-light"><Mail size={18} /> Email us</EnquiryLink>
+        </div>
+      </div>
+      <a className="wa-card" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer">
+        <BrandImage asset={brand.whatsappProfile} className="wa-avatar" decorative />
+        <span className="wa-text">
+          <strong>{business.name}</strong>
+          <small>Chat on WhatsApp</small>
+          <small>{phoneDisplay}</small>
+        </span>
+        <span className="wa-go" aria-hidden="true"><MessageCircle size={24} /></span>
+      </a>
     </section>
   )
 }

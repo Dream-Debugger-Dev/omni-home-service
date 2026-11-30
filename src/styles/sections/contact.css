@@ -1,15 +1,32 @@
-.contact-cta { position:relative; isolation:isolate; overflow:hidden; margin-top:100px; margin-bottom:100px; padding:90px 9%; background:var(--forest); color:var(--ivory); }
-.contact-cta h2 { position:relative; z-index:1; margin:25px 0 17px; font-size:clamp(58px,7vw,86px); }
-.contact-cta h2 em { color:var(--lime); }
-.contact-description { position:relative; z-index:1; max-width:370px; margin-bottom:29px; color:#c0c9bf; font-size:12px; line-height:1.85; }
-.contact-cta .button { position:relative; z-index:1; }
-.contact-orbit { position:absolute; z-index:-1; border:1px solid rgba(217,231,197,.12); border-radius:50%; }
-.orbit-one { width:480px; height:480px; right:-80px; top:-190px; }
-.orbit-two { width:330px; height:330px; right:-5px; top:-115px; }
-.cta-flower { position:absolute; right:12%; bottom:5%; color:rgba(199,230,107,.28); font-size:120px; }
+.contact-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:36px clamp(24px,5vw,64px); margin-block:clamp(56px,8vw,112px); padding:clamp(40px,6vw,84px) clamp(24px,6vw,76px); border-radius:28px; background:var(--charcoal); color:var(--white); }
+.contact-ring { position:absolute; z-index:-1; border:2px solid rgba(236,8,10,.35); border-radius:50%; pointer-events:none; }
+.ring-one { right:-120px; top:-220px; width:520px; height:520px; }
+.ring-two { right:-30px; top:-130px; width:340px; height:340px; border-style:dashed; border-color:rgba(236,8,10,.28); }
+.contact-watermark { position:absolute; z-index:-1; right:-40px; bottom:-70px; width:min(380px,60%); height:auto; pointer-events:none; }
+.contact-copy { position:relative; z-index:1; }
+.contact-cta h2 { margin:22px 0 18px; color:var(--white); font-size:clamp(38px,5vw,68px); }
+.contact-description { max-width:460px; margin:0 0 30px; color:var(--on-dark-muted); font-size:16px; line-height:1.75; }
+.contact-actions { display:flex; flex-wrap:wrap; gap:12px; }
 
-@media (max-width: 680px) {
-  .contact-cta { width:calc(100% - 40px); margin-top:60px; margin-bottom:60px; padding:65px 25px; }
-  .contact-cta h2 { font-size:62px; }
-  .cta-flower { right:2%; bottom:1%; font-size:80px; }
+/* WhatsApp contact card, styled like a chat contact, with the supplied profile picture. */
+.wa-card { position:relative; z-index:1; display:flex; align-items:center; gap:16px; padding:18px 20px; border:1px solid var(--line-on-dark); border-radius:22px; background:rgba(255,255,255,.06); transition:transform .25s ease, background-color .25s ease, border-color .25s ease; }
+.wa-card:hover { transform:translateY(-4px); border-color:var(--whatsapp); background:rgba(255,255,255,.1); }
+.wa-avatar { flex:none; width:72px; height:72px; border-radius:50%; background:var(--white); object-fit:cover; }
+.wa-text { display:flex; flex-direction:column; min-width:0; }
+.wa-text strong { font-size:18px; letter-spacing:-.01em; }
+.wa-text small { color:var(--on-dark-muted); font-size:14px; line-height:1.5; }
+.wa-go { display:grid; place-items:center; flex:none; width:48px; height:48px; margin-left:auto; border-radius:50%; background:var(--whatsapp); color:var(--charcoal); }
+
+@media (max-width: 860px) {
+  .contact-cta { grid-template-columns:1fr; }
+}
+@media (max-width: 480px) {
+  .contact-cta { padding:36px 20px; }
+  .contact-actions .button { flex:1 1 100%; }
+  .wa-card { gap:12px; padding:14px; }
+  .wa-avatar { width:48px; height:48px; }
+  .wa-text strong { font-size:15px; }
+  .wa-text small { font-size:13px; white-space:nowrap; }
+  .wa-go { width:38px; height:38px; }
+  .wa-go svg { width:20px; height:20px; }
 }

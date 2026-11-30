@@ -1,11 +1,17 @@
-/* Proposed palette, pending client approval (docs/design/DESIGN_SYSTEM.md). */
+/* Omni palette derived from the supplied logo (docs/design/DESIGN_SYSTEM.md). */
 :root {
-  --forest: #172b25;
-  --forest-2: #203b31;
-  --ivory: #f5f2e9;
-  --paper: #fbfaf6;
-  --lime: #c7e66b;
-  --sage: #b9c4ba;
-  --muted: #6d776f;
-  --line: rgba(23,43,37,.16);
+  --red: #ec080a;          /* Omni Red: primary actions, highlights, large accent text (4.6:1 on white) */
+  --red-deep: #97090c;     /* Deep Red: hover states */
+  --red-on-dark: #ff6b6d;  /* Small red text on charcoal (6.5:1); Omni Red there is 3.9:1, fine for large text only */
+  --charcoal: #171717;     /* Main text and dark sections */
+  --white: #ffffff;        /* Canvas and cards */
+  --blush: #fff1f1;        /* Soft accent surfaces */
+  --slate: #6b7280;        /* Secondary text on white (4.8:1) */
+  --slate-dark: #4b5563;   /* Body and secondary text, also on blush (6.9:1) */
+  --on-dark: #e5e5e5;      /* Text on charcoal */
+  --on-dark-muted: #a3a3a3;/* Secondary text on charcoal (7:1) */
+  --line: rgba(23,23,23,.12);
+  --line-on-dark: rgba(255,255,255,.16);
+  --whatsapp: #25d366;     /* WhatsApp green: the WhatsApp controls only */
+  --whatsapp-deep: #1ebe5a;
 }

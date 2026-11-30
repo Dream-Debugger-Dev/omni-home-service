@@ -1,16 +1,20 @@
-import { Leaf, Mail, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
+import { brand } from '../../config/brand'
 import { business } from '../../config/business'
 import { footerNav } from '../../data/navigation'
-import { emailHref, phoneHref } from '../../lib/contact'
-import { Wordmark } from '../ui/Wordmark'
+import { googleRating } from '../../data/googleRating'
+import { emailHref, phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
+import { BrandImage } from '../ui/BrandImage'
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="section-wrap footer-main">
         <div className="footer-brand">
-          <Wordmark className="wordmark-footer" />
-          <p>Thoughtful care for the spaces<br />you call yours.</p>
+          <a className="site-logo site-logo-footer" href="#top" aria-label={`${business.name}, back to top`}>
+            <BrandImage asset={brand.logoOnDark} />
+          </a>
+          <p>Professional home deep cleaning in {business.city}.</p>
         </div>
         <div className="footer-column">
           <span className="footer-label">EXPLORE</span>
@@ -19,17 +23,19 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="footer-column">
-          <span className="footer-label">SAY HELLO</span>
-          <a href={phoneHref}><Phone size={14} /> {business.phone}</a>
-          <a href={emailHref}><Mail size={14} /> {business.email}</a>
-          <span>{business.city}, {business.region}</span>
+          <span className="footer-label">CONTACT</span>
+          <a href={phoneHref}><Phone size={15} /> {phoneDisplay}</a>
+          <a href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+          <a href={emailHref}><Mail size={15} /> {business.email}</a>
+          <a href={googleRating.profileUrl} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Find us on Google</a>
+          <span><MapPin size={15} /> {business.city}, {business.region}</span>
         </div>
-        <div className="footer-note"><Leaf size={21} /><p>A little more care<br />goes a long way.</p></div>
+        <div className="footer-note"><Sparkles size={22} /><p>A clean home,<br />a healthy home.</p></div>
       </div>
       <div className="section-wrap footer-bottom">
         {/* The year is rendered at build time; a visitor's clock may differ, so don't flag the mismatch. */}
         <span suppressHydrationWarning>© {new Date().getFullYear()} {business.name}</span>
-        <span>Made with care, for everyday spaces.</span>
+        <span>Sofa · Kitchen · Bathroom · Windows</span>
         <a href="#top">BACK TO TOP ↑</a>
       </div>
     </footer>
