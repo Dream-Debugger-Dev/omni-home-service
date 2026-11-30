@@ -93,4 +93,4 @@ omni-home-service/
 └── tsconfig*.json
 ```
 
-See `docs/ARCHITECTURE.md` for the layer responsibilities and `AGENTS.md` for the Kiro / coding-agent instructions.
+See `docs/ARCHITECTURE.md` for layer responsibilities, `docs/HOMEPAGE_WIREFRAME.md` for the page blueprint, `docs/KIRO_HANDOFF.md` for the next Kiro steps and `AGENTS.md` for coding-agent instructions.
