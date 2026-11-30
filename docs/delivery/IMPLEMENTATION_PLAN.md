@@ -1,66 +1,74 @@
 # Implementation Plan — Omni Home Service
-**Version:** 2.0 | **Status:** Client-reference aligned redesign
+**Version:** 2.1 | **Updated:** 30 November 2026 | **Status:** Core asset integration complete; homepage audit gaps remain
 
-## Phase 0 — Existing foundation
+## Phase 0 — Foundation
 - [x] Public GitHub repository
-- [x] React / TypeScript / Vite static architecture
-- [x] Tailwind CSS and Lucide
+- [x] React / TypeScript / Vite / Tailwind CSS v4
 - [x] GitHub Actions deployment workflow
 - [x] Static prerender and SEO pipeline
-- [x] Existing responsive homepage scaffold
+- [x] Responsive single-page homepage architecture
 
 ## Phase 1 — Client discovery and content
-- [x] Client-selected website reference recorded: https://urbanprodeepcleaning.com/
-- [x] Original Omni logo supplied in conversation (repository asset still pending)
-- [x] Four service categories extracted from client screenshots
-- [x] Google listing URL recorded
-- [x] Google screenshot snapshot recorded: 5.0 / 27 reviews
-- [x] Phone, email and WhatsApp destination recorded
-- [x] Commit original logo PNG and brand kit to public/assets/branding/ (30 Nov 2026)
-- [ ] Confirm full service catalogue and inclusions
-- [ ] Confirm operating hours and service areas
-- [ ] Collect approved cleaning/team photos
-- [ ] Confirm genuine testimonial use and pricing/quote policy
-- [ ] Confirm final custom domain
+- [x] Client-selected reference recorded: https://urbanprodeepcleaning.com/
+- [x] Original Omni logo and brand kit committed
+- [x] Four client-supplied cleaning categories recorded
+- [x] Google Business Profile link and manual 5.0 / 27 screenshot snapshot recorded
+- [x] Phone, email and WhatsApp destination confirmed
+- [ ] Confirm exact service inclusions / exclusions
+- [ ] Confirm service areas and operating hours
+- [ ] Obtain approved cleaning/team photos and usage rights
+- [ ] Confirm genuine testimonial use and quote/pricing policy
+- [ ] Confirm custom domain
 
-## Phase 2 — Brand and UX redesign
-- [x] Replace previous green/lime direction in project brief
-- [x] Define logo-derived red / charcoal / white palette
-- [x] Define cleaning-focused sitemap and user journeys
-- [x] Integrate original Omni logo asset: header, footer, About, favicons, link preview, structured data (30 Nov 2026)
-- [x] Move the four service illustrations to public/assets/services/ and show them on the service cards
-- [x] Replace the green/lime styles with the red / charcoal / white palette site-wide
-- [ ] Rebuild header and hero for cleaning services
-- [ ] Add trust/value proposition and manual Google rating
-- [ ] Build four photo-led service cards
-- [ ] Rebuild About / why Omni / FAQ / contact / footer
-- [ ] Add floating WhatsApp and mobile call actions
-- [ ] Client review and approval
+## Phase 2 — Brand and asset integration
+- [x] Logo-derived red / charcoal / white design tokens
+- [x] Original logo assets committed to public/assets/branding/
+- [x] Web-sized optimized brand assets generated
+- [x] Four service catalogue illustrations moved to public/assets/services/
+- [x] Favicons and social preview assets generated
+- [x] Header, footer, About and hero use Omni brand assets
+- [x] Service cards use the four catalogue illustrations
+- [x] Illustration disclosure is present
+- [ ] Review whether the business-card image belongs in the approach section
 
-## Phase 3 — Content and polish
-- [ ] Replace illustrative photos with approved/licensed images
-- [ ] Finalize service copy with client
-- [ ] Add gallery only if genuine photos are supplied
-- [ ] Add testimonials only if genuine and approved
-- [ ] Add confirmed service areas and hours only after verification
-- [ ] Refine animations and hover/focus states
+## Phase 3 — Homepage implementation
+- [x] Cleaning-focused hero with Call and WhatsApp CTAs
+- [x] Four cleaning service cards
+- [x] About section
+- [x] Enquiry / approach section
+- [x] Cleaning FAQ section
+- [x] Contact section with Call, WhatsApp and Email
+- [x] Footer with contact and Google profile links
+- [ ] Add the three client-supplied trust/value points as a visible section
+- [ ] Display manual 5.0 / 27 Google rating prominently near hero/trust section
+- [ ] Add accessible floating WhatsApp contact action
+- [ ] Add prominent WhatsApp action in header / mobile navigation
+- [ ] Add mobile call affordance if it does not obscure content
+- [ ] Align navigation anchors and contact navigation
 
-## Phase 4 — QA
+## Phase 4 — Technical and visual QA
+- [x] GitHub Pages workflow exists; latest inspected run #51 succeeded for its commit
+- [x] Vite base is relative (./)
+- [x] index.html favicon and manifest paths changed to relative paths in commit a5d920f
+- [ ] Run clean npm ci
 - [ ] Run npm run typecheck
 - [ ] Run npm run build
+- [ ] Inspect prerendered head metadata and generated sitemap / robots
+- [ ] Verify all local asset URLs on the GitHub Pages project path
 - [ ] Test 320, 375, 640, 768, 900, 1024 and 1440px widths
 - [ ] Verify call, WhatsApp, email and Google profile links
-- [ ] Check keyboard navigation, focus, contrast and tap targets
-- [ ] Check image optimization, layout shifts and console errors
-- [ ] Verify GitHub Actions deployment after redesign
+- [ ] Check keyboard navigation, focus, contrast, reduced motion and touch targets
+- [ ] Inspect live deployment and browser console after the next code update
 
-## Phase 5 — Launch
-- [ ] Client approves preview
-- [ ] Purchase / confirm domain
-- [ ] Configure GitHub Pages custom domain and DNS
-- [ ] Verify HTTPS
-- [ ] Update canonical URL and sitemap
-- [ ] Final content and client sign-off
+## Phase 5 — Client review and launch
+- [ ] Client approves content and visual direction
+- [ ] Replace illustrations with approved/licensed cleaning photos if supplied
+- [ ] Confirm services, areas, hours and quote policy
+- [ ] Add genuine testimonials only with client permission
+- [ ] Confirm/purchase custom domain and configure DNS
+- [ ] Verify HTTPS, canonical URL, sitemap and Search Console
 
-## Scope controls
-No Google Places API, paid API billing, live rating sync, Cloudflare Worker, backend, database, booking, payment or CMS in v1. The 5.0 / 27 rating is manually maintained and links to the Google Business Profile.
+## Scope guardrails
+Static v1 only. No Google Places API, live rating sync, paid APIs, backend, database, Worker, booking, payments, CMS or customer portal. Do not add unapproved home-maintenance, pest-control or workplace services.
+
+See docs/delivery/REPO_AUDIT_2026-11-30.md for the source-based audit and docs/delivery/KIRO_AUDIT_FIX_PROMPT.md for the next implementation task.
