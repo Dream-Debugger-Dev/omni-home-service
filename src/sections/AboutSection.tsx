@@ -4,10 +4,11 @@ import { EnquiryLink } from '../components/ui/EnquiryLink'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { brand } from '../config/brand'
 import { business } from '../config/business'
+import { sectionIds } from '../data/navigation'
 
 export function AboutSection() {
   return (
-    <section className="about section-wrap" id="about">
+    <section className="about section-wrap" id={sectionIds.about}>
       <div className="about-label">
         <Eyebrow>ABOUT OMNI</Eyebrow>
         <div className="about-logo-card">

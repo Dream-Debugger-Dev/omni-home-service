@@ -1,17 +1,17 @@
 import { Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
 import { brand } from '../../config/brand'
 import { business } from '../../config/business'
-import { footerNav } from '../../data/navigation'
+import { footerNav, sectionIds } from '../../data/navigation'
 import { googleRating } from '../../data/googleRating'
 import { emailHref, phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="footer">
       <div className="section-wrap footer-main">
         <div className="footer-brand">
-          <a className="site-logo site-logo-footer" href="#top" aria-label={`${business.name}, back to top`}>
+          <a className="site-logo site-logo-footer" href={`#${sectionIds.top}`} aria-label={`${business.name}, back to top`}>
             <BrandImage asset={brand.logoOnDark} />
           </a>
           <p>Professional home deep cleaning in {business.city}.</p>
@@ -36,7 +36,7 @@ export function SiteFooter() {
         {/* The year is rendered at build time; a visitor's clock may differ, so don't flag the mismatch. */}
         <span suppressHydrationWarning>© {new Date().getFullYear()} {business.name}</span>
         <span>Sofa · Kitchen · Bathroom · Windows</span>
-        <a href="#top">BACK TO TOP ↑</a>
+        <a href={`#${sectionIds.top}`}>BACK TO TOP ↑</a>
       </div>
     </footer>
   )

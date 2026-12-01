@@ -1,9 +1,11 @@
 import { ArrowDown, MessageCircle, Phone } from 'lucide-react'
 import { BrandImage } from '../components/ui/BrandImage'
 import { Eyebrow } from '../components/ui/Eyebrow'
+import { GoogleRatingBadge } from '../components/ui/GoogleRatingBadge'
 import { Sparkle } from '../components/ui/Sparkle'
 import { brand } from '../config/brand'
 import { business } from '../config/business'
+import { sectionIds } from '../data/navigation'
 import { services } from '../data/services'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../lib/contact'
 
@@ -23,7 +25,8 @@ export function HeroSection() {
             <MessageCircle size={18} /> WhatsApp us
           </a>
         </div>
-        <a className="text-link hero-more" href="#services">Explore our services <ArrowDown size={15} /></a>
+        <div className="hero-rating"><GoogleRatingBadge variant="compact" /></div>
+        <a className="text-link hero-more" href={`#${sectionIds.services}`}>Explore our services <ArrowDown size={15} /></a>
       </div>
 
       {/* Decorative: the supplied red brand mark with the four service categories around it. */}

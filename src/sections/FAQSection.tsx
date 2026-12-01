@@ -3,13 +3,14 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { EnquiryLink } from '../components/ui/EnquiryLink'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { faqs } from '../data/faqs'
+import { sectionIds } from '../data/navigation'
 import { cx } from '../lib/classNames'
 
 export function FAQSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
-    <section className="faq-section" id="faq">
+    <section className="faq-section" id={sectionIds.faq}>
       <div className="section-wrap faq-layout">
         <div className="faq-heading">
           <Eyebrow>GOOD TO KNOW</Eyebrow>

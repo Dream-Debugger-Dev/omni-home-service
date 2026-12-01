@@ -25,4 +25,6 @@
   .footer-column:nth-child(3) { grid-column:1 / -1; }
   .footer-bottom { flex-wrap:wrap; justify-content:space-between; padding-top:8px; padding-bottom:8px; }
   .footer-bottom span:nth-child(2) { display:none; }
+  /* Room for the bottom dock if it is ever showing over the footer. */
+  .site-footer { padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px)); }
 }

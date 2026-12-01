@@ -34,9 +34,8 @@ LOGOS = [
     ('omni-brand-mark-red-transparent-4k.png', 'omni-brand-mark-red-320w.webp', 320),
     ('omni-watermark-red-10pct-transparent.png', 'omni-watermark-red-400w.webp', 400),
 ]
-# Opaque artwork: resized only.  (source, output, width)
+# Opaque artwork: resized only.  (source, output, width). The business card is print artwork and is not used on the page.
 PICTURES = [
-    ('omni-business-card-front.png', 'omni-business-card-front-840w.webp', 840),
     ('omni-whatsapp-business-profile-logo.png', 'omni-whatsapp-profile-192w.webp', 192),
 ]
 # Square logo on white for structured data (search engines want a crawlable PNG/JPG/WebP).

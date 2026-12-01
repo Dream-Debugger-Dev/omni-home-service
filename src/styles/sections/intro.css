@@ -1,5 +1,0 @@
-.intro-band { position:relative; overflow:hidden; background:var(--charcoal); color:var(--white); }
-.intro-watermark { position:absolute; right:-30px; bottom:-70px; width:min(360px,55vw); height:auto; pointer-events:none; }
-.intro-inner { position:relative; z-index:1; padding-block:clamp(56px,7vw,96px); }
-.intro-statement { max-width:880px; margin:22px 0 0; font-family:'Manrope',sans-serif; font-size:clamp(24px,3.4vw,42px); font-weight:700; line-height:1.3; letter-spacing:-.03em; }
-.intro-statement em { font-style:normal; color:var(--red); }

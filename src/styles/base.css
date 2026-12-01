@@ -13,3 +13,6 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 ::selection { background: var(--red); color: var(--white); }
+
+/* Text for screen readers only (for example a heading the design shows as a label). */
+.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }

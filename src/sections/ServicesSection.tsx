@@ -2,12 +2,13 @@ import { ArrowUpRight } from 'lucide-react'
 import { BrandImage } from '../components/ui/BrandImage'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { brand } from '../config/brand'
+import { sectionIds } from '../data/navigation'
 import { services } from '../data/services'
 import { whatsappHref, whatsappServiceMessage } from '../lib/contact'
 
 export function ServicesSection() {
   return (
-    <section className="services section-wrap" id="services">
+    <section className="services section-wrap" id={sectionIds.services}>
       <BrandImage asset={brand.watermark} className="services-watermark" decorative />
       <div className="section-heading">
         <div>

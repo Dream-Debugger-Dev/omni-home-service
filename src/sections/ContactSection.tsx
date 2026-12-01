@@ -4,11 +4,12 @@ import { EnquiryLink } from '../components/ui/EnquiryLink'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { brand } from '../config/brand'
 import { business } from '../config/business'
+import { sectionIds } from '../data/navigation'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../lib/contact'
 
 export function ContactSection() {
   return (
-    <section className="contact-cta section-wrap" id="contact">
+    <section className="contact-cta section-wrap" id={sectionIds.contact}>
       <span className="contact-ring ring-one" aria-hidden="true" />
       <span className="contact-ring ring-two" aria-hidden="true" />
       <BrandImage asset={brand.watermark} className="contact-watermark" decorative />

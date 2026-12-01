@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Menu, Phone, X } from 'lucide-react'
+import { Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { brand } from '../../config/brand'
 import { business } from '../../config/business'
-import { primaryNav } from '../../data/navigation'
+import { primaryNav, sectionIds } from '../../data/navigation'
 import { cx } from '../../lib/classNames'
-import { phoneHref } from '../../lib/contact'
+import { phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
 
 export function SiteHeader() {
@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="site-logo site-logo-header" href="#top" aria-label={`${business.name} home`} onClick={closeMenu}>
+      <a className="site-logo site-logo-header" href={`#${sectionIds.top}`} aria-label={`${business.name} home`} onClick={closeMenu}>
         <BrandImage asset={brand.horizontalLogo} loading="eager" />
       </a>
       <button
@@ -40,7 +40,12 @@ export function SiteHeader() {
         {primaryNav.map((item) => (
           <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
         ))}
-        <a className="nav-cta" href={phoneHref} onClick={closeMenu}><Phone size={16} /> Call us</a>
+        <div className="nav-actions">
+          <a className="nav-cta nav-call" href={phoneHref} onClick={closeMenu}><Phone size={16} /> Call us</a>
+          <a className="nav-cta nav-whatsapp" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+            <MessageCircle size={16} /> WhatsApp
+          </a>
+        </div>
       </nav>
     </header>
   )

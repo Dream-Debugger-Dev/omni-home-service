@@ -22,13 +22,6 @@ export const brand = {
   brandMarkRed: { src: `${web}/omni-brand-mark-red-320w.webp`, width: 320, height: 324, alt: '' },
   /** Decorative only; the artwork is already about 10% opacity. */
   watermark: { src: `${web}/omni-watermark-red-400w.webp`, width: 400, height: 354, alt: '' },
-  /** The client's business card (front), shown as a contact card. */
-  businessCard: {
-    src: `${web}/omni-business-card-front-840w.webp`,
-    width: 840,
-    height: 480,
-    alt: `${business.name} business card: contact us by call or WhatsApp on ${phoneDisplay} or email ${business.email}. A clean home, a healthy home. Professional home deep cleaning.`,
-  },
   /** The WhatsApp profile picture, shown on the WhatsApp contact card. */
   whatsappProfile: { src: `${web}/omni-whatsapp-profile-192w.webp`, width: 192, height: 192, alt: `${business.name} logo` },
 } satisfies Record<string, ImageAsset>

@@ -7,7 +7,8 @@
 .hero h1 em::after { content:''; position:absolute; left:1%; right:0; bottom:-.07em; height:.2em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C70 5 170 3 296 12' fill='none' stroke='%23ec080a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events:none; }
 .hero-description { max-width:540px; margin:0; color:var(--slate-dark); font-size:clamp(16px,1.5vw,19px); line-height:1.7; }
 .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-.hero-more { margin-top:18px; }
+.hero-rating { margin-top:22px; }
+.hero-more { margin-top:10px; }
 
 /* Brand visual: the supplied red mark on a blush disc, with the four services orbiting. */
 .hero-visual { position:relative; width:100%; max-width:540px; margin-inline:auto; aspect-ratio:1 / 1; }

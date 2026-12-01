@@ -1,18 +1,20 @@
+import { sectionIds } from '../data/navigation'
 import { AboutSection } from '../sections/AboutSection'
-import { ApproachSection } from '../sections/ApproachSection'
 import { ContactSection } from '../sections/ContactSection'
 import { FAQSection } from '../sections/FAQSection'
 import { HeroSection } from '../sections/HeroSection'
-import { IntroSection } from '../sections/IntroSection'
 import { ServicesSection } from '../sections/ServicesSection'
+import { TrustSection } from '../sections/TrustSection'
+import { WhyOmniSection } from '../sections/WhyOmniSection'
 
+/** Section order follows docs/engineering/SITE_NAVIGATION_FLOW.md. */
 export function HomePage() {
   return (
-    <main id="top">
+    <main id={sectionIds.top}>
       <HeroSection />
-      <IntroSection />
+      <TrustSection />
       <ServicesSection />
-      <ApproachSection />
+      <WhyOmniSection />
       <AboutSection />
       <FAQSection />
       <ContactSection />
