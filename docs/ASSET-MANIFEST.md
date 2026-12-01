@@ -1,6 +1,6 @@
 # Omni Home Service — Asset Manifest
 
-All paths are relative to the repository root. Last integrated 30 Nov 2026.
+All paths are relative to the repository root. Integrated 30 Nov 2026; updated 1 Dec 2026 (business card removed from the page).
 
 ## How assets are organised
 
@@ -24,7 +24,7 @@ The site never loads the multi-megabyte originals. Every image reference goes th
 | `omni-full-logo-black-transparent.png` | none | Not used on the page (no light surface needs a black logo). Kept for print and documents. |
 | `omni-brand-mark-red-transparent-4k.png` | `web/omni-brand-mark-red-320w.webp` | Hero visual (decorative). |
 | `omni-brand-mark-transparent-4k.png` | none | Original-colour mark. Not used: the red mark suits the page. |
-| `omni-watermark-red-10pct-transparent.png` | `web/omni-watermark-red-400w.webp` | Decorative only, four places: services heading, dark intro band, approach panel, contact block. Already about 10% opacity. |
+| `omni-watermark-red-10pct-transparent.png` | `web/omni-watermark-red-400w.webp` | Decorative only, four places: services heading, trust band, Why Omni band, contact block. Already about 10% opacity. |
 | `omni-social-profile-logo-white-3072.png` | `web/omni-logo-512.png` | Square logo in the structured data (`LocalBusiness.logo`). Also the social profile avatar. |
 | `omni-whatsapp-business-profile-logo.png` | `web/omni-whatsapp-profile-192w.webp` | Avatar on the WhatsApp card in the contact section. |
 | `omni-favicon-png-pack.zip` | `public/favicon-*.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon.ico` | Browser tab, home-screen and search-result icons (see below). The ZIP itself is never linked from the site. |
@@ -34,11 +34,11 @@ The site never loads the multi-megabyte originals. Every image reference goes th
 | Original | Web copy | Where it is used |
 |---|---|---|
 | `omni-social-media-cover-banner.png` | `web/omni-social-preview-1200x630.png` | Link preview (`og:image`, `twitter:image`). The 1640×624 cover is fitted into a 1200×630 frame with its edge colours extended, so nothing is cropped. |
-| `omni-business-card-front.png` | `web/omni-business-card-front-840w.webp` | Approach section, shown as a contact card. |
+| `omni-business-card-front.png` | none | Not used on the page (removed from the process section on 1 Dec 2026 after the repository audit: it is print artwork with the contact details baked into a picture, and a card is not evidence of the service). Kept in the brand kit for print. |
 | `omni-business-card-back.png` | none | Not used: it carries a "QR code placeholder". Use it only once a real QR code replaces the placeholder. |
 | `omni-whatsapp-catalogue-cover.png` | none | For the WhatsApp Business catalogue, not the website. |
 
-The business card image contains the phone number and email as part of the picture. If either changes, replace the card artwork and rerun the script.
+The business card, the WhatsApp catalogue cover and the social profile logo are for print and off-site profiles. The page loads only the web copies listed above, so the 20 MB of originals never reach a visitor's browser (they are still published with the site as static files).
 
 ## Service catalogue assets (`public/assets/services/`)
 

@@ -14,10 +14,10 @@ This is build-time rendering only: the output is still static files on GitHub Pa
 ## Layers
 - `src/config`: confirmed business settings (`business.ts` is the single source of contact details), brand artwork (`brand.ts`: every logo, mark and card image with its size and alt text) and search settings (`site.ts`: URL, title, description, social image)
 - `src/entry-server.tsx` and `scripts/prerender.mjs`: build-time rendering (see above)
-- `src/data`: structured content kept separate from presentation (navigation, services, FAQs, approach steps)
-- `src/lib`: small shared utilities (`contact.ts` builds every contact link, including WhatsApp; `assets.ts` builds image URLs; `seo.ts` builds head tags, structured data, sitemap and robots.txt; `classNames.ts` joins class names)
+- `src/data`: structured content kept separate from presentation (navigation with the canonical section ids, services, FAQs, the three trust statements, process steps, the Google rating snapshot)
+- `src/lib`: small shared utilities (`contact.ts` builds every contact link, including WhatsApp; `assets.ts` builds image URLs; `seo.ts` builds head tags, structured data, sitemap and robots.txt; `format.ts` formats dates without Intl so server and browser agree; `classNames.ts` joins class names)
 - `src/hooks`: reusable React hooks
-- `src/components/ui`: small reusable pieces (brand image, sparkle, eyebrow label, enquiry link)
+- `src/components/ui`: small reusable pieces (brand image, Google rating badge, sparkle, eyebrow label, enquiry link)
 - `src/components/layout`: page chrome shared by every page (top bar, header, footer)
 - `src/sections`: homepage content sections, one component per section
 - `src/pages`: page-level composition (`HomePage.tsx`); new pages go here if approved

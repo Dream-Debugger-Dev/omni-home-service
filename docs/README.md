@@ -38,7 +38,9 @@
 - `seo/SEO_STRATEGY.md` — static SEO and local-search checklist
 
 ## Delivery
-- `delivery/IMPLEMENTATION_PLAN.md` — single delivery roadmap
-- `delivery/KIRO_HANDOFF.md` — current redesign handoff
+- `delivery/IMPLEMENTATION_PLAN.md` — single delivery roadmap, with QA results
+- `delivery/KIRO_HANDOFF.md` — current state and rules for the next Kiro session
+- `delivery/REPO_AUDIT_2026-11-30.md` — source audit and its resolution table
+- `delivery/KIRO_ASSET_INTEGRATION_PROMPT.md` and `delivery/KIRO_AUDIT_FIX_PROMPT.md` — the two task briefs, completed on 30 Nov and 1 Dec 2026 (kept as a record)
 
 When a decision changes, update the owning document. The current approved direction is recorded in `AGENTS.md` and the four core documents.

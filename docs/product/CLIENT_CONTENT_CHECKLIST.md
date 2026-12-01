@@ -18,6 +18,6 @@
 - [ ] Genuine testimonials and publication permission
 - [ ] Confirm service areas
 - [ ] Confirm operating hours
-- [ ] Confirm pricing / quote policy
+- [ ] Confirm pricing / quote policy (the FAQ currently answers "Can I request a quote?" with "Yes"; reword it if the client's policy differs)
 - [ ] Social media links
 - [ ] Confirm final custom domain after purchase

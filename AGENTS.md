@@ -61,6 +61,8 @@ Do not copy the reference website verbatim. Match its purpose and broad section 
 Never invent prices, testimonials, review quotes, ratings beyond the supplied 5.0 / 27 screenshot snapshot, experience years, certifications, guarantees, exact service areas, opening hours or service inclusions. The Google screenshot also shows “Open · Closes 11:30 PM”; do not publish business hours without client confirmation because hours can change.
 
 ## Engineering rules
+- Canonical section ids are `top`, `trust`, `services`, `why-omni`, `about`, `faq`, `contact` (plus `footer`), defined once in `sectionIds` in `src/data/navigation.ts`. Use that object in navigation and sections; never type an id by hand, and update `docs/engineering/SITE_NAVIGATION_FLOW.md` if one changes.
+- The Google rating is read only from `src/data/googleRating.ts`, labelled "Google rating", dated, linked to the profile, and never called live. It stays out of structured data.
 - Keep business facts centralized in `src/config/business.ts`; page content in `src/data/`.
 - Use semantic HTML, accessible labels, keyboard-operable controls, visible focus, readable contrast and touch-friendly targets.
 - Respect `prefers-reduced-motion`.

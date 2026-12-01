@@ -1,35 +1,31 @@
-# Kiro Handoff — Omni Home Service Redesign
+# Kiro Handoff — Omni Home Service
 
-## Goal
-Redesign the existing website to match the client's chosen cleaning-services reference direction: https://urbanprodeepcleaning.com/. Use Omni's original logo and logo-derived red identity. The website must focus on cleaning services only.
+Status on 1 Dec 2026: the cleaning-services homepage is implemented, the brand assets are integrated, and the audit gaps are closed. What remains is client input and client review (see "Remaining work"). Do not rebuild from scratch.
 
 ## Before coding
 1. `git pull origin main`
 2. Read `AGENTS.md`, `docs/product/PRD.md`, `docs/design/DESIGN_BRIEF.md`, `docs/engineering/SITE_NAVIGATION_FLOW.md` and `docs/delivery/IMPLEMENTATION_PLAN.md`.
-3. Inspect the existing code and preserve working architecture, SEO prerender, contact helpers and GitHub Pages workflow.
-4. Run `npm ci`, `npm run typecheck` and `npm run build` to establish baseline.
-5. The brand kit is committed under `public/assets/branding/` and integrated (see `docs/ASSET-MANIFEST.md`). Do not recreate the logo; regenerate web copies with `scripts/optimize-brand-assets.py` if an original changes.
+3. Inspect the existing code and preserve the architecture, SEO prerender, contact helpers and GitHub Pages workflow.
+4. Run `npm ci`, `npm run typecheck` and `npm run build` to establish a baseline.
+5. The brand kit is committed under `public/assets/branding/` and integrated (`docs/ASSET-MANIFEST.md`). Do not recreate the logo; regenerate the web copies with `scripts/optimize-brand-assets.py` if an original changes.
 
-## Current state
-The current homepage is an earlier forest-green editorial home-services concept. It is not the approved direction and needs a substantial visual/content redesign. Reuse the React/Vite static architecture, SEO pipeline, contact helpers and deployment workflow. Do not just change colors while retaining unrelated content.
+## Current state (implemented)
+Single page, section ids defined once in `src/data/navigation.ts`: `#top`, `#trust`, `#services`, `#why-omni`, `#about`, `#faq`, `#contact`, `#footer`.
 
-## Required new homepage
-1. Header with original Omni logo, navigation, Call and WhatsApp.
-2. Hero focused on home deep cleaning in Hyderabad.
-3. Three client-supplied value points: Skilled & Experienced Cleaning Experts; Exceptional Quality & Precision; Customer-Focused Service.
-4. Google rating badge: 5.0 / 27 reviews, manually maintained, linking to https://maps.app.goo.gl/5rsidWr5NEthbYHBA. Never describe it as live.
-5. Four service cards with relevant photos:
-   - Sofa & Upholstery Cleaning
-   - Kitchen Cleaning
-   - Bathroom Cleaning
-   - Window Cleaning
-6. Why choose Omni / enquiry process.
-7. About section.
-8. Optional gallery and testimonials only if genuine client assets are provided.
-9. Cleaning FAQ.
-10. Contact CTA, footer, floating WhatsApp and mobile call action.
+- Header: original horizontal logo, five anchor links (Services, Why Omni, About, FAQs, Contact), Call and WhatsApp buttons; below 860 px a menu that holds the same links and both buttons.
+- Hero: "A clean home, a healthy home." (the tagline printed on the client's logo), Call and WhatsApp buttons, a compact Google rating chip, and a visual built from the supplied red brand mark.
+- Trust band: the three client-supplied statements, word for word, and the Google rating card (5.0, 27 reviews, "As of 30 Nov 2026"), linked to the Google profile. Data comes only from `src/data/googleRating.ts`.
+- Services: four cards with the catalogue illustrations from `public/assets/services/`, WhatsApp enquiry links that name the service, and the note that the images are illustrations, not photos of completed jobs.
+- Why Omni: three numbered enquiry steps (`src/data/process.ts`). The business-card image was removed from this section.
+- About, FAQ (answers stay in the HTML), contact section with Call, email and a WhatsApp card, footer with the Google profile link.
+- Persistent contact action (`QuickContact`): a Call and WhatsApp dock on phones, a floating WhatsApp button on larger screens. It fades out while `#contact` or the footer is on screen and respects safe areas.
+- Static prerender, SEO tags, structured data (no rating in it), sitemap, robots, favicons and link preview.
 
-Use client screenshot descriptions as draft copy, and flag exact service scope for client confirmation. Do not invent services, prices, guarantees, testimonials, awards, certifications, years, service areas or business hours.
+## Remaining work
+- Client inputs: exact service inclusions and exclusions, service areas, business hours, quote or pricing policy, approved cleaning photos and usage rights, genuine testimonials with permission, the custom domain. `docs/product/CLIENT_CONTENT_CHECKLIST.md` lists them.
+- Add a gallery (`#gallery`) and reviews (`#reviews`) only when real client photos and testimonials arrive.
+- Visual review on real phones, then client approval.
+- After the domain is bought: set `website` in `src/config/business.ts`, then follow `docs/engineering/DOMAIN_SETUP.md`.
 
 ## Brand
 - Primary red #EC080A
@@ -38,20 +34,20 @@ Use client screenshot descriptions as draft copy, and flag exact service scope f
 - White #FFFFFF
 - Soft blush #FFF1F1
 - Slate #6B7280
-Remove forest/lime palette from all active styles and docs. WhatsApp green may be used only for the WhatsApp control.
+The forest/lime palette is gone from styles and docs. WhatsApp green is used only on WhatsApp controls.
 
 ## Rating and APIs
-No Google Places API, paid billing, Cloudflare Worker, backend, database or dynamic rating sync. Use static values 5.0 and 27 from the supplied Google search screenshot, keep them in one data/config source, link to Google profile and label as Google rating. Client will manually update later if needed.
+No Google Places API, paid billing, Cloudflare Worker, backend, database or dynamic rating sync. The static values 5.0 and 27 come from the supplied Google search screenshot and live in `src/data/googleRating.ts`. Always label them "Google rating", link to the Google profile, and never call them live. Do not put them in the structured data. The client updates them by hand when needed.
 
 ## Image rules
-Use approved client photographs where available. If unavailable for preview, use licensed representative cleaning imagery, clearly not presented as Omni's actual team or completed jobs. Never download or reuse photos from the reference website.
+Use approved client photographs where available. If a preview needs more, use licensed representative cleaning imagery, clearly not presented as Omni's actual team or completed jobs. Never download or reuse photos from the reference website. Build image URLs with `assetUrl()`.
 
 ## Constraints
 - React + TypeScript + Vite + Tailwind CSS v4.
-- Preserve GitHub Pages `dist/` deployment, relative base `./`, existing prerender and SEO pipeline.
+- Preserve GitHub Pages `dist/` deployment, relative base `./`, and the prerender and SEO pipeline.
 - Build with `npm run typecheck` and `npm run build`.
-- No custom domain until the client purchases/confirms it.
-- Logo integration is done and verified (30 Nov 2026). Keep image URLs document-relative through `assetUrl()`.
+- No custom domain until the client purchases and confirms it.
+- Do not invent services, prices, guarantees, testimonials, awards, certifications, years, service areas or business hours.
 
 ## Delivery
-Implement the redesign, test at mobile/tablet/desktop widths, summarize changed files, list any missing client assets, and do not claim deployment success until the GitHub Actions run is verified.
+Test at mobile, tablet and desktop widths, summarize changed files, list missing client inputs, and do not claim deployment success until the GitHub Actions run is verified.

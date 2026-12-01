@@ -23,7 +23,10 @@
 - FAQs → #faq
 - Contact → #contact
 - Primary conversion actions → Call / WhatsApp / email
+- Call and WhatsApp buttons sit in the header on wide screens and in the mobile menu below 860 px
 - Google rating badge → https://maps.app.goo.gl/5rsidWr5NEthbYHBA
+
+The section ids above are the canonical ones. They are defined once in `src/data/navigation.ts` (`sectionIds`) and used by the navigation, the footer and each section. `#gallery` and `#reviews` are optional and are not built until the client supplies real photos and testimonials.
 
 ## 3. User journeys
 1. Visitor lands on hero → understands home cleaning offer → taps Call or WhatsApp.
@@ -47,8 +50,14 @@ Display manually maintained Google snapshot:
 
 Keep these values in one configuration/data object. Link the badge to Google. Add a small “Google rating” label and avoid saying “live”, “real-time” or “automatically updated”. No Google Places API, API key, paid billing, Worker or backend is in v1 scope.
 
+## 5b. Persistent contact actions
+`QuickContact` (`src/components/layout/QuickContact.tsx`) stays on screen:
+- Phones (680 px and below): a bottom dock with Call and WhatsApp, sized for touch and padded with `env(safe-area-inset-*)`.
+- Wider screens: a round floating WhatsApp button, bottom right; its label shows on hover and keyboard focus.
+- It fades out and leaves the tab order while `#contact` or the footer is on screen, so it never covers those controls.
+
 ## 6. Contact links
-- Phone: `tel:07842306364`
+- Phone: `tel:+917842306364` (international form of 07842306364, so it dials from any country)
 - Email: `mailto:omnihomeservice1@gmail.com`
 - WhatsApp: `https://wa.me/917842306364` (number confirmed as WhatsApp-enabled)
 Use existing `src/lib/contact.ts` builders; do not duplicate contact destinations in components.

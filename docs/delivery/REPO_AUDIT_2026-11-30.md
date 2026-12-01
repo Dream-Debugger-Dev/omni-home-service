@@ -55,3 +55,19 @@ The brand asset integration is substantially complete and the site has a coheren
 
 ## Scope guardrails
 Keep v1 static: no backend, database, paid API, Google Places API, live rating sync, Cloudflare Worker, booking, payments, customer portal or CMS. Do not add unapproved cleaning categories or general home-maintenance / workplace services.
+
+## Resolution (1 Dec 2026)
+Each gap above was checked against the code before work started, then closed. Test results are in `docs/delivery/IMPLEMENTATION_PLAN.md`.
+
+| Gap | Outcome |
+|---|---|
+| 1. Trust / value section | Added `TrustSection` (`#trust`) with the three client statements word for word (`src/data/trust.ts`) and no proof claims. It replaces the generic "Life happens in the details" band. |
+| 2. Google rating | `GoogleRatingBadge` renders 5.0 / 27 from `src/data/googleRating.ts` only: a compact chip under the hero buttons and a card in the trust band. Labelled "Google rating", dated "As of 30 Nov 2026", linked to the profile, never called live. Not added to structured data. |
+| 3. Floating WhatsApp action | `QuickContact`: a round floating WhatsApp button on screens wider than 680 px, built with `whatsappHref()`. |
+| 4. Header WhatsApp | Call and WhatsApp buttons in the header; the same two inside the mobile menu, which now applies below 860 px so five links plus two buttons never overflow. |
+| 5. Mobile Call + WhatsApp dock | The same `QuickContact` is a bottom dock on phones, padded with `env(safe-area-inset-*)`. It fades out and leaves the tab order while `#contact` or the footer is on screen, so it never covers them. |
+| 6. Section ids and navigation | Canonical ids `top`, `trust`, `services`, `why-omni`, `about`, `faq`, `contact` (+ `footer`) defined once in `src/data/navigation.ts`. `#approach` is now `#why-omni`; Contact was added to the header and footer navigation; docs updated. |
+| 7. Relative favicon / manifest paths | Already fixed in `a5d920f`. Verified in the built `dist/index.html` (`./favicon.ico`, `./site.webmanifest`, and the other icon links). Note: Vite had already been rewriting the old root-relative links in `dist`, so the earlier build was not actually broken. |
+| 8. Business-card image | Removed from the section. It is replaced by three numbered enquiry steps built from the confirmed process. The web copy was deleted and the original stays in the brand kit. |
+
+Not changed on purpose: the four service cards and their illustration disclosure (item 9). The FAQ answer "Can I request a quote? Yes." is still pending the client's quote policy (`CLIENT_CONTENT_CHECKLIST.md`).

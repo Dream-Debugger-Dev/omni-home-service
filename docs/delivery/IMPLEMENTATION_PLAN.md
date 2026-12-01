@@ -1,5 +1,5 @@
 # Implementation Plan — Omni Home Service
-**Version:** 2.1 | **Updated:** 30 November 2026 | **Status:** Core asset integration complete; homepage audit gaps remain
+**Version:** 2.2 | **Updated:** 1 December 2026 | **Status:** Homepage complete against the audit; client inputs and review pending
 
 ## Phase 0 — Foundation
 - [x] Public GitHub repository
@@ -23,47 +23,54 @@
 ## Phase 2 — Brand and asset integration
 - [x] Logo-derived red / charcoal / white design tokens
 - [x] Original logo assets committed to public/assets/branding/
-- [x] Web-sized optimized brand assets generated
+- [x] Web-sized optimized brand assets generated (`scripts/optimize-brand-assets.py`)
 - [x] Four service catalogue illustrations moved to public/assets/services/
 - [x] Favicons and social preview assets generated
 - [x] Header, footer, About and hero use Omni brand assets
-- [x] Service cards use the four catalogue illustrations
-- [x] Illustration disclosure is present
-- [ ] Review whether the business-card image belongs in the approach section
+- [x] Service cards use the four catalogue illustrations, with the illustration disclosure
+- [x] Business-card image removed from the Why Omni section (1 Dec 2026); replaced by three numbered enquiry steps
 
 ## Phase 3 — Homepage implementation
 - [x] Cleaning-focused hero with Call and WhatsApp CTAs
 - [x] Four cleaning service cards
 - [x] About section
-- [x] Enquiry / approach section
-- [x] Cleaning FAQ section
+- [x] Why Omni / enquiry steps section (`#why-omni`)
+- [x] Cleaning FAQ section (answers stay in the HTML)
 - [x] Contact section with Call, WhatsApp and Email
 - [x] Footer with contact and Google profile links
-- [ ] Add the three client-supplied trust/value points as a visible section
-- [ ] Display manual 5.0 / 27 Google rating prominently near hero/trust section
-- [ ] Add accessible floating WhatsApp contact action
-- [ ] Add prominent WhatsApp action in header / mobile navigation
-- [ ] Add mobile call affordance if it does not obscure content
-- [ ] Align navigation anchors and contact navigation
+- [x] Trust section with the three client-supplied statements, word for word (`#trust`)
+- [x] Manual 5.0 / 27 Google rating: chip under the hero buttons and card in the trust section, dated, linked, not live
+- [x] Floating WhatsApp action (screens wider than 680 px)
+- [x] Call and WhatsApp in the header and in the mobile menu
+- [x] Mobile Call + WhatsApp dock (680 px and below), hidden while Contact or the footer is on screen
+- [x] Canonical section ids (`src/data/navigation.ts`) and a Contact navigation link
+- [ ] Gallery (`#gallery`): only when real client photos are supplied
+- [ ] Reviews (`#reviews`): only with genuine testimonials and permission
 
-## Phase 4 — Technical and visual QA
-- [x] GitHub Pages workflow exists; latest inspected run #51 succeeded for its commit
-- [x] Vite base is relative (./)
-- [x] index.html favicon and manifest paths changed to relative paths in commit a5d920f
-- [ ] Run clean npm ci
-- [ ] Run npm run typecheck
-- [ ] Run npm run build
-- [ ] Inspect prerendered head metadata and generated sitemap / robots
-- [ ] Verify all local asset URLs on the GitHub Pages project path
-- [ ] Test 320, 375, 640, 768, 900, 1024 and 1440px widths
-- [ ] Verify call, WhatsApp, email and Google profile links
-- [ ] Check keyboard navigation, focus, contrast, reduced motion and touch targets
-- [ ] Inspect live deployment and browser console after the next code update
+## Phase 4 — Technical and visual QA (run 1 Dec 2026)
+Automated checks used headless Chrome (device emulation), not physical phones.
+- [x] `npm ci` (89 packages), `npm run typecheck` and `npm run build`: all exit 0 in the workspace
+- [ ] The same three from a clean checkout of the pushed commit
+- [x] Prerendered `dist/index.html`: head metadata, canonical, Open Graph and Twitter tags, JSON-LD (no rating in it), `sitemap.xml` and `robots.txt` inspected
+- [x] Icon, manifest and image paths are document-relative; no root-relative paths in `dist`
+- [x] All 25 local asset references resolve with exact case; `width`/`height` attributes match the files; no external image hosts
+- [x] Whole site served only under `/omni-home-service/` (everything else 404): 0 failed requests, 0 console errors, all images load, logo aspect ratios correct, white logo only on dark and colour logos only on light
+- [x] 320, 375, 640, 768, 900, 1024 and 1440 px: no horizontal overflow, header fits (also swept every 20 px from 681 to 1500), correct section ids, nav targets exist, dock shown on phones and floating button on wider screens, hidden while Contact or the footer is on screen (checked at 20+ scroll positions per width), no control covered by the dock
+- [x] Contrast: 0 failures at those seven widths; no text under 12 px
+- [x] Call (`tel:+917842306364`), WhatsApp (`wa.me/917842306364`), email and Google profile links verified; every `target=_blank` link has `rel=noopener`
+- [x] Keyboard: visible 3 px focus ring on every tab stop checked; the phone menu opens, closes on Escape and on link click, with `aria-expanded` and `aria-controls`; the FAQ toggles with correct `aria-controls`
+- [x] Reduced motion: animations off (checked at 375 and 1440 px); with motion on, service cards end fully visible
+- [x] Layout shift while loading and scrolling: CLS 0.0000 at 375 and 1440 px
+- [x] Screenshots inspected by eye at 375 px and 1440 px
+- [ ] Verify the GitHub Actions run for the pushed commit and inspect the live site
+- [ ] Check on real phones (iOS Safari and Android Chrome), including the bottom dock and safe areas
+
+Known measurement artefacts, not defects: the four service-card links measure 43 px while their card is still at scale .97 before it slides into view (layout height is 44 px), and the rotating dashed hero ring reports a bounding box past the viewport edge but is clipped.
 
 ## Phase 5 — Client review and launch
 - [ ] Client approves content and visual direction
 - [ ] Replace illustrations with approved/licensed cleaning photos if supplied
-- [ ] Confirm services, areas, hours and quote policy
+- [ ] Confirm services, areas, hours and quote policy (FAQ answer "Can I request a quote? Yes." depends on it)
 - [ ] Add genuine testimonials only with client permission
 - [ ] Confirm/purchase custom domain and configure DNS
 - [ ] Verify HTTPS, canonical URL, sitemap and Search Console
@@ -71,4 +78,4 @@
 ## Scope guardrails
 Static v1 only. No Google Places API, live rating sync, paid APIs, backend, database, Worker, booking, payments, CMS or customer portal. Do not add unapproved home-maintenance, pest-control or workplace services.
 
-See docs/delivery/REPO_AUDIT_2026-11-30.md for the source-based audit and docs/delivery/KIRO_AUDIT_FIX_PROMPT.md for the next implementation task.
+See `docs/delivery/REPO_AUDIT_2026-11-30.md` for the audit and its resolution table, and `docs/delivery/KIRO_HANDOFF.md` for the current state.

@@ -22,7 +22,9 @@ The current project has build-time pre-rendering and SEO generation. Preserve `s
 Focus on cleaning services, not general home maintenance. The four service categories visible in the client's supplied screenshots are sofa & upholstery, kitchen, bathroom and window cleaning. Exact scope and service-area details still need client confirmation.
 
 ## Google rating
-Display 5.0 / 27 as a manual snapshot linked to the Google Business Profile. Do not integrate Google Places API, incur API billing, or claim live synchronization in v1.
+Display 5.0 / 27 as a manual snapshot linked to the Google Business Profile (the hero chip and the trust-band card, both from `src/data/googleRating.ts`). Do not integrate Google Places API, incur API billing, or claim live synchronization in v1.
+
+Keep the rating out of the structured data: do not add `aggregateRating` or `review`. The numbers are a hand-maintained screenshot, structured data may hold confirmed facts only, and Google does not show self-reported ratings for a business's own site. The rating belongs in the visible page, where it is clearly dated.
 
 ## Before launch
 - Approved/licensed cleaning photography (the logo and brand kit are committed and integrated).
