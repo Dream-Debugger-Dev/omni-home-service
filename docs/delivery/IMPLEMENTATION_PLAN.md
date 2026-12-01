@@ -50,7 +50,7 @@
 ## Phase 4 — Technical and visual QA (run 1 Dec 2026)
 Automated checks used headless Chrome (device emulation), not physical phones.
 - [x] `npm ci` (89 packages), `npm run typecheck` and `npm run build`: all exit 0 in the workspace
-- [ ] The same three from a clean checkout of the pushed commit
+- [x] The same three from a clean checkout of commit `a8456b5` (no `node_modules`, no `dist`): all exit 0; the asset and SEO checks pass on that output
 - [x] Prerendered `dist/index.html`: head metadata, canonical, Open Graph and Twitter tags, JSON-LD (no rating in it), `sitemap.xml` and `robots.txt` inspected
 - [x] Icon, manifest and image paths are document-relative; no root-relative paths in `dist`
 - [x] All 25 local asset references resolve with exact case; `width`/`height` attributes match the files; no external image hosts
@@ -62,7 +62,7 @@ Automated checks used headless Chrome (device emulation), not physical phones.
 - [x] Reduced motion: animations off (checked at 375 and 1440 px); with motion on, service cards end fully visible
 - [x] Layout shift while loading and scrolling: CLS 0.0000 at 375 and 1440 px
 - [x] Screenshots inspected by eye at 375 px and 1440 px
-- [ ] Verify the GitHub Actions run for the pushed commit and inspect the live site
+- [x] GitHub Actions run #56 for `a8456b5`: build and deploy both succeeded. Live site: 0 failed requests, 0 console errors, all images load, icons and manifest resolve, and the trust section, rating, quick contact, `#why-omni` and Contact link are present (checked in headless Chrome at 375 and 1440 px)
 - [ ] Check on real phones (iOS Safari and Android Chrome), including the bottom dock and safe areas
 
 Known measurement artefacts, not defects: the four service-card links measure 43 px while their card is still at scale .97 before it slides into view (layout height is 44 px), and the rotating dashed hero ring reports a bounding box past the viewport edge but is clipped.
