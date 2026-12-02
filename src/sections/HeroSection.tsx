@@ -6,18 +6,18 @@ import { Sparkle } from '../components/ui/Sparkle'
 import { brand } from '../config/brand'
 import { business } from '../config/business'
 import { sectionIds } from '../data/navigation'
-import { services } from '../data/services'
+import { heroServices, propertySummary } from '../data/services'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../lib/contact'
 
 export function HeroSection() {
   return (
     <section className="hero section-wrap">
       <div className="hero-copy">
-        <Eyebrow as="div">PROFESSIONAL HOME DEEP CLEANING</Eyebrow>
+        <Eyebrow as="div">PROFESSIONAL DEEP CLEANING</Eyebrow>
         <h1>A clean home,<br />a <em>healthy</em> home.</h1>
         <p className="hero-description">
-          {business.name} cleans sofas and upholstery, kitchens, bathrooms and windows in {business.city}.
-          Call or WhatsApp us to talk through what your home needs.
+          {business.name} offers deep cleaning in {business.city} for {propertySummary}.
+          Call or WhatsApp us to talk through what you need.
         </p>
         <div className="hero-actions">
           <a className="button button-red" href={phoneHref}><Phone size={18} /> Call {phoneDisplay}</a>
@@ -29,7 +29,7 @@ export function HeroSection() {
         <a className="text-link hero-more" href={`#${sectionIds.services}`}>Explore our services <ArrowDown size={15} /></a>
       </div>
 
-      {/* Decorative: the supplied red brand mark with the four service categories around it. */}
+      {/* Decorative: the supplied red brand mark with four of the services around it (src/data/services.ts). */}
       <div className="hero-visual" aria-hidden="true">
         <span className="hero-ring" />
         <span className="hero-disc" />
@@ -38,8 +38,8 @@ export function HeroSection() {
         <Sparkle className="spark spark-b" />
         <Sparkle className="spark spark-c" />
         <Sparkle className="spark spark-d" />
-        {services.map(({ number, icon: Icon, short }) => (
-          <span className={`orbit-chip orbit-${number}`} key={number}>
+        {heroServices.map(({ id, icon: Icon, short }, index) => (
+          <span className={`orbit-chip orbit-0${index + 1}`} key={id}>
             <span className="chip-icon"><Icon size={16} strokeWidth={2} /></span>
             {short}
           </span>

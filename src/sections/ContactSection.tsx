@@ -16,7 +16,7 @@ export function ContactSection() {
       <div className="contact-copy">
         <Eyebrow light>BOOK YOUR CLEANING TODAY</Eyebrow>
         <h2>Ready for a<br /><em>cleaner</em> home?</h2>
-        <p className="contact-description">Call us, message us on WhatsApp or send an email. Tell us what your home needs: sofa, kitchen, bathroom or windows.</p>
+        <p className="contact-description">Call us, message us on WhatsApp or send an email. Tell us what you need cleaned and we’ll help you with the next step.</p>
         <div className="contact-actions">
           <a className="button button-red" href={phoneHref}><Phone size={18} /> Call {phoneDisplay}</a>
           <EnquiryLink className="button button-outline-light"><Mail size={18} /> Email us</EnquiryLink>

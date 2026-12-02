@@ -1,3 +1,4 @@
+import { propertySummary, serviceHeadline } from '../data/services'
 import { phoneDisplay } from '../lib/contact'
 import { socialPreview } from './brand'
 import { business } from './business'
@@ -15,9 +16,10 @@ export const site = {
   url: withTrailingSlash(business.website || pagesUrl),
   language: 'en-IN',
   locale: 'en_IN',
-  title: `Home Deep Cleaning Services in ${business.city} | ${business.name}`,
-  description: `Professional home deep cleaning in ${business.city}: sofa, kitchen, bathroom and window cleaning. Call or WhatsApp ${business.name} on ${phoneDisplay}.`,
-  socialDescription: `Professional home deep cleaning in ${business.city}. Call or WhatsApp ${phoneDisplay}.`,
+  // Built from src/data/services.ts so the metadata always matches the services on the page.
+  title: `${serviceHeadline} in ${business.city} | ${business.name}`,
+  description: `Professional deep cleaning in ${business.city} for ${propertySummary}. Call or WhatsApp ${phoneDisplay}.`,
+  socialDescription: `${serviceHeadline} in ${business.city}. Call or WhatsApp ${phoneDisplay}.`,
   /** Link preview image, relative to the site URL (see src/config/brand.ts). */
   socialImage: socialPreview.src,
   socialImageWidth: socialPreview.width,

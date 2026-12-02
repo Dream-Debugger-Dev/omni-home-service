@@ -2,6 +2,7 @@ import { schemaLogo } from '../config/brand'
 import { business } from '../config/business'
 import { site } from '../config/site'
 import { faqs } from '../data/faqs'
+import { services } from '../data/services'
 import { phoneE164 } from './contact'
 
 /** Pages listed in the sitemap, relative to the site URL. */
@@ -21,6 +22,7 @@ const absoluteUrl = (relativePath: string) => new URL(relativePath, site.url).hr
 /**
  * schema.org data for search engines. Only confirmed facts belong here:
  * no ratings, reviews, prices, opening hours or street address until the client supplies them.
+ * One Service node per approved service (names only, no descriptions, prices or claims).
  */
 export function structuredData() {
   const businessId = `${site.url}#business`
@@ -45,6 +47,14 @@ export function structuredData() {
         },
         areaServed: { '@type': 'City', name: business.city },
       },
+      ...services.map((service) => ({
+        '@type': 'Service',
+        '@id': `${site.url}#service-${service.id}`,
+        name: service.title,
+        serviceType: service.title,
+        provider: { '@id': businessId },
+        areaServed: { '@type': 'City', name: business.city },
+      })),
       {
         '@type': 'WebSite',
         '@id': `${site.url}#website`,

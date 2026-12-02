@@ -24,7 +24,7 @@ export function whatsappHref(message?: string): string {
 }
 
 /** Opening message for a general WhatsApp enquiry. */
-export const whatsappGreeting = `Hi ${business.name}, I'd like to enquire about home deep cleaning.`
+export const whatsappGreeting = `Hi ${business.name}, I'd like to enquire about your deep cleaning services.`
 
 /** Opening message when the visitor taps a specific service. */
 export const whatsappServiceMessage = (service: string) =>

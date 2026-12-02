@@ -3,6 +3,7 @@ import { brand } from '../../config/brand'
 import { business } from '../../config/business'
 import { footerNav, sectionIds } from '../../data/navigation'
 import { googleRating } from '../../data/googleRating'
+import { serviceHeadline } from '../../data/services'
 import { emailHref, phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
           <a className="site-logo site-logo-footer" href={`#${sectionIds.top}`} aria-label={`${business.name}, back to top`}>
             <BrandImage asset={brand.logoOnDark} />
           </a>
-          <p>Professional home deep cleaning in {business.city}.</p>
+          <p>Professional deep cleaning in {business.city}.</p>
         </div>
         <div className="footer-column">
           <span className="footer-label">EXPLORE</span>
@@ -35,7 +36,7 @@ export function SiteFooter() {
       <div className="section-wrap footer-bottom">
         {/* The year is rendered at build time; a visitor's clock may differ, so don't flag the mismatch. */}
         <span suppressHydrationWarning>© {new Date().getFullYear()} {business.name}</span>
-        <span>Sofa · Kitchen · Bathroom · Windows</span>
+        <span>{serviceHeadline}</span>
         <a href={`#${sectionIds.top}`}>BACK TO TOP ↑</a>
       </div>
     </footer>

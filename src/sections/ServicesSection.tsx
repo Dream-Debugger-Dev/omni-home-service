@@ -1,11 +1,12 @@
-import { ArrowUpRight } from 'lucide-react'
 import { BrandImage } from '../components/ui/BrandImage'
 import { Eyebrow } from '../components/ui/Eyebrow'
+import { ServiceCard } from '../components/ui/ServiceCard'
+import { ServiceEnquiryCard } from '../components/ui/ServiceEnquiryCard'
 import { brand } from '../config/brand'
 import { sectionIds } from '../data/navigation'
 import { services } from '../data/services'
-import { whatsappHref, whatsappServiceMessage } from '../lib/contact'
 
+/** All client-approved services, in the client's order, from src/data/services.ts. */
 export function ServicesSection() {
   return (
     <section className="services section-wrap" id={sectionIds.services}>
@@ -15,27 +16,13 @@ export function ServicesSection() {
           <Eyebrow>WHAT WE CLEAN</Eyebrow>
           <h2>Our cleaning<br /><em>services.</em></h2>
         </div>
-        <p className="section-aside">Sofa, kitchen, bathroom and windows. Tell us what your home needs and we’ll take it from there.</p>
+        <p className="section-aside">Tell us what needs cleaning and we’ll take it from there.</p>
       </div>
       <div className="service-grid">
-        {services.map(({ number, icon: Icon, title, description, note, image }) => (
-          <article className="service-card" key={number}>
-            <div className="service-media">
-              <div className="service-frame">
-                <BrandImage asset={image} />
-              </div>
-              <span className="service-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.8} /></span>
-            </div>
-            <div className="service-body">
-              <p className="service-note"><span>{number}</span> {note}</p>
-              <h3>{title}</h3>
-              <p className="service-description">{description}</p>
-              <a className="card-link" href={whatsappHref(whatsappServiceMessage(title))} target="_blank" rel="noopener noreferrer">
-                Enquire on WhatsApp <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </article>
+        {services.map((service, index) => (
+          <ServiceCard key={service.id} service={service} number={String(index + 1).padStart(2, '0')} />
         ))}
+        <ServiceEnquiryCard />
       </div>
       <p className="content-note">Service images are illustrations from the Omni catalogue, not photos of completed jobs. Availability and exact inclusions are confirmed directly with the Omni team.</p>
     </section>
