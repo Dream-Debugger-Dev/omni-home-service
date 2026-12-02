@@ -14,14 +14,17 @@
 
 ## Still needed
 - [x] Original logo PNGs added to `public/assets/branding/`
-- [ ] Confirm exact inclusions and exclusions for each of the 11 services, and approve or replace the draft descriptions (the carpet and six property descriptions state only the service name)
-- [ ] Seven service illustrations, 1600×1200, same style as the supplied four: carpet, house, office, apartment, villa, new building, shopping mall (specification and file names in `docs/ASSET-MANIFEST.md`). Until then those cards show a designed fallback tile
-- [ ] Confirm the footer wording on the new catalogue cards (the supplied four say "PROFESSIONAL HOME DEEP CLEANING")
-- [ ] New social cover banner covering all services (the current one lists only Sofa, Kitchen, Bathroom and Windows)
+- [ ] **Pending client approval: the seven new descriptions** (carpet, house, office, apartment, villa, new building, shopping mall). They are neutral factual drafts that state only the service name, marked `pending-client-approval` in `src/data/services.ts`, with no inclusions or claims. When the client approves or replaces one, change its `descriptionStatus` to `client-approved`. The four screenshot-based descriptions (kitchen, bathroom, window, sofa & upholstery) stay unchanged unless a correction is needed
+- [ ] Confirm exact inclusions and exclusions for each of the 11 services (nothing is invented in the meantime)
+- [ ] Seven service illustrations, 1600×1200, same style as the supplied four: carpet, house, office, apartment, villa, new building, shopping mall (specification and file names in `docs/ASSET-MANIFEST.md`). Until then those cards show a designed fallback tile. The footer strip on the new artwork reads "PROFESSIONAL CLEANING SERVICES" (decided 2 Dec 2026)
+- [ ] Decide whether the client re-issues the four supplied cards, whose baked-in footer reads "PROFESSIONAL HOME DEEP CLEANING", so all 11 match. We do not edit the client's artwork
+- [ ] **Pending client: new social cover banner** covering all services. The current one lists only Sofa, Kitchen, Bathroom and Windows and stays in place. Do not create a replacement until the client provides suitable approved images
 - [ ] Approved cleaning/team photographs and usage permission
 - [ ] Genuine testimonials and publication permission
 - [ ] Confirm service areas
 - [ ] Confirm operating hours
-- [ ] Confirm pricing / quote policy (the FAQ currently answers "Can I request a quote?" with "Yes"; reword it if the client's policy differs)
+- [ ] Confirm pricing / quote policy. **The quote FAQ is removed from the site until then** (2 Dec 2026), because its answer "Yes" promised something unconfirmed. Once the client confirms, restore or reword it in `src/data/faqs.ts`. Original entry, verbatim:
+  - Question: `Can I request a quote?`
+  - Answer: `Yes. Get in touch with details about your space and the service you have in mind so the team can discuss your requirements.`
 - [ ] Social media links
 - [ ] Confirm final custom domain after purchase

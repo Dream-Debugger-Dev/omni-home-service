@@ -14,7 +14,7 @@ Make visitors contact Omni by phone or WhatsApp; email is a secondary enquiry ro
 5. Why choose Omni / enquiry process
 6. About
 7. Genuine gallery and testimonials only if supplied
-8. Cleaning FAQs
+8. Cleaning FAQs (two for now: how to enquire, and areas served; the quote question is removed until the client confirms its quote policy)
 9. Contact and footer
 
 ## Client-approved service cards (final list, 2 Dec 2026)
@@ -31,7 +31,11 @@ In the client's order, defined once in `src/data/services.ts`:
 10. New Building Deep Cleaning
 11. Shopping Mall Deep Cleaning
 
-Descriptions for kitchen, bathroom, window and sofa & upholstery are drafted from the client's reference screenshots. The other seven follow one pattern: "Professional deep cleaning for <the property or item>. Tell us about <it> and what it needs." They state only the service name and add no inclusions, results or claims. Confirm exact inclusions and wording with the client, and replace the pattern with the client's own text once supplied.
+Description status (the `descriptionStatus` field in `src/data/services.ts`; never shown on the page):
+- **`client-reference`** (kitchen, bathroom, window, sofa & upholstery): drafted from the client's reference screenshots. Keep them unchanged unless a correction is needed.
+- **`pending-client-approval`** (carpet, house, office, apartment, villa, new building, shopping mall): neutral factual drafts that follow one pattern, "Professional deep cleaning for <the property or item>. Tell us about <it> and what it needs." They state only the service name and add no inclusions, results or claims. Do not add any. Replace the pattern with the client's own text once supplied, then set the status to `client-approved`.
+
+The small category tags above the card titles ("Residential", "Commercial", "New buildings", "Carpets" and so on) are neutral labels chosen by us, not client wording.
 
 Page copy that mentions the services (hero, About, footer, page title and description) is built from the same data file, so it changes when the list changes.
 

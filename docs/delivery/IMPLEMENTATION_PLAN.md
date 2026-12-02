@@ -20,7 +20,7 @@
 - [ ] Supply a social cover banner that covers all 11 services (the supplied one lists four)
 - [ ] Confirm service areas and operating hours
 - [ ] Obtain approved cleaning/team photos and usage rights
-- [ ] Confirm genuine testimonial use and quote/pricing policy
+- [ ] Confirm genuine testimonial use and quote/pricing policy (the quote FAQ is removed until then)
 - [ ] Confirm custom domain
 
 ## Phase 2 — Brand and asset integration
@@ -72,11 +72,23 @@ Automated checks used headless Chrome (device emulation), not physical phones.
 
 Known measurement artefacts, not defects: the service-card links measure 43 px while their card is still at scale .97 before it slides into view (layout height is 44 px), and the rotating dashed hero ring reports a bounding box past the viewport edge but is clipped.
 
+## Owner decisions (2 Dec 2026)
+After the 11-service build was reviewed, the owner decided:
+1. The seven new service descriptions stay neutral factual drafts, marked pending client approval (`descriptionStatus` in `src/data/services.ts`). No inclusions or claims are invented.
+2. The four screenshot-based descriptions stay unchanged.
+3. No new social cover is created. It stays pending until the client provides suitable approved images.
+4. The footer strip on the seven new service artworks reads "PROFESSIONAL CLEANING SERVICES". The supplied four keep their baked-in "PROFESSIONAL HOME DEEP CLEANING" (client artwork, not edited).
+5. The quote FAQ is removed until the client confirms its quotation policy (original text kept in `docs/product/CLIENT_CONTENT_CHECKLIST.md`).
+6. Phone thumbnails stay compact, and no service name depends on text inside an image: each name is the card's own heading.
+7. The page title is "Deep Cleaning Services in Hyderabad | Omni Home Service", which represents all 11 categories.
+8. Nothing is pushed to `origin/main` until the owner approves it.
+
 ## Phase 4b — Services expansion QA (2 Dec 2026)
-Run on the build of the 11-service change, served only under `/omni-home-service/`. Headless Chrome with device emulation, not physical phones.
+Run on the final build (re-run after the decisions above), served only under `/omni-home-service/`. Headless Chrome with device emulation, not physical phones.
 - [x] `npm run typecheck` and `npm run build`: exit 0
 - [x] Asset check: 25 distinct local references resolve with exact case, sizes match; only the 4 supplied service illustrations are referenced (the 7 fallback tiles are CSS and SVG, no files)
-- [x] Prerendered HTML: title (60 characters) and description (148 characters) as in `docs/seo/SEO_STRATEGY.md`; JSON-LD holds `LocalBusiness`, 11 `Service` nodes in the client's order (names only), `WebSite` and `FAQPage`, and no rating, review, price, hours or street address; 11 service cards, the closing tile, 4 illustrations and 7 fallback tiles are in the HTML
+- [x] Prerendered HTML: title (55 characters) and description (148 characters) as in `docs/seo/SEO_STRATEGY.md`; JSON-LD holds `LocalBusiness`, 11 `Service` nodes in the client's order (names only), `WebSite` and `FAQPage` (two questions, none about a quote), and no rating, review, price, hours or street address; 11 service cards, the closing tile, 4 illustrations and 7 fallback tiles are in the HTML; no "quote" wording and none of the internal description-status text anywhere in the page
+- [x] Phone widths (320, 375, 639): all 33 service names are real heading text, at least 18 px, at least 17.9:1 contrast, clear of the thumbnail and the icon badge, and the longest wraps to 3 lines (Sofa & Upholstery Cleaning at 320 px)
 - [x] Services layout at 320, 375, 639, 640, 768, 899, 900, 1024, 1179, 1180 and 1440 px (the edges of every breakpoint): columns 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4 as designed; every row full; cards in a row equal in width and height; 4:3 frames; no horizontal overflow and nothing clipped inside a card; the 4 illustrations loaded and fitted with `contain`; 7 fallback tiles with the icon inside the tile; every WhatsApp link names its service, has `target=_blank` and `rel=noopener`, and is at least 44 px tall; the hero chips sit inside the hero visual in their original order
 - [x] Regression run (nav, jump links, header fit and bottom dock or floating WhatsApp at the seven audit widths, rating badge, reduced motion, layout shift): all passed; CLS 0.0000 at 375 and 1440 px
 - [x] Audit run at 320, 375, 640, 768, 900, 1024 and 1440 px: no horizontal overflow, no text under 12 px, 0 contrast failures, 0 console problems, no broken in-page links, heading order h1, h2, then one h3 per service
@@ -86,7 +98,8 @@ Run on the build of the 11-service change, served only under `/omni-home-service
 ## Phase 5 — Client review and launch
 - [ ] Client approves content and visual direction
 - [ ] Replace illustrations with approved/licensed cleaning photos if supplied
-- [ ] Confirm services, areas, hours and quote policy (FAQ answer "Can I request a quote? Yes." depends on it)
+- [ ] Confirm services, areas, hours and quote policy (the quote FAQ is removed until the client confirms it)
+- [ ] Client approves the seven new service descriptions; set their `descriptionStatus` to `client-approved`
 - [ ] Add genuine testimonials only with client permission
 - [ ] Confirm/purchase custom domain and configure DNS
 - [ ] Verify HTTPS, canonical URL, sitemap and Search Console

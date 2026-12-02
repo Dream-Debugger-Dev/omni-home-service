@@ -33,7 +33,7 @@ The site never loads the multi-megabyte originals. Every image reference goes th
 
 | Original | Web copy | Where it is used |
 |---|---|---|
-| `omni-social-media-cover-banner.png` | `web/omni-social-preview-1200x630.png` | Link preview (`og:image`, `twitter:image`). The 1640×624 cover is fitted into a 1200×630 frame with its edge colours extended, so nothing is cropped. **Out of date since 2 Dec 2026:** the cover lists only "Sofa • Kitchen • Bathroom • Windows" under "Professional Home Deep Cleaning". Ask the client for a new cover that fits the 11 services, then update `socialPreview.alt` in `src/config/brand.ts`, which describes the current artwork. |
+| `omni-social-media-cover-banner.png` | `web/omni-social-preview-1200x630.png` | Link preview (`og:image`, `twitter:image`). The 1640×624 cover is fitted into a 1200×630 frame with its edge colours extended, so nothing is cropped. **Pending the client (2 Dec 2026):** the cover lists only "Sofa • Kitchen • Bathroom • Windows" under "Professional Home Deep Cleaning", so it no longer covers all 11 services. Do not create, generate or retouch a replacement. Keep this cover until the client supplies a new one together with suitable approved images, then update `socialPreview.alt` in `src/config/brand.ts`, which describes the current artwork. |
 | `omni-business-card-front.png` | none | Not used on the page (removed from the process section on 1 Dec 2026 after the repository audit: it is print artwork with the contact details baked into a picture, and a card is not evidence of the service). Kept in the brand kit for print. |
 | `omni-business-card-back.png` | none | Not used: it carries a "QR code placeholder". Use it only once a real QR code replaces the placeholder. |
 | `omni-whatsapp-catalogue-cover.png` | none | For the WhatsApp Business catalogue, not the website. |
@@ -65,7 +65,8 @@ The four supplied files were moved from `public/assets/branding/` with their fil
 **What the 7 new images should be.**
 - 1600×1200 px, 4:3, PNG, named exactly as in the table (or set `file`, `width` and `height` in the registry), ideally under 100 KB each like the four supplied files.
 - The same style as the supplied four: a white card with a red bar along the top, the small "OMNI HOME SERVICE" label, a red uppercase title and a one-line tagline, a simple flat illustration, and the charcoal footer strip with the phone number.
-- The footer strip on the supplied cards reads "PROFESSIONAL HOME DEEP CLEANING". The client should confirm the wording for the office, shopping mall and new building cards before the artwork is made.
+- **Footer wording (decided 2 Dec 2026):** the footer strip on the seven new cards reads **"PROFESSIONAL CLEANING SERVICES"**. The supplied four keep "PROFESSIONAL HOME DEEP CLEANING" because it is baked into the client's artwork and we do not edit that. Until the client re-issues those four, the two wordings will differ; list that as a client decision, do not retouch the files.
+- The page never relies on the words inside a picture: the service name is always the card's own heading (real text, 16 px or larger), and on phones the picture is only a thumbnail of about 90 px.
 - Illustrations, not photographs of Omni jobs, unless the client supplies photos they own. No prices, offers, guarantees or claims in the artwork.
 
 **How to add or replace an image.**

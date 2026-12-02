@@ -23,9 +23,11 @@ Focus on cleaning services, not general home maintenance. The client approved 11
 
 ## Metadata and structured data for the services
 All of this is built at prerender time from `src/data/services.ts`, so it cannot drift from the page:
-- Title: `Home & Office Deep Cleaning in Hyderabad | Omni Home Service` (60 characters). The phrase comes from `serviceHeadline`.
+- Title: `Deep Cleaning Services in Hyderabad | Omni Home Service` (55 characters). The phrase comes from `serviceHeadline`. It replaced "Home & Office Deep Cleaning" on 2 Dec 2026, because that wording left out the shopping mall and new-building services. It is also the Open Graph and Twitter title and the centre line of the footer.
 - Meta description: `Professional deep cleaning in Hyderabad for houses, offices, apartments, villas, new buildings and shopping malls. Call or WhatsApp +91 78423 06364.` (148 characters, under the 160 that search results usually show). The carpet, kitchen, bathroom, window and sofa services are not named here to stay within that length; they are in the page text and in the structured data.
-- Social description: `Home & Office Deep Cleaning in Hyderabad. Call or WhatsApp +91 78423 06364.`
+- Social description: `Deep Cleaning Services in Hyderabad. Call or WhatsApp +91 78423 06364.`
+- The page's H1 is unchanged: it is the client's tagline "A clean home, a healthy home."
+- `FAQPage` holds the two FAQ items on the page. The quote question was removed on 2 Dec 2026 until the client confirms its quote policy (`docs/product/CLIENT_CONTENT_CHECKLIST.md` keeps the original text).
 - JSON-LD: one schema.org `Service` node per approved service, with `name`, `serviceType`, `provider` (the `LocalBusiness`) and `areaServed` (Hyderabad). Names only: no descriptions, prices, ratings, reviews or offers.
 - No `Service` node has an `image` property, so the 7 missing illustrations do not affect the structured data. Add `image` only once real, approved artwork exists for every service you add it to.
 - The link-preview image (`og:image`) is still the supplied cover banner, which lists only Sofa, Kitchen, Bathroom and Windows. It needs replacing with a cover that fits all 11 services (see `docs/ASSET-MANIFEST.md`).

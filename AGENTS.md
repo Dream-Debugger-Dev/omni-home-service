@@ -33,7 +33,9 @@ The client approved these 11 cleaning categories, in this order:
 
 `src/data/services.ts` is the single source for this list: the service cards, the hero chips, the hero / About / footer copy, the page title and description, and the structured data all read from it. Never type a category name into a component. Service images are registered in the `serviceImages` table in the same file; a service without an entry shows a designed fallback tile (never a stock or unrelated picture). `docs/ASSET-MANIFEST.md` lists the images still required.
 
-Descriptions for kitchen, bathroom, window and sofa & upholstery are drafted from the client's reference screenshots. The other seven (carpet and the six property types) are plain sentences that state only the service name. All are draft copy, not a confirmed catalogue: confirm exact inclusions and service availability before launch. Do not add prices, guarantees, inclusions or results, or unrelated maintenance or pest-control services, without client approval.
+Descriptions for kitchen, bathroom, window and sofa & upholstery are drafted from the client's reference screenshots (`descriptionStatus: 'client-reference'`): leave them unchanged unless a correction is necessary. The other seven (carpet and the six property types) are neutral factual drafts that state only the service name and are **pending client approval** (`descriptionStatus: 'pending-client-approval'`); when the client approves or replaces one, set it to `'client-approved'`. The status is for the team and is never shown on the page. None of this is a confirmed catalogue: confirm exact inclusions and service availability before launch. Do not add prices, guarantees, inclusions or results, or unrelated maintenance or pest-control services, without client approval.
+
+Also pending the client: the quote FAQ is removed until the client confirms its quote policy (original text in `docs/product/CLIENT_CONTENT_CHECKLIST.md`), and the social cover banner is not replaced until the client supplies a new one with suitable approved images. Do not generate either.
 
 ## Brand direction
 The supplied logo is red and black on white. Use a logo-led palette:

@@ -53,7 +53,7 @@ In the client's order. They are defined once in `src/data/services.ts`, which fe
 10. New Building Deep Cleaning
 11. Shopping Mall Deep Cleaning
 
-Items 2 to 5 use wording drafted from the client's reference screenshots. The other seven descriptions are plain sentences that state only the service name. All are draft copy: confirm exact service scope, inclusions, availability and wording with the client before launch.
+Items 2 to 5 use wording drafted from the client's reference screenshots (status `client-reference`; keep unchanged unless a correction is needed). Items 1 and 6 to 11 have neutral factual drafts that state only the service name; they are **pending client approval** (status `pending-client-approval` in `src/data/services.ts`) and must not gain inclusions or claims. Confirm exact service scope, inclusions, availability and wording with the client before launch.
 
 Images: 4 of the 11 illustrations are supplied (items 2 to 5). The other 7 show a designed fallback tile until the client provides them (see `docs/ASSET-MANIFEST.md`).
 
@@ -67,7 +67,7 @@ Images: 4 of the 11 illustrations are supplied (items 2 to 5). The other 7 show 
 | FR-05 | Email enquiry link | Must |
 | FR-06 | Eleven cleaning service cards in the client's order, each with a WhatsApp enquiry link that names the service | Must |
 | FR-07 | Manual 5.0 / 27 Google rating display linked to listing | Must |
-| FR-08 | FAQ accordion with accessible controls | Should |
+| FR-08 | FAQ accordion with accessible controls (no answer may promise a quote, price or service the client has not confirmed) | Should |
 | FR-09 | SEO metadata and static prerender output | Must |
 | FR-10 | GitHub Actions deployment to GitHub Pages | Must |
 | FR-11 | One 4:3 picture frame for every service card; a service without an image shows a designed fallback tile, never a stock or unrelated picture | Must |
@@ -88,10 +88,10 @@ Images: 4 of the 11 illustrations are supplied (items 2 to 5). The other 7 show 
 ## 8. Pending client inputs
 - Original logo PNGs are committed to `public/assets/branding/` and integrated (30 Nov 2026).
 - Approved cleaning photos / team photos and image usage permission.
-- Exact inclusions and exclusions for each of the 11 services (the carpet and six property descriptions are draft sentences that state only the service name).
-- Seven service illustrations: carpet, house, office, apartment, villa, new building, shopping mall (specification in `docs/ASSET-MANIFEST.md`).
-- A new social cover banner: the current one lists only Sofa, Kitchen, Bathroom and Windows.
+- Approval of the seven new service descriptions (carpet and the six property types), and exact inclusions and exclusions for each of the 11 services.
+- Seven service illustrations: carpet, house, office, apartment, villa, new building, shopping mall (specification in `docs/ASSET-MANIFEST.md`; the footer strip on the new artwork reads "PROFESSIONAL CLEANING SERVICES").
+- A new social cover banner, with suitable approved images: the current one lists only Sofa, Kitchen, Bathroom and Windows and stays until then. We do not create a replacement.
 - Confirmed service areas and business hours.
 - Genuine testimonials / review permission if testimonials are desired.
-- Pricing or quote process, if it should be shown.
+- Pricing or quote process, if it should be shown. The quote FAQ is removed from the site until the client confirms it.
 - Confirmed domain name after purchase.
