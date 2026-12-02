@@ -1,5 +1,5 @@
 # Implementation Plan — Omni Home Service
-**Version:** 2.2 | **Updated:** 1 December 2026 | **Status:** Homepage complete against the audit; client inputs and review pending
+**Version:** 2.3 | **Updated:** 2 December 2026 | **Status:** Homepage complete against the audit and extended to the 11 client-approved services; client inputs (7 service images, service wording) and review pending
 
 ## Phase 0 — Foundation
 - [x] Public GitHub repository
@@ -12,9 +12,12 @@
 - [x] Client-selected reference recorded: https://urbanprodeepcleaning.com/
 - [x] Original Omni logo and brand kit committed
 - [x] Four client-supplied cleaning categories recorded
+- [x] Final list of 11 client-approved service categories recorded (2 Dec 2026; supersedes the four and lifts the earlier "no workplace cleaning" rule for office, apartment, villa, new-building and shopping-mall deep cleaning)
 - [x] Google Business Profile link and manual 5.0 / 27 screenshot snapshot recorded
 - [x] Phone, email and WhatsApp destination confirmed
-- [ ] Confirm exact service inclusions / exclusions
+- [ ] Confirm exact service inclusions / exclusions for the 11 services, and approve or replace the draft descriptions (seven state only the service name)
+- [ ] Supply the 7 missing service illustrations (carpet, house, office, apartment, villa, new building, shopping mall; specification in `docs/ASSET-MANIFEST.md`)
+- [ ] Supply a social cover banner that covers all 11 services (the supplied one lists four)
 - [ ] Confirm service areas and operating hours
 - [ ] Obtain approved cleaning/team photos and usage rights
 - [ ] Confirm genuine testimonial use and quote/pricing policy
@@ -27,12 +30,14 @@
 - [x] Four service catalogue illustrations moved to public/assets/services/
 - [x] Favicons and social preview assets generated
 - [x] Header, footer, About and hero use Omni brand assets
-- [x] Service cards use the four catalogue illustrations, with the illustration disclosure
+- [x] Service cards use the catalogue illustrations where supplied (4 of 11), with the illustration disclosure; the other 7 show a designed fallback tile (2 Dec 2026)
 - [x] Business-card image removed from the Why Omni section (1 Dec 2026); replaced by three numbered enquiry steps
 
 ## Phase 3 — Homepage implementation
 - [x] Cleaning-focused hero with Call and WhatsApp CTAs
-- [x] Four cleaning service cards
+- [x] Four cleaning service cards (first version)
+- [x] Eleven cleaning service cards in the client's order from one data file (`src/data/services.ts`), one 4:3 picture frame each, with a closing "Not sure which service?" tile so the grid is 12 tiles (2 Dec 2026; replaces the four-card version). Columns: 4 from 1180 px, 3 from 900 px, 2 from 640 px, compact rows below 640 px
+- [x] Hero, About, contact, top bar, footer, page title, meta description and structured data (one `Service` node each) built from the same service data
 - [x] About section
 - [x] Why Omni / enquiry steps section (`#why-omni`)
 - [x] Cleaning FAQ section (answers stay in the HTML)
@@ -65,7 +70,18 @@ Automated checks used headless Chrome (device emulation), not physical phones.
 - [x] GitHub Actions run #56 for `a8456b5`: build and deploy both succeeded. Live site: 0 failed requests, 0 console errors, all images load, icons and manifest resolve, and the trust section, rating, quick contact, `#why-omni` and Contact link are present (checked in headless Chrome at 375 and 1440 px)
 - [ ] Check on real phones (iOS Safari and Android Chrome), including the bottom dock and safe areas
 
-Known measurement artefacts, not defects: the four service-card links measure 43 px while their card is still at scale .97 before it slides into view (layout height is 44 px), and the rotating dashed hero ring reports a bounding box past the viewport edge but is clipped.
+Known measurement artefacts, not defects: the service-card links measure 43 px while their card is still at scale .97 before it slides into view (layout height is 44 px), and the rotating dashed hero ring reports a bounding box past the viewport edge but is clipped.
+
+## Phase 4b — Services expansion QA (2 Dec 2026)
+Run on the build of the 11-service change, served only under `/omni-home-service/`. Headless Chrome with device emulation, not physical phones.
+- [x] `npm run typecheck` and `npm run build`: exit 0
+- [x] Asset check: 25 distinct local references resolve with exact case, sizes match; only the 4 supplied service illustrations are referenced (the 7 fallback tiles are CSS and SVG, no files)
+- [x] Prerendered HTML: title (60 characters) and description (148 characters) as in `docs/seo/SEO_STRATEGY.md`; JSON-LD holds `LocalBusiness`, 11 `Service` nodes in the client's order (names only), `WebSite` and `FAQPage`, and no rating, review, price, hours or street address; 11 service cards, the closing tile, 4 illustrations and 7 fallback tiles are in the HTML
+- [x] Services layout at 320, 375, 639, 640, 768, 899, 900, 1024, 1179, 1180 and 1440 px (the edges of every breakpoint): columns 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4 as designed; every row full; cards in a row equal in width and height; 4:3 frames; no horizontal overflow and nothing clipped inside a card; the 4 illustrations loaded and fitted with `contain`; 7 fallback tiles with the icon inside the tile; every WhatsApp link names its service, has `target=_blank` and `rel=noopener`, and is at least 44 px tall; the hero chips sit inside the hero visual in their original order
+- [x] Regression run (nav, jump links, header fit and bottom dock or floating WhatsApp at the seven audit widths, rating badge, reduced motion, layout shift): all passed; CLS 0.0000 at 375 and 1440 px
+- [x] Audit run at 320, 375, 640, 768, 900, 1024 and 1440 px: no horizontal overflow, no text under 12 px, 0 contrast failures, 0 console problems, no broken in-page links, heading order h1, h2, then one h3 per service
+- [x] Screenshots inspected by eye at 375, 768, 1024 and 1440 px
+- [ ] Check on real phones, as in Phase 4
 
 ## Phase 5 — Client review and launch
 - [ ] Client approves content and visual direction
@@ -76,6 +92,6 @@ Known measurement artefacts, not defects: the four service-card links measure 43
 - [ ] Verify HTTPS, canonical URL, sitemap and Search Console
 
 ## Scope guardrails
-Static v1 only. No Google Places API, live rating sync, paid APIs, backend, database, Worker, booking, payments, CMS or customer portal. Do not add unapproved home-maintenance, pest-control or workplace services.
+Static v1 only. No Google Places API, live rating sync, paid APIs, backend, database, Worker, booking, payments, CMS or customer portal. Do not add services outside the 11 client-approved categories (for example home maintenance or pest control) without client approval.
 
 See `docs/delivery/REPO_AUDIT_2026-11-30.md` for the audit and its resolution table, and `docs/delivery/KIRO_HANDOFF.md` for the current state.

@@ -6,7 +6,7 @@
 /
 ├── #top        Cleaning-focused hero
 ├── #trust      Trust/value points + manual Google rating
-├── #services   Four cleaning service cards
+├── #services   Eleven cleaning service cards + "Not sure which service?" tile
 ├── #why-omni   Why choose Omni / process
 ├── #about      About the business
 ├── #gallery    Optional approved photos, only if supplied
@@ -26,11 +26,13 @@
 - Call and WhatsApp buttons sit in the header on wide screens and in the mobile menu below 860 px
 - Google rating badge → https://maps.app.goo.gl/5rsidWr5NEthbYHBA
 
+All 11 services live in the one `#services` section. There are no per-service pages or per-service anchors (no `#service-...` ids) and the navigation has no per-service links, so adding services did not change any internal link. Each card's only link is its WhatsApp enquiry (`lib/contact.ts`: `whatsappServiceMessage(title)`); the closing tile has Call and WhatsApp.
+
 The section ids above are the canonical ones. They are defined once in `src/data/navigation.ts` (`sectionIds`) and used by the navigation, the footer and each section. `#gallery` and `#reviews` are optional and are not built until the client supplies real photos and testimonials.
 
 ## 3. User journeys
-1. Visitor lands on hero → understands home cleaning offer → taps Call or WhatsApp.
-2. Visitor browses service cards → selects relevant cleaning category → sends enquiry.
+1. Visitor lands on hero → understands the deep-cleaning offer → taps Call or WhatsApp.
+2. Visitor browses the 11 service cards → taps "Enquire on WhatsApp" on the relevant one (the message names the service), or uses the "Not sure which service?" tile → sends enquiry.
 3. Visitor checks trust section → opens Google listing and reads actual reviews.
 4. Visitor reads FAQ → contacts Omni.
 

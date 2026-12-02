@@ -5,7 +5,7 @@ Static, responsive cleaning-services website for Omni Home Service, Hyderabad. T
 ## Current direction
 - Cleaning-services-focused website (not general home maintenance).
 - Original client Omni logo, integrated site-wide, with a logo-derived red / charcoal / white palette.
-- Four service categories shown in client screenshots: Sofa & Upholstery, Kitchen, Bathroom and Window Cleaning.
+- Eleven client-approved service categories (2 Dec 2026): Carpet, Kitchen, Bathroom, Window, Sofa & Upholstery, House, Office, Apartment, Villa, New Building and Shopping Mall Deep Cleaning. They are defined once in `src/data/services.ts`; the cards, hero, About, footer, page title and description and structured data all read from it.
 - Google rating displayed manually as 5.0 / 27 reviews from the supplied 30 Nov 2026 screenshot (a chip under the hero buttons and a card in the trust section), linked to the Google Business Profile and dated "As of 30 Nov 2026". Not live.
 - The client's three value statements are shown exactly as supplied, with no added proof claims.
 - Call and WhatsApp are always within reach: header buttons, hero buttons, a phone menu with both, and a persistent contact action (a bottom dock on phones, a floating WhatsApp button on larger screens).
@@ -19,7 +19,7 @@ One page, in this order. The ids are canonical and defined once in `src/data/nav
 |---|---|
 | `#top` | Hero: tagline, Call and WhatsApp buttons, rating chip, brand-mark visual |
 | `#trust` | The three client statements and the Google rating card |
-| `#services` | Four cleaning service cards with the catalogue illustrations |
+| `#services` | Eleven cleaning service cards (catalogue illustration or designed fallback tile) and a closing "Not sure which service?" tile |
 | `#why-omni` | Why Omni: three numbered enquiry steps |
 | `#about` | About |
 | `#faq` | Cleaning FAQ |
@@ -64,12 +64,14 @@ The client-supplied Omni artwork is committed and integrated. Never recreate the
 |---|---|
 | `public/assets/branding/` | Original logos, marks, social and print artwork, and the favicon ZIP (the brand kit; the site does not load these large files) |
 | `public/assets/branding/web/` | Web-sized WebP/PNG copies the pages load. Generated, do not edit |
-| `public/assets/services/` | The four service catalogue illustrations |
+| `public/assets/services/` | The service catalogue illustrations (4 of 11 supplied so far; the other 7 show a designed tile until they arrive) |
 | `public/` | Favicons, Apple touch icon, `favicon.ico`, web manifest |
 
 Where they appear: horizontal logo in the header, white logo in the footer, primary logo in About, red mark in the hero, a low-opacity watermark as decoration, the WhatsApp profile picture on the contact card, and the social cover as the link preview image. The business card is print artwork and is not shown on the page.
 
 The service images are designed illustrations, not photos of completed work, and the page says so.
+
+To add or replace a service image: put the file in `public/assets/services/` (1600 × 1200, named `omni-catalogue-<service id>.png`), then add or edit that service's entry in `serviceImages` in `src/data/services.ts` (the alt text is required) and run `npm run build`. Every card frames its picture at 4:3, so a replacement keeps the same proportions.
 
 If an original file changes, regenerate the web copies and favicons (needs Python 3 and Pillow), then rebuild:
 ```bash

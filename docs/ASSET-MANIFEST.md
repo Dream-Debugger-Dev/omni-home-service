@@ -1,6 +1,6 @@
 # Omni Home Service — Asset Manifest
 
-All paths are relative to the repository root. Integrated 30 Nov 2026; updated 1 Dec 2026 (business card removed from the page).
+All paths are relative to the repository root. Integrated 30 Nov 2026; updated 1 Dec 2026 (business card removed from the page) and 2 Dec 2026 (service list grown from 4 to 11, so 7 service images are now required).
 
 ## How assets are organised
 
@@ -8,7 +8,7 @@ All paths are relative to the repository root. Integrated 30 Nov 2026; updated 1
 |---|---|
 | `public/assets/branding/` | The client-supplied originals: logos, marks, social and print artwork, and the favicon ZIP. Large, never edited, kept as the brand kit. |
 | `public/assets/branding/web/` | Web-sized copies the pages actually load (WebP/PNG). **Generated** by `scripts/optimize-brand-assets.py`; do not edit by hand. |
-| `public/assets/services/` | The four service catalogue illustrations, moved here from `branding/` with their filenames unchanged. |
+| `public/assets/services/` | The service catalogue illustrations: 4 of the 11 approved services are supplied (moved here from `branding/` with their filenames unchanged); 7 are still required (see below). |
 | `public/` (root) | Favicons and the Apple touch icon, extracted from `omni-favicon-png-pack.zip` by the same script. |
 | `public/assets/images/` | Reserved for approved, optimized photographs (none supplied yet). |
 
@@ -33,7 +33,7 @@ The site never loads the multi-megabyte originals. Every image reference goes th
 
 | Original | Web copy | Where it is used |
 |---|---|---|
-| `omni-social-media-cover-banner.png` | `web/omni-social-preview-1200x630.png` | Link preview (`og:image`, `twitter:image`). The 1640×624 cover is fitted into a 1200×630 frame with its edge colours extended, so nothing is cropped. |
+| `omni-social-media-cover-banner.png` | `web/omni-social-preview-1200x630.png` | Link preview (`og:image`, `twitter:image`). The 1640×624 cover is fitted into a 1200×630 frame with its edge colours extended, so nothing is cropped. **Out of date since 2 Dec 2026:** the cover lists only "Sofa • Kitchen • Bathroom • Windows" under "Professional Home Deep Cleaning". Ask the client for a new cover that fits the 11 services, then update `socialPreview.alt` in `src/config/brand.ts`, which describes the current artwork. |
 | `omni-business-card-front.png` | none | Not used on the page (removed from the process section on 1 Dec 2026 after the repository audit: it is print artwork with the contact details baked into a picture, and a card is not evidence of the service). Kept in the brand kit for print. |
 | `omni-business-card-back.png` | none | Not used: it carries a "QR code placeholder". Use it only once a real QR code replaces the placeholder. |
 | `omni-whatsapp-catalogue-cover.png` | none | For the WhatsApp Business catalogue, not the website. |
@@ -42,12 +42,36 @@ The business card, the WhatsApp catalogue cover and the social profile logo are 
 
 ## Service catalogue assets (`public/assets/services/`)
 
-Moved from `public/assets/branding/` with filenames preserved. Used on the four service cards, 1600×1200, never cropped:
+The 11 client-approved services (final list, 2 Dec 2026), in the client's order. The list, the order and the image table live in `src/data/services.ts`.
 
-- `omni-catalogue-sofa-upholstery-cleaning.png`
-- `omni-catalogue-kitchen-cleaning.png`
-- `omni-catalogue-bathroom-cleaning.png`
-- `omni-catalogue-window-cleaning.png`
+| # | Service | File expected in `public/assets/services/` | Status |
+|---|---|---|---|
+| 1 | Carpet Cleaning | `omni-catalogue-carpet-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 2 | Kitchen Cleaning | `omni-catalogue-kitchen-cleaning.png` | Supplied |
+| 3 | Bathroom Cleaning | `omni-catalogue-bathroom-cleaning.png` | Supplied |
+| 4 | Window Cleaning | `omni-catalogue-window-cleaning.png` | Supplied |
+| 5 | Sofa & Upholstery Cleaning | `omni-catalogue-sofa-upholstery-cleaning.png` | Supplied |
+| 6 | House Deep Cleaning | `omni-catalogue-house-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 7 | Office Deep Cleaning | `omni-catalogue-office-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 8 | Apartment Deep Cleaning | `omni-catalogue-apartment-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 9 | Villa Deep Cleaning | `omni-catalogue-villa-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 10 | New Building Deep Cleaning | `omni-catalogue-new-building-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+| 11 | Shopping Mall Deep Cleaning | `omni-catalogue-shopping-mall-deep-cleaning.png` | **Required.** Fallback tile shown meanwhile |
+
+The four supplied files were moved from `public/assets/branding/` with their filenames preserved. All are 1600×1200 (4:3).
+
+**What a card shows.** The picture sits in a 4:3 frame and is fitted inside it with `object-fit: contain`, never cropped, because the supplied cards carry their own title, tagline and footer text. A service with no picture shows a designed fallback tile instead: the service icon on a blush disc, with the same red top bar and red sparkles as the catalogue cards. The tile is drawn in CSS and SVG (no image file) and is decorative, since the card heading names the service. It is never a stock photo, a generated picture, or another service's illustration.
+
+**What the 7 new images should be.**
+- 1600×1200 px, 4:3, PNG, named exactly as in the table (or set `file`, `width` and `height` in the registry), ideally under 100 KB each like the four supplied files.
+- The same style as the supplied four: a white card with a red bar along the top, the small "OMNI HOME SERVICE" label, a red uppercase title and a one-line tagline, a simple flat illustration, and the charcoal footer strip with the phone number.
+- The footer strip on the supplied cards reads "PROFESSIONAL HOME DEEP CLEANING". The client should confirm the wording for the office, shopping mall and new building cards before the artwork is made.
+- Illustrations, not photographs of Omni jobs, unless the client supplies photos they own. No prices, offers, guarantees or claims in the artwork.
+
+**How to add or replace an image.**
+1. Save the file in `public/assets/services/`.
+2. In `src/data/services.ts`, add or edit the service's entry in `serviceImages`. `alt` is required and should describe the picture. If the file is not `omni-catalogue-<service id>.png`, or not 1600×1200, set `file`, `width` and `height` too.
+3. Run `npm run build` and check the card. The fallback tile disappears on its own for that service.
 
 ## Favicons
 
@@ -78,5 +102,6 @@ Needs Python 3 and Pillow. It empties and refills `public/assets/branding/web/` 
 - Do not use the white logo on a white background or the black logo on a dark background. The white logo sits on charcoal in the footer.
 - Use the watermark at low visual prominence only; it must not reduce text contrast. Decorative images have empty `alt` text and `aria-hidden`.
 - Service catalogue graphics are illustrations, not photographic before/after evidence. The page says so under the service cards. Do not present them as real cleaning photos or customer results.
+- Do not stand in for a missing service image with a stock photo, a generated picture, another service's illustration or the brand mark. The designed fallback tile is the stand-in until the client supplies the file.
 - All assets are static local files. No remote image dependencies, paid APIs or new packages.
 - Public file paths are document-relative (`./assets/...`) so they work on the GitHub Pages project path (`/omni-home-service/`) and on a custom domain. Never write a leading `/` in an image path (see the note in `src/lib/assets.ts`).

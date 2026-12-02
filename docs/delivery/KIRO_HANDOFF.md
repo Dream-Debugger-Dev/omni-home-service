@@ -1,6 +1,6 @@
 # Kiro Handoff — Omni Home Service
 
-Status on 1 Dec 2026: the cleaning-services homepage is implemented, the brand assets are integrated, and the audit gaps are closed. What remains is client input and client review (see "Remaining work"). Do not rebuild from scratch.
+Status on 2 Dec 2026: the cleaning-services homepage is implemented, the brand assets are integrated, the audit gaps are closed, and the Services section covers the 11 client-approved categories. What remains is client input and client review (see "Remaining work"). Do not rebuild from scratch.
 
 ## Before coding
 1. `git pull origin main`
@@ -13,16 +13,17 @@ Status on 1 Dec 2026: the cleaning-services homepage is implemented, the brand a
 Single page, section ids defined once in `src/data/navigation.ts`: `#top`, `#trust`, `#services`, `#why-omni`, `#about`, `#faq`, `#contact`, `#footer`.
 
 - Header: original horizontal logo, five anchor links (Services, Why Omni, About, FAQs, Contact), Call and WhatsApp buttons; below 860 px a menu that holds the same links and both buttons.
-- Hero: "A clean home, a healthy home." (the tagline printed on the client's logo), Call and WhatsApp buttons, a compact Google rating chip, and a visual built from the supplied red brand mark.
+- Hero: "A clean home, a healthy home." (the tagline printed on the client's logo), a line on deep cleaning in Hyderabad for the approved property types, Call and WhatsApp buttons, a compact Google rating chip, and a visual built from the supplied red brand mark with four of the services around it.
 - Trust band: the three client-supplied statements, word for word, and the Google rating card (5.0, 27 reviews, "As of 30 Nov 2026"), linked to the Google profile. Data comes only from `src/data/googleRating.ts`.
-- Services: four cards with the catalogue illustrations from `public/assets/services/`, WhatsApp enquiry links that name the service, and the note that the images are illustrations, not photos of completed jobs.
+- Services: eleven cards in the client's order plus a closing "Not sure which service?" tile, all driven by `src/data/services.ts` (the one place to add, rename or reorder a service, or to register an image). Four cards show the catalogue illustrations from `public/assets/services/`; the other seven show a designed fallback tile until the client supplies images (`docs/ASSET-MANIFEST.md`). WhatsApp enquiry links name the service, and the page notes that the images are illustrations, not photos of completed jobs. The hero, About, footer, page title, meta description and structured data are built from the same file.
 - Why Omni: three numbered enquiry steps (`src/data/process.ts`). The business-card image was removed from this section.
 - About, FAQ (answers stay in the HTML), contact section with Call, email and a WhatsApp card, footer with the Google profile link.
 - Persistent contact action (`QuickContact`): a Call and WhatsApp dock on phones, a floating WhatsApp button on larger screens. It fades out while `#contact` or the footer is on screen and respects safe areas.
 - Static prerender, SEO tags, structured data (no rating in it), sitemap, robots, favicons and link preview.
 
 ## Remaining work
-- Client inputs: exact service inclusions and exclusions, service areas, business hours, quote or pricing policy, approved cleaning photos and usage rights, genuine testimonials with permission, the custom domain. `docs/product/CLIENT_CONTENT_CHECKLIST.md` lists them.
+- Client inputs: exact inclusions and exclusions for the 11 services (seven descriptions are draft sentences that state only the service name), the seven missing service illustrations (carpet, house, office, apartment, villa, new building, shopping mall), a social cover banner that covers all services, service areas, business hours, quote or pricing policy, approved cleaning photos and usage rights, genuine testimonials with permission, the custom domain. `docs/product/CLIENT_CONTENT_CHECKLIST.md` lists them.
+- When an image arrives: drop it in `public/assets/services/` and add one entry to `serviceImages` in `src/data/services.ts` (steps in `docs/ASSET-MANIFEST.md`).
 - Add a gallery (`#gallery`) and reviews (`#reviews`) only when real client photos and testimonials arrive.
 - Visual review on real phones, then client approval.
 - After the domain is bought: set `website` in `src/config/business.ts`, then follow `docs/engineering/DOMAIN_SETUP.md`.

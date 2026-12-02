@@ -2,7 +2,7 @@
 **Version:** 2.0 | **Status:** Client-reference aligned proposal
 
 ## 1. Design objective
-Build a confident, clean, conversion-focused home-cleaning website. Follow the broad information architecture and service-card style the client liked in https://urbanprodeepcleaning.com/, while making an original Omni-branded experience.
+Build a confident, clean, conversion-focused deep-cleaning website for homes, offices and other properties. Follow the broad information architecture and service-card style the client liked in https://urbanprodeepcleaning.com/, while making an original Omni-branded experience.
 
 ## 2. Brand source
 The client's supplied original Omni logo is the primary identity reference. Preserve its house / broom / sparkle motif and original artwork. Do not redraw, distort, recolor or replace the logo without approval. The original PNGs are committed in `public/assets/branding/`; see `docs/ASSET-MANIFEST.md`.
@@ -35,7 +35,7 @@ Use a highly legible sans-serif family already supported by the project; maintai
 Mobile-first:
 - Header collapses into an accessible menu.
 - Hero stacks with text and image; primary Call / WhatsApp actions remain easy to reach.
-- Service cards form one column on narrow phones, two columns on medium screens and three/four columns where appropriate on desktop.
+- Service cards (11 services plus a closing enquiry tile, 12 in all) form one column of compact rows below 640 px, two columns from 640 px, three from 900 px and four from 1180 px. 12 divides evenly into every one of those, so the last row is never short. Every card uses the same 4:3 picture frame.
 - Trust metrics wrap without clipping.
 - Fixed mobile contact actions must not cover page content or browser safe areas.
 - Footer stacks cleanly.
@@ -46,7 +46,7 @@ Review at 320, 375, 640, 768, 900, 1024 and 1440 CSS pixels.
 - Cleaning-focused hero with strong enquiry action
 - Trust/value proposition strip
 - Manual Google rating badge (5.0 / 27) linking to supplied Google listing
-- Service cards for Sofa & Upholstery, Kitchen, Bathroom and Window Cleaning
+- Service cards for the 11 approved services (`src/data/services.ts`) with a designed fallback tile where an illustration has not been supplied, and a closing "Not sure which service?" tile
 - Why choose Omni / enquiry process
 - About
 - Optional genuine gallery and testimonials only if client supplies assets

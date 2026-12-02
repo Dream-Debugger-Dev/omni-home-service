@@ -15,15 +15,16 @@ Create an original, responsive cleaning-services website for Omni Home Service, 
 - Custom domain: pending purchase
 
 ## Current client-led direction
-- Cleaning services only; do not position Omni as a general home-maintenance or workplace cleaning provider.
+- Cleaning services only; do not position Omni as a general home-maintenance provider. Since 2 Dec 2026 office, apartment, villa, new-building and shopping-mall deep cleaning are approved services, so workplace cleaning is no longer excluded.
 - Use the original Omni logo and a red / deep red / charcoal / white palette derived from it.
-- Four categories visible in the client screenshots: Sofa & Upholstery Cleaning, Kitchen Cleaning, Bathroom Cleaning and Window Cleaning.
+- Eleven client-approved categories (final list, 2 Dec 2026): Carpet, Kitchen, Bathroom, Window, Sofa & Upholstery, House Deep, Office Deep, Apartment Deep, Villa Deep, New Building Deep and Shopping Mall Deep Cleaning. They live in `src/data/services.ts`. Four of them (kitchen, bathroom, window, sofa & upholstery) have supplied illustrations; the other seven show a designed fallback tile until the client supplies images.
 - Show Google 5.0 / 27 as a manually maintained snapshot linked to the Google listing. It is not live and must not be described as automatically updating.
 - Primary contact actions: Call, WhatsApp and email.
 
 ## Pending
 - Original logo PNGs are committed to `public/assets/branding/` and integrated (30 Nov 2026).
-- Exact services, inclusions and exclusions
+- Exact inclusions and exclusions for each of the 11 services
+- Seven service illustrations (`docs/ASSET-MANIFEST.md`) and a new social cover banner that covers all services
 - Approved photos and usage permission
 - Service area and operating hours
 - Genuine testimonials / review permissions
