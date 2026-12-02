@@ -9,11 +9,14 @@ import type { ImageAsset } from '../lib/assets'
  * copy in the hero / About / footer, the page title and description, and the structured data
  * all read from here. Do not repeat category names by hand in components.
  *
- * Descriptions: kitchen, bathroom, window and sofa & upholstery keep the wording drafted from
- * the client's reference screenshots; the other seven (carpet and the six property types) are
- * plain sentences that state only the service name. They are draft copy: confirm exact
- * inclusions with the client before launch, and do not add prices, guarantees, inclusions or
- * results here.
+ * Descriptions and their status (`descriptionStatus`):
+ * - 'client-reference': kitchen, bathroom, window and sofa & upholstery keep the wording drafted
+ *   from the client's reference screenshots. Leave them unchanged unless a correction is needed.
+ * - 'pending-client-approval': the other seven (carpet and the six property types) are neutral
+ *   factual drafts that state only the service name. The client has not approved them yet.
+ * - 'client-approved': set this when the client approves or replaces a description.
+ * Never add prices, guarantees, inclusions, results or other claims to any description. The
+ * status is for the team and is not shown on the page.
  */
 export const serviceIds = [
   'carpet-cleaning',
@@ -81,6 +84,9 @@ function imageFor(id: ServiceId): ImageAsset | null {
   }
 }
 
+/** Where a description stands (see the notes at the top of this file). Not shown on the page. */
+export type DescriptionStatus = 'client-reference' | 'pending-client-approval' | 'client-approved'
+
 export type Service = {
   id: ServiceId
   icon: LucideIcon
@@ -90,6 +96,7 @@ export type Service = {
   /** Lowercase noun for running text (hero, About, footer, meta description). */
   label: string
   description: string
+  descriptionStatus: DescriptionStatus
   /** Small tag above the title. A neutral category label; no claims. */
   note: string
   /** The client's illustration, or null until one is supplied (the card then shows a designed tile). */
@@ -108,6 +115,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'area',
     label: 'carpet',
     description: 'Professional deep cleaning for carpets. Tell us about your carpets and what they need.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Carpets',
   },
   'kitchen-cleaning': {
@@ -117,6 +125,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'area',
     label: 'kitchen',
     description: 'Kitchen deep cleaning for areas such as chimneys, sinks, cabinets and countertops.',
+    descriptionStatus: 'client-reference',
     note: 'Kitchen spaces',
     short: 'Kitchen',
   },
@@ -127,6 +136,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'area',
     label: 'bathroom',
     description: 'Bathroom cleaning focused on dirt, grime, mould and hard-water stains.',
+    descriptionStatus: 'client-reference',
     note: 'Bathroom spaces',
     short: 'Bathroom',
   },
@@ -137,6 +147,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'area',
     label: 'window',
     description: 'Cleaning for windows and glass, with a focus on a clear, streak-free finish.',
+    descriptionStatus: 'client-reference',
     note: 'Windows & glass',
     short: 'Windows',
   },
@@ -147,6 +158,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'area',
     label: 'sofa & upholstery',
     description: 'Deep cleaning for sofas and upholstery, with attention to dirt, stains and odours.',
+    descriptionStatus: 'client-reference',
     note: 'Soft furnishings',
     short: 'Sofa',
   },
@@ -157,6 +169,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'houses',
     description: 'Professional deep cleaning for houses. Tell us about your home and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Residential',
   },
   'office-deep-cleaning': {
@@ -166,6 +179,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'offices',
     description: 'Professional deep cleaning for offices. Tell us about your office and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Commercial',
   },
   'apartment-deep-cleaning': {
@@ -175,6 +189,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'apartments',
     description: 'Professional deep cleaning for apartments. Tell us about your apartment and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Residential',
   },
   'villa-deep-cleaning': {
@@ -184,6 +199,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'villas',
     description: 'Professional deep cleaning for villas. Tell us about your villa and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Residential',
   },
   'new-building-deep-cleaning': {
@@ -193,6 +209,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'new buildings',
     description: 'Professional deep cleaning for new buildings. Tell us about the building and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'New buildings',
   },
   'shopping-mall-deep-cleaning': {
@@ -202,6 +219,7 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     kind: 'property',
     label: 'shopping malls',
     description: 'Professional deep cleaning for shopping malls. Tell us about the property and what it needs.',
+    descriptionStatus: 'pending-client-approval',
     note: 'Commercial',
   },
 }
@@ -236,5 +254,8 @@ export const propertySummary = joinList(labelsOf('property'))
 /** "carpet, kitchen, bathroom, window and sofa & upholstery" (followed by the word "cleaning") */
 export const areaSummary = joinList(labelsOf('area'))
 
-/** Short phrase for the page title and the footer. */
-export const serviceHeadline = 'Home & Office Deep Cleaning'
+/**
+ * Short phrase for the page title, the social description and the footer. Deliberately general:
+ * "Home & Office" left out the shopping mall and new-building services (decision of 2 Dec 2026).
+ */
+export const serviceHeadline = 'Deep Cleaning Services'
