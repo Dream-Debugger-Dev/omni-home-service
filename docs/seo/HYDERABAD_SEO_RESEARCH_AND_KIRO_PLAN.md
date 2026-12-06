@@ -84,6 +84,19 @@ Examples surfaced during research (not endorsements and not a complete market ce
 
 Public local listings and competitor pages change. Re-check current competitor websites, GBP categories, service descriptions, offers, reviews and coverage before using any competitor-specific claim. Never copy their wording, photos, prices, guarantees or reviews.
 
+### 3.1.1 Current operating geography — owner clarification (7 Dec 2026)
+
+The owner clarified that Omni is currently a small, growing business whose practical core market is **Gachibowli, Financial District and nearby localities**. The business may consider enquiries from across Hyderabad, but citywide fulfilment capacity is not yet confirmed.
+
+Apply this two-tier approach:
+- **Primary service focus:** Gachibowli, Financial District, Nanakramguda and other nearby neighbourhoods only after the owner confirms each locality is operationally serviceable.
+- **Secondary enquiry reach:** Hyderabad-wide enquiries may be accepted for availability/quotation review. Do not imply guaranteed citywide coverage or promise fulfilment before confirming team capacity, travel cost and scheduling.
+- Website wording should communicate the core operating area clearly and invite customers elsewhere in Hyderabad to enquire about availability.
+- Do not list all Hyderabad localities as confirmed service areas in LocalBusiness schema or Google Business Profile merely to capture search traffic.
+- Review actual booking origin, acceptance rate, travel time and profitable fulfilment monthly. Expand the primary service-area list only when operational data supports it.
+
+Public competitor listings around Gachibowli/Financial District show a dense local category with providers such as ICON HOME CLEANING SERVICES, Spotles Solutions, AS Professional Full Home Deep Cleaning Service, Sanitize Solutions, TK STAR Deep Cleaning Service LLP, Easy Cleaning Home Services and others. This is a qualitative snapshot, not a verified ranking or complete competitor census. Do not copy their claims or reviews.
+
 ### 3.2 Competitive implications
 
 Omni should not try to imitate a large marketplace's app, package catalogue or booking system. For a small local service business, the website should compete through:
