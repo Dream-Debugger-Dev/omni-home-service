@@ -1,37 +1,55 @@
-.site-header { position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:24px; width:min(1240px, calc(100% - 96px)); height:92px; margin:auto; border-bottom:1px solid var(--line); }
+.site-header { position:relative; z-index:5; display:flex; align-items:center; gap:24px; width:min(1240px, calc(100% - 96px)); height:92px; margin:auto; border-bottom:1px solid var(--line); }
+.site-logo-header { flex:none; }
 .site-logo-header img { height:66px; }
-.main-nav { display:flex; align-items:center; gap:26px; color:var(--slate-dark); font-size:15px; font-weight:600; }
-.main-nav > a { padding:12px 2px; }
-.main-nav > a:hover { color:var(--red); }
+.main-nav { flex:1; display:flex; align-items:center; gap:24px; min-width:0; color:var(--slate-dark); font-size:15px; font-weight:600; }
+/* The links sit in the middle of the space between the logo and the buttons. */
+.nav-links { display:flex; align-items:center; gap:30px; margin-inline:auto; }
+.nav-links a { position:relative; padding:12px 2px; }
+.nav-links a::after { content:''; position:absolute; left:0; right:0; bottom:6px; height:2px; border-radius:2px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+.nav-links a:hover { color:var(--charcoal); }
+.nav-links a:hover::after { transform:scaleX(1); }
 .menu-toggle { display:none; border:0; background:none; color:var(--charcoal); }
 
-/* Call (brand red) and WhatsApp (WhatsApp green, reserved for WhatsApp controls). */
-.nav-actions { display:flex; align-items:center; gap:10px; }
-.nav-cta { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:0 20px; border-radius:999px; font-weight:700; transition:background-color .2s ease, transform .2s ease; }
+/* The phone button is the main call-to-action (brand red). WhatsApp keeps its own green, reserved for WhatsApp controls. */
+.nav-actions { flex:none; display:flex; align-items:center; gap:10px; }
+.nav-cta { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:0 20px; border-radius:999px; font-weight:700; transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
 .nav-cta:hover { transform:translateY(-2px); }
-.nav-call { background:var(--red); color:var(--white); }
+.nav-call { gap:12px; min-height:54px; padding:0 24px 0 9px; background:var(--red); color:var(--white); box-shadow:0 10px 22px rgba(236,8,10,.26); }
 .nav-call:hover { background:var(--red-deep); }
+.nav-call-icon { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:50%; background:var(--white); color:var(--red); }
+.nav-call-text { display:flex; flex-direction:column; align-items:flex-start; line-height:1.2; }
+.nav-call-text small { font-size:12px; font-weight:600; letter-spacing:.02em; }
+.nav-call-text strong { font-size:15px; font-weight:800; letter-spacing:.01em; white-space:nowrap; }
 .nav-whatsapp { background:var(--whatsapp); color:var(--charcoal); }
 .nav-whatsapp:hover { background:var(--whatsapp-deep); }
 
 @media (max-width: 1100px) {
   .site-header { gap:16px; }
   .site-logo-header img { height:56px; }
-  .main-nav { gap:18px; font-size:14px; }
-  .nav-cta { padding:0 16px; }
+  .main-nav { gap:16px; font-size:14px; }
+  .nav-links { gap:20px; }
+  .nav-call { padding:0 18px 0 8px; }
+  /* The WhatsApp button keeps its accessible name (aria-label) and loses its visible word to save room. */
+  .nav-whatsapp { width:46px; padding:0; }
+  .nav-whatsapp-label { display:none; }
 }
 @media (max-width: 900px) {
   .site-header { width:calc(100% - 56px); }
 }
-/* Five links plus two buttons do not fit below this width: switch to the menu. */
+/* Links plus both buttons do not fit below this width: switch to the menu. */
 @media (max-width: 860px) {
-  .site-header { width:calc(100% - 40px); height:76px; }
+  .site-header { width:calc(100% - 40px); height:76px; justify-content:space-between; }
   .site-logo-header img { height:48px; }
   .menu-toggle { display:grid; place-items:center; width:48px; height:48px; border-radius:12px; }
   .menu-toggle:hover { background:var(--blush); }
-  .main-nav { position:absolute; top:75px; left:-20px; right:-20px; display:none; align-items:stretch; gap:0; padding:12px 20px 24px; border-bottom:1px solid var(--line); background:var(--white); box-shadow:0 18px 28px rgba(23,23,23,.1); font-size:17px; }
-  .main-nav.is-open { display:flex; flex-direction:column; }
-  .main-nav > a { padding:16px 0; border-bottom:1px solid var(--line); }
+  .main-nav { position:absolute; top:75px; left:-20px; right:-20px; display:none; flex-direction:column; align-items:stretch; gap:0; padding:12px 20px 24px; border-bottom:1px solid var(--line); background:var(--white); box-shadow:0 18px 28px rgba(23,23,23,.1); font-size:17px; }
+  .main-nav.is-open { display:flex; }
+  .nav-links { flex-direction:column; align-items:stretch; gap:0; margin-inline:0; }
+  .nav-links a { padding:16px 0; border-bottom:1px solid var(--line); }
+  .nav-links a::after { display:none; }
   .nav-actions { flex-direction:column; align-items:stretch; gap:10px; margin-top:18px; }
   .nav-cta { min-height:52px; font-size:16px; }
+  .nav-call { justify-content:flex-start; padding:0 20px 0 9px; }
+  .nav-whatsapp { width:auto; padding:0 20px; }
+  .nav-whatsapp-label { display:inline; }
 }

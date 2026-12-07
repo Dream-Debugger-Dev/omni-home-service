@@ -35,52 +35,70 @@ export const serviceIds = [
 export type ServiceId = (typeof serviceIds)[number]
 
 /* ------------------------------------------------------------------------------------------
- * Service images: the one place to change when the client supplies artwork.
+ * Service images: the one place to change when artwork is supplied or replaced.
  *
- * A service card shows the picture listed here. A service with no entry gets a designed
- * fallback tile (the service icon on a blush disc), never a stock or unrelated picture.
+ * Every service now shows its picture from the visual asset pack of 7 Dec 2026 (AI-generated,
+ * illustrative images, 4:3; see docs/ASSET-MANIFEST.md and src/config/visuals.ts for the
+ * disclosure wording). A service with no entry would show a designed fallback tile (the service
+ * icon on a blush disc), never a stock or unrelated picture.
  *
- * To add or replace an image:
- *   1. Put the file in public/assets/services/ (convention: omni-catalogue-<service id>.png,
- *      1600 x 1200, 4:3, matching the four existing catalogue cards).
- *   2. Add or edit the entry below. `alt` is required: describe the picture, not the service.
- *   3. If the file is not <convention>.png, or not 1600 x 1200, set `file`, `width`, `height`.
- *   4. Run npm run build. Cards crop to a 4:3 frame, so every card keeps the same proportions.
- * docs/ASSET-MANIFEST.md lists the files still required.
+ * To add or replace a pack image:
+ *   1. Put the PNG in public/images/services/<service id>.png (4:3; the pack is 1448 x 1086).
+ *   2. Run python scripts/optimize-visual-assets.py. It writes the web copies the page loads
+ *      (public/images/services/web/<id>-480w.webp and -960w.webp) and checks their quality.
+ *   3. Add or edit the entry below. `alt` is required: describe the picture, not the service.
+ *   4. Run npm run build. Every card frames its picture at 4:3, so proportions never change.
+ *
+ * To show a single custom file instead (for example one of the client's four catalogue
+ * illustrations, which are still in public/assets/services/ and were never deleted), set `file`:
+ *   'kitchen-cleaning': { alt: '...', file: 'assets/services/omni-catalogue-kitchen-cleaning.png', width: 1600, height: 1200 }
+ * Such a file is loaded as it is, so keep it web-sized.
  * ---------------------------------------------------------------------------------------- */
-export const serviceImageDir = 'assets/services'
+export const serviceImageDir = 'images/services'
+
+/** How wide a service picture is shown, in step with the grid in styles/sections/services.css. */
+const serviceImageSizes = '(max-width: 639px) 104px, (max-width: 899px) 45vw, (max-width: 1239px) 30vw, 397px'
 
 type ServiceImageSpec = {
   alt: string
-  /** Defaults to omni-catalogue-<service id>.png */
+  /** A single file in public/ to use as it is (no resized copies). Leave out for a pack image. */
   file?: string
-  /** Defaults to 1600 */
+  /** Pixel size of `file`. Defaults to 1600 x 1200. */
   width?: number
-  /** Defaults to 1200 */
   height?: number
 }
 
 export const serviceImages: Partial<Record<ServiceId, ServiceImageSpec>> = {
-  'kitchen-cleaning': { alt: 'Illustration of kitchen cabinets, a sink and a hob from the Omni catalogue card for kitchen deep cleaning' },
-  'bathroom-cleaning': { alt: 'Illustration of a washbasin and shower from the Omni catalogue card for bathroom deep cleaning' },
-  'window-cleaning': { alt: 'Illustration of a window from the Omni catalogue card for window cleaning' },
-  'sofa-upholstery-cleaning': { alt: 'Illustration of a sofa from the Omni catalogue card for sofa and upholstery cleaning' },
-  // Still required from the client (see docs/ASSET-MANIFEST.md): carpet-cleaning, house-deep-cleaning,
-  // office-deep-cleaning, apartment-deep-cleaning, villa-deep-cleaning, new-building-deep-cleaning,
-  // shopping-mall-deep-cleaning.
+  'carpet-cleaning': { alt: 'Illustration of a cleaner in a black uniform and red gloves using a vacuum tool on a carpet in a living room' },
+  'kitchen-cleaning': { alt: 'Illustration of a cleaner in a black uniform and red gloves wiping a kitchen countertop with a cloth' },
+  'bathroom-cleaning': { alt: 'Illustration of a cleaner in a black uniform and red gloves scrubbing a bathroom basin with a sponge' },
+  'window-cleaning': { alt: 'Illustration of a cleaner in a black uniform and red gloves wiping a large window with a squeegee' },
+  'sofa-upholstery-cleaning': { alt: 'Illustration of a cleaner in a black uniform and red gloves cleaning a sofa with a vacuum tool' },
+  'house-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms mopping, wiping and cleaning windows in a house living room' },
+  'office-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms vacuuming, wiping desks and cleaning glass in an office' },
+  'apartment-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms vacuuming, wiping and cleaning windows in an apartment' },
+  'villa-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms cleaning the living area of a villa beside a pool' },
+  'new-building-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms using a floor scrubbing machine and wiping surfaces in a large building' },
+  'shopping-mall-deep-cleaning': { alt: 'Illustration of a cleaning team in black uniforms using a floor scrubbing machine in a shopping mall' },
 }
-
-/** File name a service's image is expected to have (see the convention above). */
-export const expectedImageFile = (id: ServiceId) => `omni-catalogue-${id}.png`
 
 function imageFor(id: ServiceId): ImageAsset | null {
   const spec = serviceImages[id]
   if (!spec) return null
+  if (spec.file) {
+    return { src: spec.file, width: spec.width ?? 1600, height: spec.height ?? 1200, alt: spec.alt }
+  }
+  const base = `${serviceImageDir}/web/${id}`
   return {
-    src: `${serviceImageDir}/${spec.file ?? expectedImageFile(id)}`,
-    width: spec.width ?? 1600,
-    height: spec.height ?? 1200,
+    src: `${base}-960w.webp`,
+    width: 960,
+    height: 720,
     alt: spec.alt,
+    variants: [
+      { src: `${base}-480w.webp`, width: 480 },
+      { src: `${base}-960w.webp`, width: 960 },
+    ],
+    sizes: serviceImageSizes,
   }
 }
 

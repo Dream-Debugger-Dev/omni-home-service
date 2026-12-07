@@ -6,7 +6,7 @@ import { cx } from '../../lib/classNames'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 
 /** Sections that already carry the full set of contact actions; the quick actions step aside there. */
-const stepAsideFor = [sectionIds.contact, 'footer']
+const stepAsideFor = [sectionIds.cta, sectionIds.contact, 'footer']
 
 /**
  * Persistent contact actions.

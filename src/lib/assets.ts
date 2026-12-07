@@ -14,9 +14,19 @@ export function assetUrl(publicPath: string): string {
 }
 
 export type ImageAsset = {
-  /** Path inside public/, without a leading slash. */
+  /** Path inside public/, without a leading slash. When `variants` is set, this is the fallback file. */
   src: string
   width: number
   height: number
   alt: string
+  /** Other sizes of the same picture, for `srcset`. Each file must be exactly `width` pixels wide. */
+  variants?: ReadonlyArray<{ src: string; width: number }>
+  /** The `sizes` attribute that goes with `variants`: how wide the picture is shown at each breakpoint. */
+  sizes?: string
+}
+
+/** The `srcset` value for an asset's variants, or undefined when it has none. */
+export function assetSrcSet(asset: ImageAsset): string | undefined {
+  if (!asset.variants?.length) return undefined
+  return asset.variants.map((variant) => `${assetUrl(variant.src)} ${variant.width}w`).join(', ')
 }

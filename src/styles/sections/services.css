@@ -4,11 +4,12 @@
 .section-aside { max-width:360px; margin:0 0 6px; color:var(--slate-dark); font-size:16px; line-height:1.7; }
 
 /*
-  Eleven service cards plus one "not sure?" tile. 12 divides evenly into 4, 3, 2 and 1 columns,
-  so the last row is never short. Every picture sits in the same 4:3 frame (the supplied catalogue
-  cards are 4:3 and carry their own text, so they are fitted with object-fit: contain, never cropped).
+  Eleven service cards plus one "not sure?" tile. 12 divides evenly into 3, 2 and 1 columns (four
+  full rows of three on desktop), so the last row is never short. Every picture sits in the same
+  4:3 frame. The supplied images are 4:3 and carry a baked-in title, so they are fitted with
+  object-fit: contain and never cropped.
 */
-.service-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.service-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .service-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:20px; background:var(--white); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
 .service-media { position:relative; }
 .service-frame { position:relative; aspect-ratio:4 / 3; overflow:hidden; border-bottom:1px solid var(--line); border-radius:19px 19px 0 0; background:#f7f7f7; }
@@ -51,12 +52,9 @@
   .card-link:hover svg { transform:translate(3px,-3px); }
 }
 
-/* Three columns, then two. */
-@media (max-width: 1179px) {
-  .service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
+/* Two columns on tablets. */
 @media (max-width: 899px) {
-  .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-grid { gap:20px; grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 680px) {
   .services-watermark { right:0; }

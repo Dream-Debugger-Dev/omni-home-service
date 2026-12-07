@@ -3,6 +3,7 @@ import { Eyebrow } from '../components/ui/Eyebrow'
 import { ServiceCard } from '../components/ui/ServiceCard'
 import { ServiceEnquiryCard } from '../components/ui/ServiceEnquiryCard'
 import { brand } from '../config/brand'
+import { imageDisclosure } from '../config/visuals'
 import { sectionIds } from '../data/navigation'
 import { services } from '../data/services'
 
@@ -24,7 +25,7 @@ export function ServicesSection() {
         ))}
         <ServiceEnquiryCard />
       </div>
-      <p className="content-note">Service images are illustrations from the Omni catalogue, not photos of completed jobs. Availability and exact inclusions are confirmed directly with the Omni team.</p>
+      <p className="content-note">{imageDisclosure.note} Availability and exact inclusions are confirmed directly with the Omni team.</p>
     </section>
   )
 }

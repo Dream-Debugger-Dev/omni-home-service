@@ -4,9 +4,13 @@ import { brand } from '../../config/brand'
 import { business } from '../../config/business'
 import { primaryNav, sectionIds } from '../../data/navigation'
 import { cx } from '../../lib/classNames'
-import { phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
+import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
 
+/**
+ * Logo left, four links in the middle, the phone call-to-action on the right (with a smaller
+ * WhatsApp button, icon-only below 1100 px). Below 860 px the links and both buttons move into a menu.
+ */
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
@@ -37,13 +41,25 @@ export function SiteHeader() {
         {menuOpen ? <X /> : <Menu />}
       </button>
       <nav id="main-navigation" className={cx('main-nav', menuOpen && 'is-open')} aria-label="Main navigation">
-        {primaryNav.map((item) => (
-          <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
-        ))}
+        <div className="nav-links">
+          {primaryNav.map((item) => (
+            <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
+          ))}
+        </div>
         <div className="nav-actions">
-          <a className="nav-cta nav-call" href={phoneHref} onClick={closeMenu}><Phone size={16} /> Call us</a>
-          <a className="nav-cta nav-whatsapp" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-            <MessageCircle size={16} /> WhatsApp
+          <a className="nav-cta nav-call" href={phoneHref} onClick={closeMenu}>
+            <span className="nav-call-icon" aria-hidden="true"><Phone size={18} /></span>
+            <span className="nav-call-text"><small>Call to book</small><strong>{phoneDisplay}</strong></span>
+          </a>
+          <a
+            className="nav-cta nav-whatsapp"
+            href={whatsappHref(whatsappGreeting)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Chat with ${business.name} on WhatsApp`}
+            onClick={closeMenu}
+          >
+            <MessageCircle size={18} aria-hidden="true" /><span className="nav-whatsapp-label">WhatsApp</span>
           </a>
         </div>
       </nav>
