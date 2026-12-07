@@ -23,6 +23,11 @@ export function whatsappHref(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
+/** An email to the business with the subject and body filled in (the visitor presses Send in their email app). */
+export function enquiryMailtoHref(body: string): string {
+  return `${emailHref}?subject=${encodeURIComponent(enquirySubject)}&body=${encodeURIComponent(body)}`
+}
+
 /** Opening message for a general WhatsApp enquiry. */
 export const whatsappGreeting = `Hi ${business.name}, I'd like to enquire about your deep cleaning services.`
 

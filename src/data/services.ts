@@ -5,7 +5,7 @@ import type { ImageAsset } from '../lib/assets'
 
 /**
  * The client-approved service categories (final list, 2 Dec 2026), in the client's order.
- * This file is the single place that defines them: the service cards, the hero chips, the
+ * This file is the single place that defines them: the service cards, the benefits, the
  * copy in the hero / About / footer, the page title and description, and the structured data
  * all read from here. Do not repeat category names by hand in components.
  *
@@ -119,8 +119,6 @@ export type Service = {
   note: string
   /** The client's illustration, or null until one is supplied (the card then shows a designed tile). */
   image: ImageAsset | null
-  /** One-word label for the chips around the hero's brand mark (only the services in `heroChipOrder` need one). */
-  short?: string
 }
 
 type ServiceDefinition = Omit<Service, 'image'>
@@ -145,7 +143,6 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     description: 'Kitchen deep cleaning for areas such as chimneys, sinks, cabinets and countertops.',
     descriptionStatus: 'client-reference',
     note: 'Kitchen spaces',
-    short: 'Kitchen',
   },
   'bathroom-cleaning': {
     id: 'bathroom-cleaning',
@@ -156,7 +153,6 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     description: 'Bathroom cleaning focused on dirt, grime, mould and hard-water stains.',
     descriptionStatus: 'client-reference',
     note: 'Bathroom spaces',
-    short: 'Bathroom',
   },
   'window-cleaning': {
     id: 'window-cleaning',
@@ -167,7 +163,6 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     description: 'Cleaning for windows and glass, with a focus on a clear, streak-free finish.',
     descriptionStatus: 'client-reference',
     note: 'Windows & glass',
-    short: 'Windows',
   },
   'sofa-upholstery-cleaning': {
     id: 'sofa-upholstery-cleaning',
@@ -178,7 +173,6 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
     description: 'Deep cleaning for sofas and upholstery, with attention to dirt, stains and odours.',
     descriptionStatus: 'client-reference',
     note: 'Soft furnishings',
-    short: 'Sofa',
   },
   'house-deep-cleaning': {
     id: 'house-deep-cleaning',
@@ -244,19 +238,6 @@ const definitions: Record<ServiceId, ServiceDefinition> = {
 
 /** All services, in the client's order. */
 export const services: Service[] = serviceIds.map((id) => ({ ...definitions[id], image: imageFor(id) }))
-
-/**
- * The four services shown as chips around the hero's brand mark, as on the client's cover
- * banner. The order matches the four chip positions in styles/sections/hero.css
- * (.orbit-01 to .orbit-04). Each needs a `short` label.
- */
-const heroChipOrder: ServiceId[] = ['sofa-upholstery-cleaning', 'kitchen-cleaning', 'bathroom-cleaning', 'window-cleaning']
-
-export const heroServices: Array<Service & { short: string }> = heroChipOrder.map((id) => {
-  const service = services.find((candidate) => candidate.id === id)
-  if (!service?.short) throw new Error(`The hero chip for "${id}" needs a short label in src/data/services.ts`)
-  return { ...service, short: service.short }
-})
 
 /** "a, b and c" */
 export function joinList(items: string[]): string {

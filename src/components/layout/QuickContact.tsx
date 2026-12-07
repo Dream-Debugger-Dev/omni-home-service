@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { MessageCircle, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { business } from '../../config/business'
 import { sectionIds } from '../../data/navigation'
 import { cx } from '../../lib/classNames'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
+import { WhatsAppIcon } from '../ui/WhatsAppIcon'
 
 /** Sections that already carry the full set of contact actions; the quick actions step aside there. */
 const stepAsideFor = [sectionIds.cta, sectionIds.contact, 'footer']
@@ -53,7 +54,7 @@ export function QuickContact() {
         rel="noopener noreferrer"
         aria-label={`Chat with ${business.name} on WhatsApp`}
       >
-        <MessageCircle size={26} aria-hidden="true" />
+        <WhatsAppIcon size={28} />
         <span className="qc-text">WhatsApp</span>
       </a>
     </aside>

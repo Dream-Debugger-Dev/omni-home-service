@@ -1,8 +1,10 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Phone } from 'lucide-react'
+import { business } from '../../config/business'
 import { serviceAnchor } from '../../data/navigation'
 import type { Service } from '../../data/services'
-import { whatsappHref, whatsappServiceMessage } from '../../lib/contact'
+import { phoneHref, whatsappHref, whatsappServiceMessage } from '../../lib/contact'
 import { ServiceVisual } from './ServiceVisual'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 type ServiceCardProps = {
   service: Service
@@ -10,7 +12,11 @@ type ServiceCardProps = {
   number: string
 }
 
-/** One service in the grid: picture, category tag, title, description and a WhatsApp enquiry link. */
+/**
+ * One service in the grid: picture, category tag, title, description and two icon buttons,
+ * WhatsApp (the message names the service) and Phone. The buttons have no visible text, so each
+ * carries an accessible name that says what it does and which service it is for.
+ */
 export function ServiceCard({ service, number }: ServiceCardProps) {
   const { id, icon: Icon, title, note, description } = service
   return (
@@ -27,11 +33,21 @@ export function ServiceCard({ service, number }: ServiceCardProps) {
           <h3>{title}</h3>
         </div>
         <p className="service-description">{description}</p>
-        {/* The hidden words tell screen-reader users which service the link is for; the visible label stays first.
-            No space before the arrow: in this flex link it would become an empty item and double the gap. */}
-        <a className="card-link" href={whatsappHref(whatsappServiceMessage(title))} target="_blank" rel="noopener noreferrer">
-          Enquire on WhatsApp<span className="visually-hidden"> about {title}</span><ArrowUpRight size={16} />
-        </a>
+        <div className="card-actions">
+          <a
+            className="card-action card-action-whatsapp"
+            href={whatsappHref(whatsappServiceMessage(title))}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Enquire about ${title} on WhatsApp`}
+            title="WhatsApp"
+          >
+            <WhatsAppIcon size={24} />
+          </a>
+          <a className="card-action card-action-call" href={phoneHref} aria-label={`Call ${business.name} about ${title}`} title="Call">
+            <Phone size={20} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </article>
   )

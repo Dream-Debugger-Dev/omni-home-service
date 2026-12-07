@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
+import { Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import { brand } from '../../config/brand'
 import { business } from '../../config/business'
 import { footerNav, sectionIds, serviceAnchor } from '../../data/navigation'
@@ -6,6 +6,7 @@ import { googleRating } from '../../data/googleRating'
 import { propertySummary, serviceHeadline, services } from '../../data/services'
 import { emailHref, phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
+import { WhatsAppIcon } from '../ui/WhatsAppIcon'
 
 /** Logo and description, Quick links, all services (each links to its card), contact details, copyright. */
 export function SiteFooter() {
@@ -36,7 +37,7 @@ export function SiteFooter() {
         <div className="footer-column footer-contact">
           <h2 className="footer-label">CONTACT</h2>
           <a href={phoneHref}><Phone size={15} aria-hidden="true" /> {phoneDisplay}</a>
-          <a href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a>
+          <a href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> WhatsApp</a>
           <a href={emailHref}><Mail size={15} aria-hidden="true" /> {business.email}</a>
           <a href={googleRating.profileUrl} target="_blank" rel="noopener noreferrer"><MapPin size={15} aria-hidden="true" /> Find us on Google</a>
           <span><MapPin size={15} aria-hidden="true" /> {business.city}, {business.region}</span>

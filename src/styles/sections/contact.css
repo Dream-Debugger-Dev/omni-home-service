@@ -1,32 +1,35 @@
-.contact-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:36px clamp(24px,5vw,64px); margin-block:clamp(56px,8vw,112px); padding:clamp(40px,6vw,84px) clamp(24px,6vw,76px); border-radius:28px; background:var(--charcoal); color:var(--white); }
-.contact-ring { position:absolute; z-index:-1; border:2px solid rgba(236,8,10,.35); border-radius:50%; pointer-events:none; }
-.ring-one { right:-120px; top:-220px; width:520px; height:520px; }
-.ring-two { right:-30px; top:-130px; width:340px; height:340px; border-style:dashed; border-color:rgba(236,8,10,.28); }
-.contact-watermark { position:absolute; z-index:-1; right:-40px; bottom:-70px; width:min(380px,60%); height:auto; pointer-events:none; }
-.contact-copy { position:relative; z-index:1; }
-.contact-cta h2 { margin:22px 0 18px; color:var(--white); font-size:clamp(38px,5vw,68px); }
-.contact-description { max-width:460px; margin:0 0 30px; color:var(--on-dark-muted); font-size:16px; line-height:1.75; }
-.contact-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.contact { padding-block:clamp(64px,8vw,112px); padding-bottom:calc(clamp(64px,8vw,112px) + var(--sheet-overlap)); }
+.contact-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:stretch; gap:clamp(24px,4vw,48px); }
 
-/* WhatsApp contact card, styled like a chat contact, with the supplied profile picture. */
-.wa-card { position:relative; z-index:1; display:flex; align-items:center; gap:16px; padding:18px 20px; border:1px solid var(--line-on-dark); border-radius:22px; background:rgba(255,255,255,.06); transition:transform .25s ease, background-color .25s ease, border-color .25s ease; }
-.wa-card:hover { transform:translateY(-4px); border-color:var(--whatsapp); background:rgba(255,255,255,.1); }
-.wa-avatar { flex:none; width:72px; height:72px; border-radius:50%; background:var(--white); object-fit:cover; }
-.wa-text { display:flex; flex-direction:column; min-width:0; }
-.wa-text strong { font-size:18px; letter-spacing:-.01em; }
-.wa-text small { color:var(--on-dark-muted); font-size:14px; line-height:1.5; }
-.wa-go { display:grid; place-items:center; flex:none; width:48px; height:48px; margin-left:auto; border-radius:50%; background:var(--whatsapp); color:var(--charcoal); }
+/* Form card (left). */
+.contact-form-card { padding:clamp(24px,4vw,44px); border:1px solid var(--line); border-radius:24px; background:var(--white); box-shadow:0 26px 56px rgba(23,23,23,.1); }
+.contact .contact-form-card h2 { margin:16px 0 12px; font-size:clamp(30px,3.6vw,44px); font-weight:800; line-height:1.06; letter-spacing:-.04em; }
+.contact-intro { max-width:520px; margin:0 0 24px; color:var(--slate-dark); font-size:16px; line-height:1.7; }
 
-@media (max-width: 860px) {
-  .contact-cta { grid-template-columns:1fr; }
+/* Business contact card (right): charcoal, with the logo's rings and the original watermark. */
+.contact-card { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; gap:20px; padding:clamp(24px,4vw,40px); border-radius:24px; background:var(--charcoal); color:var(--white); }
+.contact-card::before { content:''; position:absolute; z-index:-1; right:-130px; top:-170px; width:420px; height:420px; border:2px solid rgba(236,8,10,.35); border-radius:50%; }
+.contact-card::after { content:''; position:absolute; z-index:-1; right:-50px; top:-90px; width:260px; height:260px; border:2px dashed rgba(236,8,10,.28); border-radius:50%; }
+.contact-watermark { position:absolute; z-index:-1; right:-30px; bottom:-50px; width:min(280px,60%); height:auto; pointer-events:none; }
+.contact-card-head { display:flex; align-items:center; gap:16px; }
+.wa-avatar { flex:none; width:64px; height:64px; border-radius:50%; background:var(--white); object-fit:cover; }
+.contact-card-name { margin:0; font-family:'Manrope',sans-serif; font-size:20px; font-weight:800; letter-spacing:-.02em; }
+.contact-card-sub { margin:2px 0 0; color:var(--on-dark-muted); font-size:14px; }
+.contact-list { display:flex; flex-direction:column; gap:4px; margin:0; padding:0; list-style:none; }
+.contact-row { display:flex; align-items:center; gap:14px; min-height:60px; padding:8px 10px; border-radius:16px; color:var(--white); transition:background-color .2s ease; }
+a.contact-row:hover { background:rgba(255,255,255,.09); }
+.contact-row-icon { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%; background:var(--red); color:var(--white); }
+.contact-row-whatsapp { background:var(--whatsapp); color:var(--charcoal); }
+.contact-row-text { display:flex; flex-direction:column; min-width:0; line-height:1.35; }
+.contact-row-text small { color:var(--on-dark-muted); font-size:13px; }
+.contact-row-text strong { font-size:16px; font-weight:700; overflow-wrap:anywhere; }
+.contact-note { margin:auto 0 0; color:var(--on-dark-muted); font-size:14px; line-height:1.6; }
+
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns:1fr; }
 }
 @media (max-width: 480px) {
-  .contact-cta { padding:36px 20px; }
-  .contact-actions .button { flex:1 1 100%; }
-  .wa-card { gap:12px; padding:14px; }
-  .wa-avatar { width:48px; height:48px; }
-  .wa-text strong { font-size:15px; }
-  .wa-text small { font-size:13px; white-space:nowrap; }
-  .wa-go { width:38px; height:38px; }
-  .wa-go svg { width:20px; height:20px; }
+  .contact-form-card { padding:22px 18px; }
+  .contact-card { padding:22px 18px; }
+  .wa-avatar { width:52px; height:52px; }
 }

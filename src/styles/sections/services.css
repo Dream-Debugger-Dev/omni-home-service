@@ -20,8 +20,13 @@
 .service-note span { color:var(--red); }
 .service-card h3 { margin:0 0 10px; font-size:clamp(19px,1.7vw,22px); font-weight:800; line-height:1.2; letter-spacing:-.025em; }
 .service-description { margin:0; color:var(--slate-dark); font-size:15px; line-height:1.65; }
-.card-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:auto; padding-top:16px; color:var(--red); font-size:15px; font-weight:700; }
-.card-link svg { flex:none; transition:transform .2s ease; }
+/* Two round icon buttons at the foot of every card: WhatsApp (its own green) and Phone (Omni red). 46 px, so they stay above 44 px. */
+.card-actions { display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:18px; }
+.card-action { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:50%; transition:transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.card-action-whatsapp { background:var(--whatsapp); color:var(--charcoal); box-shadow:0 8px 18px rgba(37,211,102,.32); }
+.card-action-whatsapp:hover { background:var(--whatsapp-deep); }
+.card-action-call { background:var(--red); color:var(--white); box-shadow:0 8px 18px rgba(236,8,10,.28); }
+.card-action-call:hover { background:var(--red-deep); }
 .content-note { position:relative; z-index:1; max-width:760px; margin:24px 0 0; color:var(--slate); font-size:13px; line-height:1.6; }
 
 /*
@@ -49,7 +54,7 @@
 @media (hover: hover) {
   .service-card:hover { transform:translateY(-6px); border-color:rgba(236,8,10,.35); box-shadow:0 26px 48px rgba(23,23,23,.12); }
   .service-card:hover .service-frame img { transform:scale(1.04); }
-  .card-link:hover svg { transform:translate(3px,-3px); }
+  .card-action:hover { transform:translateY(-2px) scale(1.07); }
 }
 
 /* Two columns on tablets. */
@@ -79,7 +84,7 @@
   .service-note { margin-bottom:6px; }
   .service-card h3 { margin:0; font-size:18px; }
   .service-description { grid-column:1 / -1; grid-row:2; margin-top:16px; }
-  .card-link { grid-column:1 / -1; grid-row:3; justify-self:start; margin-top:0; padding-top:4px; }
+  .card-actions { grid-column:1 / -1; grid-row:3; padding-top:14px; }
   .service-card.service-enquiry { display:flex; align-items:stretch; padding:26px 22px; }
   .service-enquiry-actions { flex-direction:row; flex-wrap:wrap; }
   .service-enquiry-actions .button { flex:1 1 140px; padding:0 18px; }

@@ -14,4 +14,5 @@
   --line-on-dark: rgba(255,255,255,.16);
   --whatsapp: #25d366;     /* WhatsApp green: the WhatsApp controls only */
   --whatsapp-deep: #1ebe5a;
+  --sheet-overlap: 36px;   /* How far a dark band with rounded top corners slides over the section above it */
 }

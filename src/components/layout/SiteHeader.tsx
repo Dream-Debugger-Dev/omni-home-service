@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Menu, MessageCircle, Phone, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { brand } from '../../config/brand'
 import { business } from '../../config/business'
 import { primaryNav, sectionIds } from '../../data/navigation'
 import { cx } from '../../lib/classNames'
 import { phoneDisplay, phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { BrandImage } from '../ui/BrandImage'
+import { WhatsAppIcon } from '../ui/WhatsAppIcon'
 
 /**
  * Logo left, four links in the middle, the phone call-to-action on the right (with a smaller
@@ -59,7 +60,7 @@ export function SiteHeader() {
             aria-label={`Chat with ${business.name} on WhatsApp`}
             onClick={closeMenu}
           >
-            <MessageCircle size={18} aria-hidden="true" /><span className="nav-whatsapp-label">WhatsApp</span>
+            <WhatsAppIcon size={20} /><span className="nav-whatsapp-label">WhatsApp</span>
           </a>
         </div>
       </nav>

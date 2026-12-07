@@ -1,6 +1,7 @@
-import { MessageCircle, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { phoneHref, whatsappGreeting, whatsappHref } from '../../lib/contact'
 import { Sparkle } from './Sparkle'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 /**
  * Last tile in the service grid. It gives visitors who do not see their service a way to ask,
@@ -16,7 +17,7 @@ export function ServiceEnquiryCard() {
       <div className="service-enquiry-actions">
         <a className="button button-red" href={phoneHref}><Phone size={18} /> Call us</a>
         <a className="button button-whatsapp" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={18} /> WhatsApp
+          <WhatsAppIcon size={20} /> WhatsApp
         </a>
       </div>
     </div>

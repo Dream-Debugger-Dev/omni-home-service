@@ -9,3 +9,8 @@
 .button-whatsapp:hover { background:var(--whatsapp-deep); }
 .button-outline-light { border-color:rgba(255,255,255,.5); color:var(--white); }
 .button-outline-light:hover { border-color:var(--white); background:var(--white); color:var(--charcoal); }
+.button-outline-dark { border-color:rgba(23,23,23,.25); background:var(--white); color:var(--charcoal); }
+.button-outline-dark:hover { border-color:var(--charcoal); background:var(--charcoal); color:var(--white); }
+/* White button for red backgrounds (the call-to-action banner). */
+.button-light { background:var(--white); color:var(--red-deep); box-shadow:0 12px 26px rgba(0,0,0,.18); }
+.button-light:hover { background:var(--charcoal); color:var(--white); }

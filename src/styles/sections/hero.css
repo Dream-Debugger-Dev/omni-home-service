@@ -1,44 +1,59 @@
-.hero { position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(24px,5vw,72px); padding-top:clamp(36px,5vw,72px); padding-bottom:clamp(56px,8vw,104px); }
+.hero { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(circle at 88% 6%, rgba(236,8,10,.08) 0, transparent 34%), linear-gradient(180deg, var(--white) 0, var(--blush) 100%); }
+/* Zones: copy | model | statistics and form. */
+.hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.85fr); align-items:center; gap:clamp(20px,2.4vw,32px); padding-top:clamp(28px,4vw,60px); padding-bottom:clamp(48px,6vw,88px); }
 .hero-copy { position:relative; z-index:2; }
-/* Sized so "a healthy home." stays on one line beside the visual. */
-.hero h1 { margin:20px 0 22px; font-size:clamp(40px,5.6vw,80px); line-height:1.02; letter-spacing:-.05em; }
+/* Sized so "a healthy home." stays on one line in the copy column. */
+.hero h1 { margin:18px 0 20px; font-size:clamp(36px,3.7vw,54px); line-height:1.04; letter-spacing:-.045em; }
 /* A hand-drawn sweep under the accent word, echoing the broom stroke in the logo. */
 .hero h1 em { position:relative; display:inline-block; }
 .hero h1 em::after { content:''; position:absolute; left:1%; right:0; bottom:-.07em; height:.2em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C70 5 170 3 296 12' fill='none' stroke='%23ec080a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events:none; }
-.hero-description { max-width:540px; margin:0; color:var(--slate-dark); font-size:clamp(16px,1.5vw,19px); line-height:1.7; }
-.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-.hero-rating { margin-top:22px; }
-.hero-more { margin-top:10px; }
+.hero-description { max-width:440px; margin:0; color:var(--slate-dark); font-size:clamp(16px,1.3vw,18px); line-height:1.7; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.hero-points { display:grid; gap:10px; margin:26px 0 0; padding:0; list-style:none; }
+.hero-points li { display:flex; align-items:center; gap:12px; color:var(--charcoal); font-size:15px; font-weight:700; line-height:1.4; }
+.hero-point-icon { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--red); color:var(--white); }
 
-/* Brand visual: the supplied red mark on a blush disc, with four of the services orbiting (heroServices in src/data/services.ts). */
-.hero-visual { position:relative; width:100%; max-width:540px; margin-inline:auto; aspect-ratio:1 / 1; }
-.hero-disc { position:absolute; inset:6%; border-radius:50%; background:radial-gradient(circle at 32% 26%, var(--white) 0, var(--blush) 52%, #ffdede 100%); box-shadow:inset 0 0 0 1px rgba(236,8,10,.12); }
-.hero-ring { position:absolute; inset:0; border:2px dashed rgba(236,8,10,.3); border-radius:50%; }
-.hero-mark { position:absolute; z-index:1; left:50%; top:50%; width:58%; height:auto; transform:translate(-50%,-50%); filter:drop-shadow(0 22px 30px rgba(151,9,12,.2)); }
+/*
+  The model (a portrait 3:4 cutout) stands on the bottom edge of a 4:5 box, in front of a blush disc.
+  Its width is a share of the box, its height follows its own ratio, so it is never stretched or cropped.
+*/
+.hero-art { width:100%; max-width:430px; margin-inline:auto; }
+.hero-visual { position:relative; width:100%; aspect-ratio:4 / 5; }
+.hero-ring { position:absolute; left:2%; top:0; width:96%; aspect-ratio:1; border:2px dashed rgba(236,8,10,.3); border-radius:50%; }
+.hero-disc { position:absolute; left:8%; top:4.8%; width:84%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 32% 26%, var(--white) 0, var(--blush) 52%, #ffdede 100%); box-shadow:inset 0 0 0 1px rgba(236,8,10,.12); }
+.hero-watermark { position:absolute; left:50%; top:38%; width:60%; height:auto; translate:-50% -50%; pointer-events:none; }
+.hero-model { position:absolute; left:4%; bottom:0; width:92%; height:auto; }
 .spark { position:absolute; z-index:2; color:var(--red); }
-.spark-a { left:17%; top:9%; width:28px; }
-.spark-b { right:15%; top:35%; width:18px; }
-.spark-c { left:9%; bottom:37%; width:22px; }
-.spark-d { right:25%; bottom:8%; width:16px; }
-.orbit-chip { position:absolute; z-index:3; display:inline-flex; align-items:center; gap:8px; padding:8px 16px 8px 8px; border:1px solid var(--line); border-radius:999px; background:var(--white); box-shadow:0 14px 30px rgba(23,23,23,.12); color:var(--charcoal); font-size:15px; font-weight:700; line-height:1; white-space:nowrap; }
-.chip-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--blush); color:var(--red); }
-.orbit-01 { left:0; top:21%; }
-.orbit-02 { right:0; top:10%; }
-.orbit-03 { left:5%; bottom:13%; }
-.orbit-04 { right:1%; bottom:22%; }
+.spark-a { left:12%; top:6%; width:28px; }
+.spark-b { right:7%; top:24%; width:18px; }
+.spark-c { left:5%; top:44%; width:22px; }
+.hero-caption { margin:12px 0 0; color:var(--slate); font-size:12px; line-height:1.5; text-align:center; }
 
-@media (max-width: 1100px) {
-  .orbit-chip { padding:6px 12px 6px 6px; font-size:13px; }
-  .chip-icon { width:26px; height:26px; }
+/* Statistics (confirmed numbers only) above the short enquiry form. */
+.hero-panel { position:relative; z-index:2; display:flex; flex-direction:column; gap:14px; }
+.hero-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.stat-tile { display:flex; flex-direction:column; justify-content:center; gap:6px; padding:16px 16px 14px; border:1px solid var(--line); border-radius:16px; background:var(--white); box-shadow:0 10px 24px rgba(23,23,23,.07); }
+.stat-number { font-family:'Manrope',sans-serif; font-size:clamp(34px,3vw,44px); font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--charcoal); }
+.stat-label { color:var(--slate-dark); font-size:14px; font-weight:700; line-height:1.35; }
+.hero-form-card { padding:20px; border:1px solid var(--line); border-radius:20px; background:var(--white); box-shadow:0 22px 44px rgba(23,23,23,.1); }
+.hero-form-title { margin:0 0 14px; font-size:20px; font-weight:800; letter-spacing:-.02em; }
+
+/* Under 1200 px the panel becomes a full-width row under the copy and the model. */
+@media (max-width: 1199px) {
+  .hero-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+  .hero-panel { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:20px; align-items:start; }
+  .hero-stats { grid-template-columns:1fr; }
 }
-@media (max-width: 900px) {
-  .hero { grid-template-columns:1fr; gap:40px; padding-top:32px; padding-bottom:64px; }
-  .hero h1 { font-size:clamp(34px,10.4vw,64px); }
-  .hero-visual { max-width:460px; }
+/* Under 900 px everything stacks: copy, model, statistics, form. */
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns:1fr; gap:36px; padding-top:28px; padding-bottom:56px; }
+  .hero h1 { font-size:clamp(34px,9.6vw,60px); }
+  .hero-art { max-width:400px; }
+  .hero-panel { display:flex; }
+  .hero-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 480px) {
   .hero-actions .button { flex:1 1 100%; }
-  .orbit-chip { padding:6px 12px 6px 6px; font-size:13px; }
-  .chip-icon { width:26px; height:26px; }
+  .hero-form-card { padding:18px 16px; }
   .spark-a { width:22px; }
 }

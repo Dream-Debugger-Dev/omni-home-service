@@ -11,7 +11,6 @@ export type NavItem = {
  */
 export const sectionIds = {
   top: 'top',
-  trust: 'trust', // removed with TrustSection in the layout rework
   benefits: 'benefits',
   services: 'services',
   about: 'about',

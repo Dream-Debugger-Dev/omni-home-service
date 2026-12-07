@@ -1,0 +1,19 @@
+/* Full-width call-to-action banner in Omni red, with the logo's rings and sparkles. */
+.cta-banner { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(56px,8vw,104px); background:linear-gradient(135deg, var(--red) 0%, #c70709 58%, var(--red-deep) 100%); color:var(--white); text-align:center; }
+.cta-ring { position:absolute; z-index:-1; border:2px solid rgba(255,255,255,.2); border-radius:50%; pointer-events:none; }
+.cta-ring-one { left:-150px; top:-210px; width:520px; height:520px; }
+.cta-ring-two { right:-110px; bottom:-230px; width:480px; height:480px; border-style:dashed; }
+/* The watermark is red at about 10% opacity; inverted it becomes a faint white mark on the red. */
+.cta-watermark { position:absolute; z-index:-1; right:5%; top:50%; width:min(300px,34vw); height:auto; translate:0 -50%; filter:brightness(0) invert(1); opacity:.9; pointer-events:none; }
+.cta-spark { position:absolute; z-index:-1; color:rgba(255,255,255,.7); }
+.cta-spark-a { left:10%; bottom:22%; width:26px; }
+.cta-spark-b { right:22%; top:18%; width:18px; }
+.cta-inner { max-width:780px; margin-inline:auto; }
+.cta-banner h2 { margin:0 0 16px; color:var(--white); font-size:clamp(32px,4.6vw,56px); font-weight:800; line-height:1.08; letter-spacing:-.04em; }
+.cta-banner h2 em { color:var(--charcoal); }
+.cta-text { max-width:520px; margin:0 auto 30px; color:var(--white); font-size:clamp(16px,1.4vw,19px); line-height:1.7; }
+.cta-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+
+@media (max-width: 480px) {
+  .cta-actions .button { flex:1 1 100%; }
+}

@@ -14,6 +14,7 @@
 @import "./components/links.css";
 @import "./components/logo.css";
 @import "./components/rating.css";
+@import "./components/form.css";
 
 @import "./layout/shell.css";
 @import "./layout/topbar.css";
@@ -22,11 +23,12 @@
 @import "./layout/quick-contact.css";
 
 @import "./sections/hero.css";
-@import "./sections/trust.css";
+@import "./sections/benefits.css";
 @import "./sections/services.css";
 @import "./sections/why-omni.css";
 @import "./sections/about.css";
 @import "./sections/faq.css";
+@import "./sections/cta.css";
 @import "./sections/contact.css";
 
 @import "./motion.css";
