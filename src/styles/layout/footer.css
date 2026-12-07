@@ -1,5 +1,5 @@
-/* Charcoal footer, so it carries the white logo variant. */
-.site-footer { background:var(--charcoal); color:var(--on-dark); }
+/* Charcoal footer, so it carries the white logo variant. A sheet with rounded top corners that slides up over the contact section (which pads for it). */
+.site-footer { position:relative; z-index:2; margin-top:calc(-1 * var(--sheet-overlap)); border-radius:var(--sheet-overlap) var(--sheet-overlap) 0 0; background:var(--charcoal); color:var(--on-dark); }
 .footer-main { display:grid; grid-template-columns:1.25fr .7fr 1.7fr 1.1fr; gap:40px; padding-top:72px; padding-bottom:64px; }
 .site-logo-footer img { height:148px; }
 .footer-brand > p { max-width:300px; margin:22px 0 0; color:var(--on-dark-muted); font-size:15px; line-height:1.7; }

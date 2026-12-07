@@ -1,0 +1,29 @@
+/* Moving list of services: a charcoal band between About and the call-to-action banner. */
+.ticker { display:flex; align-items:center; background:var(--charcoal); color:var(--white); border-block:1px solid rgba(255,255,255,.08); }
+/* The viewport clips the moving list; the pause button sits beside it, so text never slides under the button. */
+.ticker-viewport { flex:1; min-width:0; overflow:hidden; padding-block:clamp(18px,2.4vw,28px); -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); }
+.ticker-track { display:flex; width:max-content; }
+.ticker-list { display:flex; flex:none; align-items:center; margin:0; padding:0; list-style:none; }
+.ticker-list li { display:flex; align-items:center; gap:clamp(20px,2.6vw,36px); padding-right:clamp(20px,2.6vw,36px); font-family:'Manrope',sans-serif; font-size:clamp(18px,2vw,26px); font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+.ticker-spark { flex:none; width:18px; color:var(--red-on-dark); }
+.ticker-toggle { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-inline:clamp(10px,2.4vw,28px); border:1px solid rgba(255,255,255,.28); border-radius:50%; background:var(--charcoal); color:var(--white); cursor:pointer; transition:background-color .2s ease, border-color .2s ease; }
+.ticker-toggle:hover { border-color:var(--white); background:var(--red-deep); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation:ticker 56s linear infinite; }
+  .ticker.is-paused .ticker-track { animation-play-state:paused; }
+}
+/* Resting the pointer on the moving names also pauses them. Only the names, not the button, so "Play" works at once; touch screens skip this. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ticker-viewport:hover .ticker-track { animation-play-state:paused; }
+}
+@keyframes ticker { from { translate:0 0; } to { translate:-50% 0; } }
+
+/* Reduced motion: nothing moves, so there is no pause button. The services wrap in rows and the repeated copy is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-viewport { padding-inline:clamp(16px,4vw,48px); -webkit-mask-image:none; mask-image:none; }
+  .ticker-track { width:auto; animation:none; }
+  .ticker-list { flex-wrap:wrap; justify-content:center; row-gap:10px; }
+  .ticker-track .ticker-list:last-child { display:none; }
+  .ticker-toggle { display:none; }
+}

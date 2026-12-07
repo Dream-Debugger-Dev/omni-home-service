@@ -13,7 +13,7 @@ export function WhyOmniSection() {
       <BrandImage asset={brand.watermark} className="why-watermark" decorative />
       <div className="section-wrap why-grid">
         <div className="why-copy">
-          <Eyebrow light>WHY OMNI</Eyebrow>
+          <Eyebrow>WHY OMNI</Eyebrow>
           <h2 id="why-omni-heading">Good care is<br />in the <em>details.</em></h2>
           <p className="why-text">Every space has its own rhythm. The right conversation helps us understand yours, so we can talk through what needs attention and how to move forward.</p>
           <a className="button button-red" href={whatsappHref(whatsappGreeting)} target="_blank" rel="noopener noreferrer">

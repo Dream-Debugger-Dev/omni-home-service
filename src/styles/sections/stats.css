@@ -1,0 +1,54 @@
+/*
+  Statistics band: a charcoal sheet with rounded top corners that slides up over the gallery above it
+  (the gallery's bottom padding leaves the room). The first tile is the Google rating snapshot, which
+  keeps its own markup and is restyled for a dark background here.
+*/
+.stats { position:relative; z-index:2; margin-top:calc(-1 * var(--sheet-overlap)); overflow:hidden; border-radius:var(--sheet-overlap) var(--sheet-overlap) 0 0; background:var(--charcoal); color:var(--white); }
+.stats::before { content:''; position:absolute; right:-120px; top:-190px; width:440px; height:440px; border:2px dashed rgba(236,8,10,.3); border-radius:50%; pointer-events:none; }
+/* The section's heading is for screen readers only; it is white so no contrast checker mistakes it for dark text on dark. */
+.stats .visually-hidden { color:var(--white); }
+.stats-grid { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; padding:clamp(48px,6vw,88px) 0; list-style:none; }
+.stat-item { display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; padding-inline:clamp(18px,2.4vw,36px); border-left:1px solid var(--line-on-dark); }
+.stat-item:first-child { padding-left:0; border-left:0; }
+.stat-value { margin:0; font-family:'Manrope',sans-serif; font-size:clamp(44px,4.6vw,64px); font-weight:800; line-height:1; letter-spacing:-.04em; }
+/* The icon tiles have no number, so their picture stands as tall as the numerals do. */
+.stat-badge, .stat-actions { display:flex; align-items:center; min-height:clamp(44px,4.6vw,64px); }
+.stat-badge { justify-content:center; width:clamp(44px,4.6vw,64px); border-radius:50%; background:var(--red); color:var(--white); }
+.stat-actions { gap:10px; }
+.stat-action { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; transition:transform .2s ease, background-color .2s ease; }
+.stat-action-call, .stat-action-mail { background:var(--red); color:var(--white); }
+.stat-action-call:hover, .stat-action-mail:hover { background:var(--red-deep); }
+.stat-action-whatsapp { background:var(--whatsapp); color:var(--charcoal); }
+.stat-action-whatsapp:hover { background:var(--whatsapp-deep); }
+.stat-title { margin:0; color:var(--white); font-size:17px; font-weight:700; line-height:1.35; }
+.stat-caption { margin:0; color:var(--on-dark-muted); font-size:14px; line-height:1.55; }
+
+/* The rating tile on charcoal: no card, white score, red stars. The text keeps its 4.5:1 contrast. */
+.stats .rating-tile { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; color:var(--white); }
+.stats .rating-top { justify-content:flex-start; align-items:center; gap:8px; }
+.stats .rating-tile .rating-score { color:var(--white); font-size:clamp(44px,4.6vw,64px); }
+.stats .rating-stars, .stats .rating-go { color:var(--red-on-dark); }
+.stats .rating-tile .rating-text { flex-basis:100%; gap:2px; color:var(--on-dark-muted); font-size:14px; }
+.stats .rating-tile .rating-text strong { color:var(--white); font-size:17px; }
+.stats .rating-tile .rating-text small { color:var(--on-dark-muted); font-size:13px; }
+
+@media (hover: hover) {
+  .stat-action:hover { transform:translateY(-2px) scale(1.07); }
+  .stats .rating-tile:hover { transform:none; border-color:transparent; box-shadow:none; }
+  .stats .rating-go { transition:translate .2s ease; }
+  .stats .rating-tile:hover .rating-go { translate:3px -3px; }
+}
+
+/* Two by two. Each tile carries its own padding, so the rules between them stay continuous. */
+@media (max-width: 1099px) {
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:clamp(28px,5vw,48px); }
+  .stat-item { padding-block:28px; }
+  .stat-item:nth-child(odd) { padding-left:0; border-left:0; }
+  .stat-item:nth-child(n+3) { border-top:1px solid var(--line-on-dark); }
+}
+/* Narrow phones: one tile per row. */
+@media (max-width: 479px) {
+  .stats-grid { grid-template-columns:1fr; }
+  .stat-item, .stat-item:nth-child(odd) { padding-inline:0; border-left:0; }
+  .stat-item + .stat-item { border-top:1px solid var(--line-on-dark); }
+}

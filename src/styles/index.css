@@ -25,10 +25,14 @@
 @import "./sections/hero.css";
 @import "./sections/benefits.css";
 @import "./sections/services.css";
-@import "./sections/why-omni.css";
 @import "./sections/about.css";
-@import "./sections/faq.css";
+@import "./sections/ticker.css";
 @import "./sections/cta.css";
+@import "./sections/gallery.css";
+@import "./sections/stats.css";
+@import "./sections/testimonials.css";
+@import "./sections/why-omni.css";
+@import "./sections/faq.css";
 @import "./sections/contact.css";
 
 @import "./motion.css";

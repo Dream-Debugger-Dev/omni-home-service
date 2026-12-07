@@ -1,21 +1,20 @@
-.why-omni { position:relative; overflow:hidden; background:var(--charcoal); color:var(--white); }
+/* How an enquiry works. A light section, so it follows the dark statistics band; this slot holds the place of the reference's testimonials. */
+.why-omni { position:relative; overflow:hidden; background:var(--white); }
 .why-watermark { position:absolute; left:-70px; bottom:-90px; width:min(440px,70vw); height:auto; pointer-events:none; }
 .why-grid { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:clamp(32px,6vw,96px); padding-block:clamp(64px,8vw,112px); }
-.why-copy h2 { margin:20px 0 22px; color:var(--white); }
-.why-copy h2 em { color:var(--red); }
-.why-text { max-width:480px; margin:0 0 32px; color:var(--on-dark-muted); font-size:16px; line-height:1.75; }
+.why-text { max-width:480px; margin:22px 0 32px; color:var(--slate-dark); font-size:16px; line-height:1.75; }
 
 /* Three numbered enquiry steps. */
 .process-list { display:grid; gap:14px; margin:0; padding:0; list-style:none; }
-.process-step { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:20px; padding:22px 24px; border:1px solid var(--line-on-dark); border-radius:20px; background:rgba(255,255,255,.05); transition:transform .25s ease, border-color .25s ease, background-color .25s ease; }
+.process-step { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:20px; padding:22px 24px; border:1px solid var(--line); border-radius:20px; background:var(--white); box-shadow:0 14px 32px rgba(23,23,23,.07); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .process-number { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--red); color:var(--white); font-family:'Manrope',sans-serif; font-size:16px; font-weight:800; }
 .process-body { min-width:0; }
 .process-title { margin:0; font-size:18px; font-weight:700; line-height:1.3; }
-.process-detail { margin:4px 0 0; color:var(--on-dark-muted); font-size:15px; line-height:1.55; }
-.process-icon { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:rgba(255,255,255,.08); color:var(--red-on-dark); }
+.process-detail { margin:4px 0 0; color:var(--slate-dark); font-size:15px; line-height:1.55; }
+.process-icon { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:var(--blush); color:var(--red); }
 
 @media (hover: hover) {
-  .process-step:hover { transform:translateX(6px); border-color:rgba(236,8,10,.5); background:rgba(255,255,255,.08); }
+  .process-step:hover { transform:translateX(6px); border-color:rgba(236,8,10,.35); box-shadow:0 22px 40px rgba(23,23,23,.11); }
 }
 @media (max-width: 860px) {
   .why-grid { grid-template-columns:1fr; }
