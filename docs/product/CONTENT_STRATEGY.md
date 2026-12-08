@@ -6,16 +6,19 @@ People in Hyderabad looking for deep cleaning of homes, offices and other proper
 ## Main conversion goal
 Make visitors contact Omni by phone or WhatsApp; email is a secondary enquiry route.
 
-## Content order
-1. Deep-cleaning hero
-2. Trust points supplied by the client
-3. Google rating snapshot (5.0 / 27, manual, linked to Google)
-4. Eleven cleaning service cards and a "Not sure which service?" tile
-5. Why choose Omni / enquiry process
-6. About
-7. Genuine gallery and testimonials only if supplied
-8. Cleaning FAQs (two for now: how to enquire, and areas served; the quote question is removed until the client confirms its quote policy)
-9. Contact and footer
+## Content order (7 Dec 2026, following the reference flow)
+1. Deep-cleaning hero: the client's tagline, Call and WhatsApp, the three trust points supplied by the client, the model, statistics (the Google snapshot 5.0 / 27, manual, linked to Google, and the service count) and a short enquiry form
+2. Benefits: four confirmed facts (service range, property types, easy to reach, based in Hyderabad)
+3. Eleven cleaning service cards and a "Not sure which service?" tile
+4. About, with the client's value statements and a picture collage
+5. Moving ticker of the approved service names
+6. Call-to-action banner
+7. Gallery: "Service gallery" of labelled illustrations, "Recent work" only with approved project photos
+8. Statistics band: confirmed facts only
+9. Testimonials: only genuine, approved ones (hidden today)
+10. How an enquiry works
+11. Cleaning FAQs (two for now: how to enquire, and areas served; the quote question is removed until the client confirms its quote policy)
+12. Contact (enquiry form and contact card) and footer
 
 ## Client-approved service cards (final list, 2 Dec 2026)
 In the client's order, defined once in `src/data/services.ts`:
@@ -43,5 +46,9 @@ Page copy that mentions the services (hero, About, footer, page title and descri
 - Keep copy specific, concise and easy to scan.
 - Never invent review quotes, prices, guarantees, years of experience, certifications, hours, service areas or service inclusions.
 - Never describe the manual Google rating as live.
-- Stock images must not be presented as Omni's own work or team.
+- Stock or AI-generated images must not be presented as Omni's own work or team. Say what they are, in words, wherever they appear ("Images are illustrative AI-generated visuals. They do not show Omni's team or completed jobs.").
+- Use no statistic, count, percentage or year that the client has not confirmed. Where the reference site has a number, Omni shows a confirmed fact or a non-numerical value point instead.
+- Testimonials and project photos appear only with the customer's or client's written permission. Their sections stay hidden (or in illustration mode) until then.
+- Write the enquiry form's wording so it never claims a message was sent or received: it opens WhatsApp or the visitor's email app, and the visitor presses Send there.
 - Do not add services outside the 11 approved categories (for example maintenance or pest control) without client approval.
+- Do not promise coverage of the whole city or list localities as service areas: the owner's note says citywide fulfilment is not confirmed. Say "tell us where you are and we'll confirm availability".

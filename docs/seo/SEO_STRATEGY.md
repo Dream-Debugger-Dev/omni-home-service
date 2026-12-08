@@ -29,18 +29,31 @@ All of this is built at prerender time from `src/data/services.ts`, so it cannot
 - The page's H1 is unchanged: it is the client's tagline "A clean home, a healthy home."
 - `FAQPage` holds the two FAQ items on the page. The quote question was removed on 2 Dec 2026 until the client confirms its quote policy (`docs/product/CLIENT_CONTENT_CHECKLIST.md` keeps the original text).
 - JSON-LD: one schema.org `Service` node per approved service, with `name`, `serviceType`, `provider` (the `LocalBusiness`) and `areaServed` (Hyderabad). Names only: no descriptions, prices, ratings, reviews or offers.
-- No `Service` node has an `image` property, so the 7 missing illustrations do not affect the structured data. Add `image` only once real, approved artwork exists for every service you add it to.
+- No `Service` node has an `image` property. Add `image` only once real, approved artwork exists for every service you add it to (the AI-generated pack images are illustrations, not evidence of Omni's work).
 - The link-preview image (`og:image`) is still the supplied cover banner, which lists only Sofa, Kitchen, Bathroom and Windows. It needs replacing with a cover that fits all 11 services (see `docs/ASSET-MANIFEST.md`).
 
+## Page structure and SEO (7 Dec 2026 rework)
+The homepage was reordered to follow the reference site's twelve sections (`docs/design/REFERENCE_LAYOUT_ANALYSIS.md`). It is still one page, with one `h1` (the client's tagline) and a clean heading order (`h2` per section, `h3` per card). Effects on SEO:
+- The page title, meta description, Open Graph and Twitter tags, canonical URL, JSON-LD, sitemap and robots output are unchanged. The `FAQPage` still holds the two visible FAQ items, and the `Service` nodes still hold the 11 approved services, names only.
+- The service names now appear in more visible places (cards, ticker, gallery, enquiry form options, footer links). All of them read from `src/data/services.ts`, so the wording stays identical to the structured data.
+- Everything is in the prerendered HTML, including the repeated ticker names (the second copy is `aria-hidden`), the FAQ answers and the gallery tiles. The testimonials section is not in the HTML while the list is empty.
+- No new landing pages and no locality lists. The owner's note (7 Dec 2026) says citywide fulfilment is not confirmed, so no copy promises coverage beyond "tell us where you are and we'll confirm availability".
+- The statistics band repeats the dated Google snapshot; it stays out of the structured data like the other rating displays.
+
+## Images and page speed
+- Pages load WebP copies only. Service pictures have 480 w and 960 w versions and the hero model 540, 810 and 1086 w, chosen with `srcset` and `sizes`; the PNG originals (28 MB) are never loaded. Every image has `width` and `height`, and layout shift measured 0.0000 (CLS) at 375 and 1440 px.
+- The hero model is the largest above-the-fold image: it loads eagerly with `fetchpriority="high"` (69 KB at 540 w). Everything below the fold loads lazily.
+- The AI-generated pictures are described honestly in their alt text ("Illustration of a cleaner in a black uniform and red gloves ...") and labelled on the page. They are decorative in the About collage (empty alt) and the hero. No `image` property is added to the structured data.
+
 ## Google rating
-Display 5.0 / 27 as a manual snapshot linked to the Google Business Profile (the hero chip and the trust-band card, both from `src/data/googleRating.ts`). Do not integrate Google Places API, incur API billing, or claim live synchronization in v1.
+Display 5.0 / 27 as a manual snapshot linked to the Google Business Profile (the hero tile and the statistics band, both from `src/data/googleRating.ts`, each labelled "Google rating" and dated "As of 30 Nov 2026"). Do not integrate Google Places API, incur API billing, or claim live synchronization in v1.
 
 Keep the rating out of the structured data: do not add `aggregateRating` or `review`. The numbers are a hand-maintained screenshot, structured data may hold confirmed facts only, and Google does not show self-reported ratings for a business's own site. The rating belongs in the visible page, where it is clearly dated.
 
 ## Before launch
 - Approved/licensed cleaning photography (the logo and brand kit are committed and integrated).
 - Confirm exact inclusions for the 11 services, service areas, hours and public address.
-- Replace the link-preview cover with one that covers all 11 services, and supply the 7 missing service illustrations.
+- Replace the link-preview cover with one that covers all 11 services (the 7 missing service pictures are now covered by the visual pack, pending the client's approval of AI-generated imagery).
 - Confirm final custom domain; update canonical URL and sitemap.
 - Verify Google Business Profile and Search Console.
 - Use genuine customer reviews only; never fabricate or purchase testimonials.
