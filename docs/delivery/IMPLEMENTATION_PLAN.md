@@ -132,6 +132,8 @@ Run on the final code (commit `7c2cdb2`) served only under `/omni-home-service/`
 - [x] Visitor-style load under the project path: no failed request, no console error, every image loads
 - [x] Scratch build with sample data: "Recent work" and the testimonials section both compile and render
 - [x] Screenshots inspected by eye at 1440, 1024 and 390 px (about, ticker, call-to-action, gallery, statistics, how-it-works, FAQ, contact, footer)
+- [x] Clean checkout of commit `f7429aa` (the documentation commit on top of the code commit `7c2cdb2`; `git archive`, no `node_modules`, no `dist`): `npm ci`, `npm run typecheck` and `npm run build` all exit 0; the asset and SEO checks pass on that output; its `dist` (78 files) is byte-identical to the workspace build (SHA-256 of every file)
+- [x] Every relative import in `src/` matches its file name exactly (194 checked), so the case-sensitive Linux build in GitHub Actions cannot fail on a case mismatch
 - [ ] Check on real phones (iOS Safari and Android Chrome) and in Safari and Firefox
 
 ## Phase 5 — Client review and launch
@@ -145,9 +147,10 @@ Run on the final code (commit `7c2cdb2`) served only under `/omni-home-service/`
 
 ## Phase 6 — Release (8 Dec 2026)
 - [x] The owner reviewed the build on localhost and approved pushing and deploying once the work was finished
-- [ ] Pushed to `origin/main` (a fast-forward from `d721bd5`)
-- [ ] GitHub Actions run for the pushed commit: build and deploy succeed
-- [ ] Live site checked at https://dream-debugger-dev.github.io/omni-home-service/ (requests, console, images, sections)
+- [x] Pushed to `origin/main` as a fast-forward, `d721bd5` to `f7429aa` (four commits: `8209262`, `842582f`, `7c2cdb2`, `f7429aa`), all authored as Anshik Kewat <anshikkewat25@gmail.com>
+- [x] GitHub Actions run #59 for `f7429aa`: the build and deploy jobs both succeeded
+- [x] Live site checked at https://dream-debugger-dev.github.io/omni-home-service/ the same day: `index.html` is byte-identical to the local build, and the 31 files it references plus `sitemap.xml`, `robots.txt`, `favicon.ico` and `site.webmanifest` are served with identical bytes; a visitor-style load had no failed request, no console error and every image loaded; the section, ticker, reference-layout and enquiry-form checks passed on the live URL at 375, 768, 900, 1100 and 1440 px (headless Chrome emulation)
+- [ ] Check on real phones, Safari and Firefox; client review of the live site
 
 ## Scope guardrails
 Static v1 only. No Google Places API, live rating sync, paid APIs, backend, database, form-handling service, Worker, booking, payments, CMS or customer portal. The enquiry form only hands a message to WhatsApp or the visitor's email app. Do not add services outside the 11 client-approved categories (for example home maintenance or pest control) without client approval.

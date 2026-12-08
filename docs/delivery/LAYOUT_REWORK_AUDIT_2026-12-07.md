@@ -13,9 +13,10 @@ Record of the reference-layout rework: what was audited, what changed, what was 
 | `8209262` | Visual pack integrated (WebP copies, `srcset`, image registry), new header and footer, three-column services |
 | `842582f` | Hero (copy, model, statistics, form), enquiry form, contact section, CTA banner, benefits, service-card icon buttons, WhatsApp glyph |
 | `7c2cdb2` | About collage, ticker, gallery, statistics band, testimonials slot, light how-it-works, footer sheet |
-| docs commit | The documents listed in `docs/README.md` and this audit |
+| `f7429aa` | The documents listed in `docs/README.md` and this audit (pushed and deployed as run #59) |
+| release record | A docs-only commit after the deploy: Phase 6 of the plan and the last rows of the QA table. It changes no code, so the site it deploys is identical |
 
-All are authored and committed as Anshik Kewat <anshikkewat25@gmail.com>.
+All are authored and committed as Anshik Kewat <anshikkewat25@gmail.com>. The first four were pushed together to `origin/main` as a fast-forward from `d721bd5`.
 
 ## 3. Visual pack audit
 - 12 files: 11 service PNGs (1448 × 1086, 4:3, 2.1 to 2.7 MB each) and `omni-hero-model.png` (1086 × 1448, RGBA, 1.3 MB). About 28 MB.
@@ -55,7 +56,8 @@ All automated checks used headless Chrome with device-metric emulation on Window
 | Header sweep, 681 to 1500 px | the header always fits on one line |
 | Visitor-style load under the project path | no failed request, no console error, every image loads, logo ratios and backgrounds correct |
 | The two data-driven branches, in a scratch copy | with sample entries the gallery becomes "Recent work" (no tags, no note tile) and the testimonials section appears between the statistics band and how-it-works; both compile and render |
-| Clean checkout | the committed HEAD built from `git archive`: see Phase 4c in `docs/delivery/IMPLEMENTATION_PLAN.md` |
+| Clean checkout | commit `f7429aa` built from `git archive` (no `node_modules`, no `dist`): `npm ci`, typecheck and build exit 0; asset and SEO checks pass; its `dist` (78 files) is byte-identical to the workspace build; all 194 relative imports match their file names exactly (the GitHub Actions build runs on case-sensitive Linux) |
+| Deploy and live site | GitHub Actions run #59 for `f7429aa`: build and deploy succeeded. On the live URL: `index.html` byte-identical to the local build, 31 referenced files and the sitemap, robots, favicon and manifest served with identical bytes; visitor-style load with no failed request, no console error, every image loaded; section, ticker, layout and form checks passed at 375, 768, 900, 1100 and 1440 px |
 
 Measurement notes, not defects: the moving ticker track extends beyond the viewport by design and is clipped by its container; the rotating hero ring reports a box past the viewport edge but is clipped.
 
